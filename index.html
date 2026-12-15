@@ -76,7 +76,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;borde
 <p id="pickInfo"></p><div class="row"><button id="clearPick">清除</button><button id="savePick" class="primary">儲存自選池（只存自己部機）</button></div>
 <div id="saved"></div></section>
 
-<section id="sim-sec"><h2>模擬攪珠</h2><canvas id="machine" width="520" height="520" aria-label="49個波喺圓圈入面彈跳扮攪珠嘅模擬機"></canvas><div id="sim">撳開始攪珠，49個波會喺圈入面彈彈下，之後直接顯示結果。</div><div class="row"><button id="spin" class="primary">開始攪珠</button><button id="loadSim">載入自選池</button></div></section>
+<section id="sim-sec"><h2>模擬攪珠</h2><canvas id="machine" width="520" height="520" aria-label="49個波喺圓圈入面彈跳扮攪珠嘅模擬機"></canvas><div id="sim">撳開始攪珠，49個波會喺圈入面彈彈下，之後直接顯示結果。</div><div class="row"><button id="spin" class="primary">開始攪珠</button><button id="loadSim">將模擬6個正碼載入自選池</button></div></section>
 
 <section class="warn" id="warn-sec"><b>講清楚：</b>呢個係研究篩選工具，唔係買飛建議。之前回測證據弱，冇可靠預測優勢；每期攪珠都係隨機，唔好加大注碼，唔好追注。數據來自 hkmark6.net 歷史頁（註明按香港賽馬會公布編製），如有出入以香港賽馬會公布為準。</section>
 </div>
@@ -220,7 +220,16 @@ $('spin').onclick=()=>{if(spinning)return;spinning=true;sim=[];
     const nums=sim.slice(0,6).sort((a,b)=>a-b);
     $('sim').innerHTML='模擬結果：'+balls(nums,sim[6]);
   },1800);};
-$('loadSim').onclick=()=>{if(sim.length<7){alert('先攪珠');return}picked=new Set(sim.slice(0,6));renderPick();};
+$('loadSim').onclick=()=>{if(spinning){alert('等攪珠出咗結果先載入');return}
+  if(sim.length<7){alert('先攪珠');return}
+  const nums=sim.slice(0,6).sort((a,b)=>a-b); // 只載入模擬結果6個正碼，唔載入特別號，唔加其他號碼
+  const cur=[...picked].sort((a,b)=>a-b);
+  if(cur.length && cur.join(',')!==nums.join(',') &&
+     !confirm(`會用模擬結果 ${nums.map(pad).join('、')} 取代而家自選池 ${cur.map(pad).join('、')}，確定？`))return;
+  picked=new Set(nums);
+  localStorage.setItem('mark6-pick',JSON.stringify(nums)); // 同步儲存，重新整理唔會變返舊自選
+  renderPick();
+  document.getElementById('pick-sec').scrollIntoView({behavior:'smooth'});};
 fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;
   const sel=$('source'); DATA.draws.forEach((dr,i)=>{if(i>=99){const o=document.createElement('option');o.value=i;o.textContent=dr.id;sel.appendChild(o);}});
   sel.value=DATA.draws.length-1; sel.onchange=render; render();
