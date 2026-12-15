@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mark 6 攪珠分析</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--ink:#f8fafc;--mut:#94a3b8;--acc:#f59e0b;--acc2:#38bdf8;--line:#334155}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1080px;margin:auto;padding:16px}h1{margin:8px 0 4px}.sub,.mut{color:var(--mut)}section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.ball{display:inline-flex;width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#fbbf24,#d97706);color:#111827;font-weight:800;align-items:center;justify-content:center;margin:3px}
+.ball.extra{background:linear-gradient(145deg,#e2e8f0,#94a3b8);box-shadow:0 0 0 3px var(--acc)}
+.ball.small{width:34px;height:34px;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.pool{border:1px solid var(--line);border-radius:12px;padding:12px}button,select,input{background:#0b1220;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px}button{cursor:pointer}button.primary{background:var(--acc);color:#111827;font-weight:800;border:0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}tr[data-n]{cursor:pointer}tr[data-n]:hover{background:#273449}
+.pick{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.pick button{aspect-ratio:1;border-radius:50%;font-weight:700;padding:0}.pick button.on{background:var(--acc);color:#111827}
+.bar{height:10px;background:#0b1220;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc2)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.warn{border-left:4px solid var(--acc);padding-left:10px;color:#fde68a}
+@media(max-width:640px){.pick{grid-template-columns:repeat(7,1fr)}table{font-size:12px}.ball{width:36px;height:36px}}
+</style></head><body><div class="wrap">
+<h1>🎱 Mark 6 攪珠分析</h1><div class="sub" id="meta">載入數據中…</div>
+
+<section><h2>最新一期</h2><div id="latest"></div>
+<div class="row"><label>來源期（用嚟估下一期）<select id="source"></select></label><span class="mut" id="windowInfo"></span></div>
+<p class="mut">揀舊期可以重做對數，例如來源 26/130 估 26/131。</p></section>
+
+<section><h2>三款池</h2><div class="grid" id="pools"></div><div id="check" class="mut"></div></section>
+
+<section><h2>49 個號碼表</h2><p class="mut">跟隨次數由高至低；撳任何一行睇來源分解同集中度。</p>
+<div style="overflow:auto"><table><thead><tr><th>號碼</th><th>跟隨</th><th>高/中/低</th><th>直接頻率</th><th>遺漏</th><th>近期20</th><th>頭3佔比</th><th>集中度排名</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<div id="detail"></div></section>
+
+<section><h2>自選池</h2><div class="pick" id="pick"></div>
+<p id="pickInfo"></p><div class="row"><button id="clearPick">清除</button><button id="savePick" class="primary">儲存自選池（只存自己部機）</button></div>
+<div id="saved"></div></section>
+
+<section><h2>模擬攪珠</h2><div id="sim"></div><div class="row"><button id="spin" class="primary">開始攪珠</button><button id="loadSim">載入自選池</button></div></section>
+
+<section class="warn"><b>講清楚：</b>呢個係研究篩選工具，唔係買飛建議。之前回測證據弱，冇可靠預測優勢；每期攪珠都係隨機，唔好加大注碼，唔好追注。數據來自 hkmark6.net 歷史頁（註明按香港賽馬會公布編製），如有出入以香港賽馬會公布為準。</section>
+</div>
+<script>
+const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
+let DATA=null, STATS=null, SRC=null, picked=new Set(JSON.parse(localStorage.getItem('mark6-pick')||'[]')), sim=[];
+const balls=(nums,extra,small=false)=>nums.map(n=>`<span class="ball${small?' small':''}">${pad(n)}</span>`).join('')+(extra?` <span class="mut">＋特別號</span> <span class="ball extra${small?' small':''}">${pad(extra)}</span>`:'');
+function analyse(idx){
+  const draws=DATA.draws, src=draws[idx], win=draws.slice(idx-99,idx+1), ballsSrc=[...src.numbers,src.extra];
+  const st={}; for(let n=1;n<=49;n++) st[n]={n,follow:0,contrib:Object.fromEntries(ballsSrc.map(b=>[b,0])),freq:0,omission:null,recent:0};
+  let triggers=0;
+  for(let i=0;i<win.length-1;i++){const cur=new Set([...win[i].numbers,win[i].extra]), nxt=[...win[i+1].numbers,win[i+1].extra];
+    for(const b of ballsSrc) if(cur.has(b)){triggers++; for(const n of nxt){st[n].follow++; st[n].contrib[b]++;}}}
+  win.forEach(d=>d.numbers.forEach(n=>st[n].freq++));
+  win.slice(-20).forEach(d=>d.numbers.forEach(n=>st[n].recent++));
+  for(let n=1;n<=49;n++){let o=0; while(o<win.length && !win[win.length-1-o].numbers.includes(n)) o++; st[n].omission=o;}
+  const arr=Object.values(st);
+  arr.forEach(s=>{s.cat=s.follow>=18?'高':s.follow>=12?'中':'低';
+    const c=Object.values(s.contrib).sort((a,b)=>b-a); s.top3=c.slice(0,3).reduce((a,b)=>a+b,0);
+    s.share=s.follow?s.top3/s.follow:0;});
+  const conc=[...arr].filter(s=>s.follow>=12).sort((a,b)=>b.share-a.share||b.follow-a.follow||a.n-b.n);
+  conc.forEach((s,i)=>s.concRank=i+1);
+  const byFollow=[...arr].sort((a,b)=>b.follow-a.follow||a.n-b.n);
+  const pool1=byFollow.slice(0,7);
+  const pickCat=(cat,k)=>{const c=arr.filter(s=>s.cat===cat);
+    const fr=[...c].sort((a,b)=>b.follow-a.follow||a.n-b.n), or_=[...c].sort((a,b)=>b.omission-a.omission||a.n-b.n);
+    fr.forEach((s,i)=>s._fr=i+1); or_.forEach((s,i)=>s._or=i+1);
+    return [...c].sort((a,b)=>(a._fr+a._or)-(b._fr+b._or)||a.n-b.n).slice(0,k);};
+  const pool2=[...pickCat('高',3),...pickCat('中',2),...pickCat('低',2)];
+  const pool3=conc.slice(0,7);
+  return {src,win,triggers,arr,byFollow,pools:[
+    {name:'款1 跟隨最高7個',items:pool1},{name:'款2 3高2中2低',items:pool2},{name:'款3 集中度池',items:pool3}]};
+}
+function poolNums(p){return p.items.map(s=>s.n).sort((a,b)=>a-b)}
+function render(){
+  const idx=+$('source').value; STATS=analyse(idx); SRC=STATS.src;
+  const latest=DATA.draws[DATA.draws.length-1];
+  $('meta').textContent=`數據更新至 ${DATA.updated_to}，共 ${DATA.draws.length} 期；自動更新後重新整理頁面就見到新一期。`;
+  $('latest').innerHTML=`<b>${latest.id}</b><br>${balls(latest.numbers,latest.extra)}`;
+  $('windowInfo').textContent=`來源 ${SRC.id}：${balls(SRC.numbers,SRC.extra,true)} 窗口 ${STATS.win[0].id}–${SRC.id}（100期），觸發 ${STATS.triggers} 次，跟隨總數 ${STATS.triggers*7}`;
+  $('pools').innerHTML=STATS.pools.map(p=>`<div class="pool"><h3>${p.name}</h3>${balls(poolNums(p),null,true)}
+    <p class="mut">7個號碼，7注，假設成本 $70<br>${p.items.map(s=>`${pad(s.n)}：跟隨${s.follow}，頭3佔${(s.share*100).toFixed(1)}%`).join('<br>')}</p></div>`).join('');
+  const next=DATA.draws[idx+1];
+  $('check').innerHTML=next?`<h3>對下一期 ${next.id}</h3>實際：${balls(next.numbers,next.extra,true)}<br>`+
+    STATS.pools.map(p=>{const ns=poolNums(p),mh=ns.filter(n=>next.numbers.includes(n)),eh=ns.includes(next.extra);
+      return `${p.name}：中正碼 ${mh.length} 個${mh.length?'（'+mh.map(pad).join('、')+'）':''}，特別號${eh?'中':'冇中'}，總 ${mh.length+(eh?1:0)}（隨機期望正碼約0.86，計埋特別號1.00）`;}).join('<br>')
+    :'下一期未攪珠，呢三款係預登記池，攪珠後自動對數。';
+  $('tbody').innerHTML=STATS.byFollow.map(s=>`<tr data-n="${s.n}"><td><b>${pad(s.n)}</b></td><td>${s.follow}</td><td>${s.cat}</td><td>${s.freq}</td><td>${s.omission}</td><td>${s.recent}</td><td>${(s.share*100).toFixed(1)}%</td><td>${s.concRank||'未入圍'}</td></tr>`).join('');
+  document.querySelectorAll('tr[data-n]').forEach(tr=>tr.onclick=()=>detail(+tr.dataset.n));
+  detail(11); renderPick();
+}
+function detail(n){const s=STATS.arr.find(x=>x.n===n); if(!s)return;
+  const rows=Object.entries(s.contrib).sort((a,b)=>b[1]-a[1]).map(([b,c])=>`<tr><td>來源 ${pad(+b)}</td><td>${c} 次</td><td style="width:45%"><div class="bar"><i style="width:${s.follow?c/s.follow*100:0}%"></i></div></td><td>${s.follow?(c/s.follow*100).toFixed(1):0}%</td></tr>`).join('');
+  $('detail').innerHTML=`<h3>${pad(n)} 號集中度拆解</h3><p>跟隨總數 <b>${s.follow}</b> 次，頭3來源合計 ${s.top3} 次，佔 <b>${(s.share*100).toFixed(1)}%</b>，集中度排名 ${s.concRank||'未入圍（跟隨少過12）'}；直接頻率 ${s.freq}，遺漏 ${s.omission}，近期20 ${s.recent}。</p><table>${rows}</table>`;}
+function comb(n,k){if(n<k)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)}
+function renderPick(){
+  $('pick').innerHTML=Array.from({length:49},(_,i)=>i+1).map(n=>`<button data-p="${n}" class="${picked.has(n)?'on':''}">${pad(n)}</button>`).join('');
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const n=+b.dataset.p;picked.has(n)?picked.delete(n):picked.add(n);renderPick();});
+  const ns=[...picked].sort((a,b)=>a-b), latest=DATA.draws[DATA.draws.length-1];
+  const mh=ns.filter(n=>latest.numbers.includes(n));
+  $('pickInfo').innerHTML=ns.length?`已揀 ${ns.length} 個：${ns.map(pad).join('、')}；注數 C(${ns.length},6)=${comb(ns.length,6)} 注，成本 $${comb(ns.length,6)*10}；對最新 ${latest.id} 中正碼 ${mh.length} 個，特別號${ns.includes(latest.extra)?'中':'冇中'}。`:'撳號碼揀自選池。';
+  const saved=JSON.parse(localStorage.getItem('mark6-saved')||'[]');
+  $('saved').innerHTML=saved.length?'<h3>已儲存自選池</h3>'+saved.map((p,i)=>`<p>${p.map(pad).join('、')}（${comb(p.length,6)}注，$${comb(p.length,6)*10}） <button data-del="${i}">刪除</button></p>`).join(''):'';
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{saved.splice(+b.dataset.del,1);localStorage.setItem('mark6-saved',JSON.stringify(saved));renderPick();});
+}
+$('clearPick').onclick=()=>{picked.clear();renderPick();};
+$('savePick').onclick=()=>{if(picked.size<6){alert('最少揀6個號碼');return}
+  localStorage.setItem('mark6-pick',JSON.stringify([...picked]));
+  const saved=JSON.parse(localStorage.getItem('mark6-saved')||'[]');saved.push([...picked].sort((a,b)=>a-b));
+  localStorage.setItem('mark6-saved',JSON.stringify(saved));renderPick();};
+$('spin').onclick=()=>{const pool=Array.from({length:49},(_,i)=>i+1);sim=[];
+  for(let i=0;i<7;i++)sim.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+  let shown=0;$('sim').innerHTML='攪珠中…';
+  const t=setInterval(()=>{shown++;const nums=sim.slice(0,Math.min(shown,6)).sort((a,b)=>a-b);
+    $('sim').innerHTML=balls(nums,shown>=7?sim[6]:null); if(shown>=7)clearInterval(t);},450);};
+$('loadSim').onclick=()=>{if(sim.length<7){alert('先攪珠');return}picked=new Set(sim.slice(0,6));renderPick();};
+fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;
+  const sel=$('source'); DATA.draws.forEach((dr,i)=>{if(i>=99){const o=document.createElement('option');o.value=i;o.textContent=dr.id;sel.appendChild(o);}});
+  sel.value=DATA.draws.length-1; sel.onchange=render; render();
+}).catch(e=>{$('meta').textContent='數據載入失敗：'+e;});
+</script></body></html>
