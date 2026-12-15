@@ -18,7 +18,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;borde
 <h1>🎱 Mark 6 攪珠分析</h1><div class="sub" id="meta">載入數據中…</div>
 
 <section><h2>最新一期</h2><div id="latest"></div>
-<div class="row"><label>來源期（用嚟估下一期）<select id="source"></select></label><span class="mut" id="windowInfo"></span></div>
+<div class="row"><label>來源期（用嚟估下一期）<select id="source"></select></label></div><div class="mut" id="windowInfo" style="margin-top:8px;line-height:2"></div>
 <p class="mut">揀舊期可以重做對數，例如來源 26/130 估 26/131。</p></section>
 
 <section><h2>三款池</h2><div class="grid" id="pools"></div><div id="check" class="mut"></div></section>
@@ -31,7 +31,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;borde
 <p id="pickInfo"></p><div class="row"><button id="clearPick">清除</button><button id="savePick" class="primary">儲存自選池（只存自己部機）</button></div>
 <div id="saved"></div></section>
 
-<section><h2>模擬攪珠</h2><canvas id="machine" width="520" height="520" aria-label="49個波喺圓圈入面彈跳嘅攪珠機"></canvas><div id="sim">49個波喺圈入面彈緊，撳開始逐個彈出。</div><div class="row"><button id="spin" class="primary">開始攪珠</button><button id="loadSim">載入自選池</button></div></section>
+<section><h2>模擬攪珠</h2><canvas id="machine" width="520" height="520" aria-label="49個波喺圓圈入面彈跳扮攪珠嘅模擬機"></canvas><div id="sim">撳開始攪珠，49個波會喺圈入面彈彈下，之後直接顯示結果。</div><div class="row"><button id="spin" class="primary">開始攪珠</button><button id="loadSim">載入自選池</button></div></section>
 
 <section class="warn"><b>講清楚：</b>呢個係研究篩選工具，唔係買飛建議。之前回測證據弱，冇可靠預測優勢；每期攪珠都係隨機，唔好加大注碼，唔好追注。數據來自 hkmark6.net 歷史頁（註明按香港賽馬會公布編製），如有出入以香港賽馬會公布為準。</section>
 </div>
@@ -71,7 +71,7 @@ function render(){
   const latest=DATA.draws[DATA.draws.length-1];
   $('meta').textContent=`數據更新至 ${DATA.updated_to}，共 ${DATA.draws.length} 期；自動更新後重新整理頁面就見到新一期。`;
   $('latest').innerHTML=`<b>${latest.id}</b><br>${balls(latest.numbers,latest.extra)}`;
-  $('windowInfo').textContent=`來源 ${SRC.id}：${balls(SRC.numbers,SRC.extra,true)} 窗口 ${STATS.win[0].id}–${SRC.id}（100期），觸發 ${STATS.triggers} 次，跟隨總數 ${STATS.triggers*7}`;
+  $('windowInfo').innerHTML=`來源 ${SRC.id}：${balls(SRC.numbers,SRC.extra,true)} 窗口 ${STATS.win[0].id}–${SRC.id}（100期），觸發 ${STATS.triggers} 次，跟隨總數 ${STATS.triggers*7}`;
   $('pools').innerHTML=STATS.pools.map(p=>`<div class="pool"><h3>${p.name}</h3>${balls(poolNums(p),null,true)}
     <p class="mut">7個號碼，7注，假設成本 $70<br>${p.items.map(s=>`${pad(s.n)}：跟隨${s.follow}，頭3佔${(s.share*100).toFixed(1)}%`).join('<br>')}</p></div>`).join('');
   const next=DATA.draws[idx+1];
@@ -102,54 +102,44 @@ $('savePick').onclick=()=>{if(picked.size<6){alert('最少揀6個號碼');return
   localStorage.setItem('mark6-pick',JSON.stringify([...picked]));
   const saved=JSON.parse(localStorage.getItem('mark6-saved')||'[]');saved.push([...picked].sort((a,b)=>a-b));
   localStorage.setItem('mark6-saved',JSON.stringify(saved));renderPick();};
-// 物理攪珠機：49個波喺圓圈入面受重力、氣流、波同波/圈壁碰撞彈跳
+// 模擬攪珠：49波喺圈入面彈彈下扮攪珠，波同波穿透唔碰撞，只撞圈邊反彈；短時間後直接顯示6+特別
 const cv=$('machine'),ctx=cv.getContext('2d'),W=520,C=W/2,R=248,BR=21;
-let phys=[],ejecting=null,spinning=false;
-function resetPhys(){phys=[];for(let n=1;n<=49;n++){let x,y,ok,tries=0;
-  do{const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*(R-BR-4);x=C+Math.cos(a)*d;y=C+Math.sin(a)*d;
-  ok=phys.every(b=>Math.hypot(b.x-x,b.y-y)>BR*2+1);}while(!ok&&++tries<200);
-  const a=Math.random()*Math.PI*2,sp=1.5+Math.random()*2.5;
-  phys.push({n,x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,out:false});}}
+let phys=[],spinning=false,energy=1;
+function resetPhys(){phys=[];for(let n=1;n<=49;n++){
+  const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*(R-BR-6);
+  const va=Math.random()*Math.PI*2,sp=1.2+Math.random()*1.8;
+  phys.push({n,x:C+Math.cos(a)*d,y:C+Math.sin(a)*d,vx:Math.cos(va)*sp,vy:Math.sin(va)*sp});}}
 function stepPhys(){
-  for(const b of phys){if(b.out)continue;
-    b.vy+=0.045; // 重力
-    if(Math.random()<0.012){b.vx+=(Math.random()-0.5)*3.2;b.vy-=Math.random()*3.6;} // 底部氣流吹起
-    b.vx*=0.999;b.vy*=0.999;b.x+=b.vx;b.y+=b.vy;
+  for(const b of phys){
+    b.x+=b.vx*energy;b.y+=b.vy*energy;
     const dx=b.x-C,dy=b.y-C,d=Math.hypot(dx,dy)||1,max=R-BR;
-    if(d>max){const nx=dx/d,ny=dy/d;b.x=C+nx*max;b.y=C+ny*max;const vn=b.vx*nx+b.vy*ny;
-      if(vn>0){b.vx-=1.82*vn*nx;b.vy-=1.82*vn*ny;b.vx+=(Math.random()-0.5)*0.7;}} // 撞圈壁反彈
+    if(d>max){const nx=dx/d,ny=dy/d;b.x=C+nx*max;b.y=C+ny*max;
+      const vn=b.vx*nx+b.vy*ny;
+      if(vn>0){b.vx-=2*vn*nx;b.vy-=2*vn*ny;}} // 只撞圈邊反彈，波同波穿透
   }
-  for(let i=0;i<phys.length;i++)for(let j=i+1;j<phys.length;j++){const a=phys[i],b=phys[j];if(a.out||b.out)continue;
-    let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),min=BR*2;
-    if(d>0&&d<min){dx/=d;dy/=d;const push=(min-d)/2;a.x-=dx*push;a.y-=dy*push;b.x+=dx*push;b.y+=dy*push;
-      const rvx=b.vx-a.vx,rvy=b.vy-a.vy,vn=rvx*dx+rvy*dy;
-      if(vn<0){const imp=-vn*0.92;a.vx-=imp*dx;a.vy-=imp*dy;b.vx+=imp*dx;b.vy+=imp*dy;}}} // 波撞波
-  if(ejecting){const b=ejecting;b.x+=(C-b.x)*0.09;b.y+=(34-b.y)*0.09; // 彈出到頂部出口
-    if(Math.hypot(C-b.x,34-b.y)<5){b.out=true;ejecting=null;}}
   ctx.clearRect(0,0,W,W);
   ctx.beginPath();ctx.arc(C,C,R+5,0,Math.PI*2);ctx.strokeStyle='#f59e0b';ctx.lineWidth=7;ctx.stroke();
   ctx.beginPath();ctx.arc(C,C,R,0,Math.PI*2);ctx.strokeStyle='rgba(148,163,184,.45)';ctx.lineWidth=2;ctx.stroke();
-  for(const b of phys){if(b.out)continue;
-    const hue=(b.n*47)%360,g=ctx.createRadialGradient(b.x-7,b.y-8,3,b.x,b.y,BR);
-    g.addColorStop(0,'#fff7ed');g.addColorStop(.35,`hsl(${hue} 85% 62%)`);g.addColorStop(1,`hsl(${hue} 80% 38%)`);
+  for(const b of phys){
+    const g=ctx.createRadialGradient(b.x-7,b.y-8,3,b.x,b.y,BR);
+    g.addColorStop(0,'#fde68a');g.addColorStop(.45,'#f59e0b');g.addColorStop(1,'#d97706'); // 固定橙波
     ctx.beginPath();ctx.arc(b.x,b.y,BR,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
-    ctx.strokeStyle='rgba(255,255,255,.65)';ctx.stroke();
+    ctx.strokeStyle='rgba(255,255,255,.55)';ctx.stroke();
     ctx.fillStyle='#111827';ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText(pad(b.n),b.x,b.y+1);}
   requestAnimationFrame(stepPhys);
 }
 resetPhys();stepPhys();
-$('spin').onclick=()=>{if(spinning)return;spinning=true;resetPhys();sim=[];
+$('spin').onclick=()=>{if(spinning)return;spinning=true;sim=[];
   const pool=Array.from({length:49},(_,i)=>i+1);
   for(let i=0;i<7;i++)sim.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
-  // 攪勻一陣先逐個彈出，其餘波繼續喺圈入面彈
-  for(const b of phys){b.vx+=(Math.random()-0.5)*7;b.vy-=Math.random()*6;}
-  let shown=0;$('sim').innerHTML='攪珠中，49個波彈緊…';
-  const t=setInterval(()=>{if(ejecting)return;
-    const target=phys.find(b=>b.n===sim[shown]);if(target)ejecting=target;shown++;
-    const nums=sim.slice(0,Math.min(shown,6)).sort((a,b)=>a-b);
-    $('sim').innerHTML='已彈出：'+balls(nums,shown>=7?sim[6]:null)+(shown<7?' <span class="mut">其餘波繼續彈…</span>':'');
-    if(shown>=7){clearInterval(t);spinning=false;}},950);};
+  energy=3.2; // 撳制後加速彈彈下扮攪珠
+  for(const b of phys){const a=Math.random()*Math.PI*2;b.vx=Math.cos(a)*(2+Math.random()*2);b.vy=Math.sin(a)*(2+Math.random()*2);}
+  $('sim').textContent='攪珠中，49個波彈緊…';
+  setTimeout(()=>{energy=1;spinning=false;
+    const nums=sim.slice(0,6).sort((a,b)=>a-b);
+    $('sim').innerHTML='模擬結果：'+balls(nums,sim[6]);
+  },1800);};
 $('loadSim').onclick=()=>{if(sim.length<7){alert('先攪珠');return}picked=new Set(sim.slice(0,6));renderPick();};
 fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;
   const sel=$('source'); DATA.draws.forEach((dr,i)=>{if(i>=99){const o=document.createElement('option');o.value=i;o.textContent=dr.id;sel.appendChild(o);}});
