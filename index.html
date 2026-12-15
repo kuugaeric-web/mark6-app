@@ -5,12 +5,15 @@
 :root{--bg:#0f172a;--card:#1e293b;--ink:#f8fafc;--mut:#94a3b8;--acc:#f59e0b;--acc2:#38bdf8;--line:#334155}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
 .wrap{max-width:1080px;margin:auto;padding:16px}h1{margin:8px 0 4px}.sub,.mut{color:var(--mut)}section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
-.ball{display:inline-flex;width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#fbbf24,#d97706);color:#111827;font-weight:800;align-items:center;justify-content:center;margin:3px}
-.ball.extra{background:linear-gradient(145deg,#e2e8f0,#94a3b8);box-shadow:0 0 0 3px var(--acc)}
+.ball{display:inline-flex;width:42px;height:42px;border-radius:50%;color:#fff;font-weight:800;align-items:center;justify-content:center;margin:3px;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.ball.red{background:radial-gradient(circle at 32% 28%,#fca5a5,#dc2626 55%,#991b1b)}
+.ball.blue{background:radial-gradient(circle at 32% 28%,#93c5fd,#2563eb 55%,#1e3a8a)}
+.ball.green{background:radial-gradient(circle at 32% 28%,#86efac,#16a34a 55%,#14532d)}
+.ball.extra{box-shadow:0 0 0 3px var(--acc)}
 .ball.small{width:34px;height:34px;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .pool{border:1px solid var(--line);border-radius:12px;padding:12px}button,select,input{background:#0b1220;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px}button{cursor:pointer}button.primary{background:var(--acc);color:#111827;font-weight:800;border:0}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}tr[data-n]{cursor:pointer}tr[data-n]:hover{background:#273449}
-.pick{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.pick button{aspect-ratio:1;border-radius:50%;font-weight:700;padding:0}.pick button.on{background:var(--acc);color:#111827}
+.pick{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.pick button{aspect-ratio:1;border-radius:50%;font-weight:700;padding:0;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}.pick button.red{background:radial-gradient(circle at 32% 28%,#fca5a5,#dc2626 55%,#991b1b)}.pick button.blue{background:radial-gradient(circle at 32% 28%,#93c5fd,#2563eb 55%,#1e3a8a)}.pick button.green{background:radial-gradient(circle at 32% 28%,#86efac,#16a34a 55%,#14532d)}.pick button.on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--acc)}
 .bar{height:10px;background:#0b1220;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc2)}
 #machine{display:block;width:min(92vw,520px);aspect-ratio:1;margin:8px auto;background:radial-gradient(circle at 50% 40%,#1e3a5f,#0b1220 72%);border-radius:50%}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.warn{border-left:4px solid var(--acc);padding-left:10px;color:#fde68a}
 @media(max-width:640px){.pick{grid-template-columns:repeat(7,1fr)}table{font-size:12px}.ball{width:36px;height:36px}}
@@ -23,7 +26,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;borde
 
 <section><h2>三款池</h2><div class="grid" id="pools"></div><div id="check" class="mut"></div></section>
 
-<section><h2>49 個號碼表</h2><p class="mut">跟隨次數由高至低；撳任何一行睇來源分解同集中度。</p>
+<section><h2>49 個號碼表</h2><p class="mut">跟隨次數由高至低；撳任何一行睇來源分解同集中度。波色跟六合彩官方紅藍綠分色：紅波17個、藍波16個、綠波16個。</p>
 <div style="overflow:auto"><table><thead><tr><th>號碼</th><th>跟隨</th><th>高/中/低</th><th>直接頻率</th><th>遺漏</th><th>近期20</th><th>頭3佔比</th><th>集中度排名</th></tr></thead><tbody id="tbody"></tbody></table></div>
 <div id="detail"></div></section>
 
@@ -38,7 +41,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;borde
 <script>
 const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
 let DATA=null, STATS=null, SRC=null, picked=new Set(JSON.parse(localStorage.getItem('mark6-pick')||'[]')), sim=[];
-const balls=(nums,extra,small=false)=>nums.map(n=>`<span class="ball${small?' small':''}">${pad(n)}</span>`).join('')+(extra?` <span class="mut">＋特別號</span> <span class="ball extra${small?' small':''}">${pad(extra)}</span>`:'');
+const RED=new Set([1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46]),BLUE=new Set([3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48]);
+const ballColor=n=>RED.has(n)?'red':BLUE.has(n)?'blue':'green'; // 其餘16個係綠波：5,6,11,16,17,21,22,27,28,32,33,38,39,43,44,49
+const balls=(nums,extra,small=false)=>nums.map(n=>`<span class="ball ${ballColor(n)}${small?' small':''}">${pad(n)}</span>`).join('')+(extra?` <span class="mut">＋特別號</span> <span class="ball ${ballColor(extra)} extra${small?' small':''}">${pad(extra)}</span>`:'');
 function analyse(idx){
   const draws=DATA.draws, src=draws[idx], win=draws.slice(idx-99,idx+1), ballsSrc=[...src.numbers,src.extra];
   const st={}; for(let n=1;n<=49;n++) st[n]={n,follow:0,contrib:Object.fromEntries(ballsSrc.map(b=>[b,0])),freq:0,omission:null,recent:0};
@@ -79,16 +84,16 @@ function render(){
     STATS.pools.map(p=>{const ns=poolNums(p),mh=ns.filter(n=>next.numbers.includes(n)),eh=ns.includes(next.extra);
       return `${p.name}：中正碼 ${mh.length} 個${mh.length?'（'+mh.map(pad).join('、')+'）':''}，特別號${eh?'中':'冇中'}，總 ${mh.length+(eh?1:0)}（隨機期望正碼約0.86，計埋特別號1.00）`;}).join('<br>')
     :'下一期未攪珠，呢三款係預登記池，攪珠後自動對數。';
-  $('tbody').innerHTML=STATS.byFollow.map(s=>`<tr data-n="${s.n}"><td><b>${pad(s.n)}</b></td><td>${s.follow}</td><td>${s.cat}</td><td>${s.freq}</td><td>${s.omission}</td><td>${s.recent}</td><td>${(s.share*100).toFixed(1)}%</td><td>${s.concRank||'未入圍'}</td></tr>`).join('');
+  $('tbody').innerHTML=STATS.byFollow.map(s=>`<tr data-n="${s.n}"><td><span class="ball ${ballColor(s.n)} small">${pad(s.n)}</span></td><td>${s.follow}</td><td>${s.cat}</td><td>${s.freq}</td><td>${s.omission}</td><td>${s.recent}</td><td>${(s.share*100).toFixed(1)}%</td><td>${s.concRank||'未入圍'}</td></tr>`).join('');
   document.querySelectorAll('tr[data-n]').forEach(tr=>tr.onclick=()=>detail(+tr.dataset.n));
   detail(11); renderPick();
 }
 function detail(n){const s=STATS.arr.find(x=>x.n===n); if(!s)return;
-  const rows=Object.entries(s.contrib).sort((a,b)=>b[1]-a[1]).map(([b,c])=>`<tr><td>來源 ${pad(+b)}</td><td>${c} 次</td><td style="width:45%"><div class="bar"><i style="width:${s.follow?c/s.follow*100:0}%"></i></div></td><td>${s.follow?(c/s.follow*100).toFixed(1):0}%</td></tr>`).join('');
-  $('detail').innerHTML=`<h3>${pad(n)} 號集中度拆解</h3><p>跟隨總數 <b>${s.follow}</b> 次，頭3來源合計 ${s.top3} 次，佔 <b>${(s.share*100).toFixed(1)}%</b>，集中度排名 ${s.concRank||'未入圍（跟隨少過12）'}；直接頻率 ${s.freq}，遺漏 ${s.omission}，近期20 ${s.recent}。</p><table>${rows}</table>`;}
+  const rows=Object.entries(s.contrib).sort((a,b)=>b[1]-a[1]).map(([b,c])=>`<tr><td>來源 <span class="ball ${ballColor(+b)} small">${pad(+b)}</span></td><td>${c} 次</td><td style="width:45%"><div class="bar"><i style="width:${s.follow?c/s.follow*100:0}%"></i></div></td><td>${s.follow?(c/s.follow*100).toFixed(1):0}%</td></tr>`).join('');
+  $('detail').innerHTML=`<h3><span class="ball ${ballColor(n)} small">${pad(n)}</span> 號集中度拆解</h3><p>跟隨總數 <b>${s.follow}</b> 次，頭3來源合計 ${s.top3} 次，佔 <b>${(s.share*100).toFixed(1)}%</b>，集中度排名 ${s.concRank||'未入圍（跟隨少過12）'}；直接頻率 ${s.freq}，遺漏 ${s.omission}，近期20 ${s.recent}。</p><table>${rows}</table>`;}
 function comb(n,k){if(n<k)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)}
 function renderPick(){
-  $('pick').innerHTML=Array.from({length:49},(_,i)=>i+1).map(n=>`<button data-p="${n}" class="${picked.has(n)?'on':''}">${pad(n)}</button>`).join('');
+  $('pick').innerHTML=Array.from({length:49},(_,i)=>i+1).map(n=>`<button data-p="${n}" class="${ballColor(n)}${picked.has(n)?' on':''}">${pad(n)}</button>`).join('');
   document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const n=+b.dataset.p;picked.has(n)?picked.delete(n):picked.add(n);renderPick();});
   const ns=[...picked].sort((a,b)=>a-b), latest=DATA.draws[DATA.draws.length-1];
   const mh=ns.filter(n=>latest.numbers.includes(n));
@@ -122,10 +127,11 @@ function stepPhys(){
   ctx.beginPath();ctx.arc(C,C,R,0,Math.PI*2);ctx.strokeStyle='rgba(148,163,184,.45)';ctx.lineWidth=2;ctx.stroke();
   for(const b of phys){
     const g=ctx.createRadialGradient(b.x-7,b.y-8,3,b.x,b.y,BR);
-    g.addColorStop(0,'#fde68a');g.addColorStop(.45,'#f59e0b');g.addColorStop(1,'#d97706'); // 固定橙波
+    const stops={red:['#fca5a5','#dc2626','#991b1b'],blue:['#93c5fd','#2563eb','#1e3a8a'],green:['#86efac','#16a34a','#14532d']}[ballColor(b.n)];
+    g.addColorStop(0,stops[0]);g.addColorStop(.45,stops[1]);g.addColorStop(1,stops[2]); // 跟官方紅藍綠分色
     ctx.beginPath();ctx.arc(b.x,b.y,BR,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
     ctx.strokeStyle='rgba(255,255,255,.55)';ctx.stroke();
-    ctx.fillStyle='#111827';ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle='#fff';ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText(pad(b.n),b.x,b.y+1);}
   requestAnimationFrame(stepPhys);
 }
