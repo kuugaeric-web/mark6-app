@@ -34,6 +34,17 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;borde
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.warn{border-left:5px solid var(--acc)}
 @media(max-width:640px){table{font-size:12px}.ball{width:52px;height:52px;font-size:19px}.ball.small{width:34px;height:34px;font-size:14px}}
 .pool-note{display:block;margin-top:8px}
+.stat-card{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fbfdff;margin:14px 0}
+.stat-card h3{margin:2px 0 12px;font-size:21px}.stat-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.hot-row{display:flex;gap:14px;flex-wrap:wrap}.hot-item{text-align:center;cursor:pointer;background:none;border:0;padding:0}.hot-item .cnt{display:block;font-weight:900;margin-top:2px}
+.tail-chart{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:8px}.tail-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.tail-bar{width:100%;max-width:54px;background:#c4b5fd;border-radius:8px 8px 4px 4px;min-height:6px}.tail-bar.max{background:#7c3aed}.tail-bar.min{background:#f5b301}
+.tail-num{font-weight:900;margin-bottom:4px}.tail-lab{color:var(--mut);margin-top:6px;font-size:14px}
+.dist{margin:10px 0}.dist-bar{display:flex;height:34px;border-radius:99px;overflow:hidden;color:#fff;font-weight:900;font-size:15px}
+.dist-bar span{display:flex;align-items:center;justify-content:center;min-width:0;white-space:nowrap;overflow:hidden}
+.seg-odd{background:#f97316}.seg-even{background:#2563eb}.seg-big{background:#dc2626}.seg-small{background:#0d9488}
+.seg-red{background:#dc2626}.seg-blue{background:#2563eb}.seg-green{background:#16a34a}
+.stat-sel{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.stat-sel button.on{background:var(--acc);border-color:var(--acc);font-weight:900}
 </style></head><body>
 <header class="hero"><div class="wrap">
 <span class="badge">公開試版 · 任何人開到</span>
@@ -45,9 +56,17 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;borde
 <p class="mut">揀舊期可以重做對數，例如來源 26/130 估 26/131。</p></div>
 </div></header>
 <div class="wrap">
-<nav><a href="#pools-sec">三款池</a><a href="#table-sec">集中度拆解</a><a href="#pools-sec">重做驗證</a><a href="#pick-sec">自選池計成本</a><a href="#sim-sec">模擬攪珠機</a><a href="#warn-sec">公開同自動更新</a></nav>
+<nav><a href="#pools-sec">三款池</a><a href="#stats-sec">統計一覽</a><a href="#table-sec">集中度拆解</a><a href="#pools-sec">重做驗證</a><a href="#pick-sec">自選池計成本</a><a href="#sim-sec">模擬攪珠機</a><a href="#warn-sec">公開同自動更新</a></nav>
 
 <section id="pools-sec"><h2>下一期三款池</h2><p class="mut">三款都係 7 個號碼、7 注、$70，隨機期望一樣：中正碼約 0.86 個，計埋特別號約 1.00 個。分別只係篩選方法，唔係邊款「穩中啲」。撳任何號碼波睇佢嘅數據。</p><div class="grid" id="pools"></div><div id="check" class="mut"></div></section>
+
+<section id="stats-sec"><h2>統計一覽</h2>
+<p class="mut">以下統計以所揀來源期為最後一期，<b>只計正碼，唔計特別號</b>（冷門「未出期數」一項例外，會講明連特別號計）。大＝25–49，小＝1–24。呢啲係過去分佈，唔代表下期會跟住出。</p>
+<div class="row stat-sel"><b>近幾期：</b><span id="statBtns"></span><span class="mut" id="statRange"></span></div>
+<div class="stat-card"><div class="stat-head"><h3 id="hotTitle">熱門號碼</h3><span class="mut">正碼出現次數最高5個，撳波睇拆解</span></div><div class="hot-row" id="hotNums"></div><p class="mut" id="coldNums" style="margin-bottom:0"></p></div>
+<div class="stat-card"><div class="stat-head"><h3>尾數熱門</h3><span class="mut" id="tailNote"></span></div><div class="tail-chart" id="tailChart"></div></div>
+<div class="stat-card"><h3>單雙 · 大小 · 波色分佈</h3><div id="distBars"></div></div>
+</section>
 
 <section id="table-sec"><h2>49 個號碼表</h2><p class="mut">跟隨次數由高至低；撳任何一行睇來源分解同集中度。波色跟六合彩官方紅藍綠分色：紅波17個、藍波16個、綠波16個。</p>
 <div style="overflow:auto"><table><thead><tr><th>號碼</th><th>跟隨</th><th>高/中/低</th><th>直接頻率</th><th>遺漏</th><th>近期20</th><th>頭3佔比</th><th>集中度排名</th></tr></thead><tbody id="tbody"></tbody></table></div>
@@ -63,7 +82,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;borde
 </div>
 <script>
 const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
-let DATA=null, STATS=null, SRC=null, picked=new Set(JSON.parse(localStorage.getItem('mark6-pick')||'[]')), sim=[];
+let DATA=null, STATS=null, SRC=null, statN=30, picked=new Set(JSON.parse(localStorage.getItem('mark6-pick')||'[]')), sim=[];
 const RED=new Set([1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46]),BLUE=new Set([3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48]);
 const ballColor=n=>RED.has(n)?'red':BLUE.has(n)?'blue':'green'; // 其餘16個係綠波：5,6,11,16,17,21,22,27,28,32,33,38,39,43,44,49
 const balls=(nums,extra,small=false)=>nums.map(n=>`<span class="ball ${ballColor(n)}${small?' small':''}">${pad(n)}</span>`).join('')+(extra?` <span class="mut">＋特別號</span> <span class="ball ${ballColor(extra)} extra${small?' small':''}">${pad(extra)}</span>`:`<div class="pool-note">下一期預登記三款池 · 截止 21:15</div>`);
@@ -109,9 +128,39 @@ function render(){
     STATS.pools.map(p=>{const ns=poolNums(p),mh=ns.filter(n=>next.numbers.includes(n)),eh=ns.includes(next.extra);
       return `${p.name}：中正碼 ${mh.length} 個${mh.length?'（'+mh.map(pad).join('、')+'）':''}，特別號${eh?'中':'冇中'}，總 ${mh.length+(eh?1:0)}（隨機期望正碼約0.86，計埋特別號1.00）`;}).join('<br>')
     :'下一期未攪珠，呢三款係預登記池，攪珠後自動對數。';
+  renderStats(idx);
   $('tbody').innerHTML=STATS.byFollow.map(s=>`<tr data-n="${s.n}"><td><span class="ball ${ballColor(s.n)} small">${pad(s.n)}</span></td><td>${s.follow}</td><td>${s.cat}</td><td>${s.freq}</td><td>${s.omission}</td><td>${s.recent}</td><td>${(s.share*100).toFixed(1)}%</td><td>${s.concRank||'未入圍'}</td></tr>`).join('');
   document.querySelectorAll('tr[data-n]').forEach(tr=>tr.onclick=()=>detail(+tr.dataset.n));
   detail(11); renderPick();
+}
+
+function renderStats(idx){
+  const N=Math.min(statN,idx+1), draws=DATA.draws.slice(idx-N+1,idx+1);
+  const cnt=Array(50).fill(0); let odd=0,big=0; const col={red:0,blue:0,green:0}, tail=Array(10).fill(0);
+  draws.forEach(d=>d.numbers.forEach(n=>{cnt[n]++; if(n%2)odd++; if(n>=25)big++; col[ballColor(n)]++; tail[n%10]++;}));
+  const total=N*6, pct=v=>Math.round(v/total*100);
+  $('statRange').textContent=`（${draws[0].id}–${draws[draws.length-1].id}，共${N}期、${total}個正碼）`;
+  $('hotTitle').textContent=`近${N}期熱門號碼`;
+  $('statBtns').innerHTML=[10,20,30,50,100].map(v=>`<button data-statn="${v}" class="${v===statN?'on':''}">${v}期</button>`).join(' ');
+  document.querySelectorAll('[data-statn]').forEach(b=>b.onclick=()=>{statN=+b.dataset.statn;renderStats(idx);});
+  const ranked=Array.from({length:49},(_,i)=>i+1).sort((a,b)=>cnt[b]-cnt[a]||a-b);
+  $('hotNums').innerHTML=ranked.slice(0,5).map(n=>`<button class="hot-item" data-hot="${n}" title="睇${pad(n)}號拆解"><span class="ball ${ballColor(n)}">${pad(n)}</span><span class="cnt">${cnt[n]}次</span></button>`).join('');
+  document.querySelectorAll('[data-hot]').forEach(b=>b.onclick=()=>{detail(+b.dataset.hot);document.getElementById('table-sec').scrollIntoView({behavior:'smooth'});});
+  const minC=Math.min(...cnt.slice(1)), cold=ranked.filter(n=>cnt[n]===minC);
+  // 最耐未出：連特別號計，由來源期向前數
+  let longest={n:0,miss:-1};
+  for(let n=1;n<=49;n++){let m=0;while(idx-m>=0 && !DATA.draws[idx-m].numbers.includes(n) && DATA.draws[idx-m].extra!==n)m++;if(m>longest.miss)longest={n,miss:m};}
+  const tieC=cnt[ranked[4]], tied=ranked.slice(5).filter(n=>cnt[n]===tieC);
+  $('coldNums').innerHTML=(tied.length?`第5位同分（${tieC}次）仲有：${tied.map(n=>pad(n)+'號').join('、')}，上面按號碼細排先。<br>`:'')+`冷門（正碼最少，${minC}次）：${cold.map(n=>pad(n)+'號').join('、')} · 最耐未出：${pad(longest.n)}號連特別號計 ${longest.miss} 期未出`;
+  const tMax=Math.max(...tail),tMin=Math.min(...tail);
+  $('tailNote').textContent=`尾${tail.indexOf(tMax)}最熱（${tMax}次）· 尾${tail.indexOf(tMin)}最冷（${tMin}次）`;
+  $('tailChart').innerHTML=tail.map((c,t)=>`<div class="tail-col"><div class="tail-num">${c}</div><div class="tail-bar${c===tMax?' max':c===tMin?' min':''}" style="height:${Math.max(6,c/tMax*92)}px"></div><div class="tail-lab">尾${t}</div></div>`).join('');
+  const bar=(segs)=>`<div class="dist"><div class="dist-bar">${segs.map(([lab,v,cls])=>`<span class="${cls}" style="width:${v/total*100}%">${lab} ${pct(v)}%</span>`).join('')}</div></div>`;
+  $('distBars').innerHTML=
+    bar([[`單`,odd,'seg-odd'],[`雙`,total-odd,'seg-even']])+
+    bar([[`大`,big,'seg-big'],[`小`,total-big,'seg-small']])+
+    bar([[`紅波`,col.red,'seg-red'],[`藍波`,col.blue,'seg-blue'],[`綠波`,col.green,'seg-green']])+
+    `<p class="mut" style="margin-bottom:0">次數：單${odd}／雙${total-odd}，大${big}／小${total-big}，紅${col.red}／藍${col.blue}／綠${col.green}（共${total}個正碼）。</p>`;
 }
 function detail(n){const s=STATS.arr.find(x=>x.n===n); if(!s)return;
   const rows=Object.entries(s.contrib).sort((a,b)=>b[1]-a[1]).map(([b,c])=>`<tr><td>來源 <span class="ball ${ballColor(+b)} small">${pad(+b)}</span></td><td>${c} 次</td><td style="width:45%"><div class="bar"><i style="width:${s.follow?c/s.follow*100:0}%"></i></div></td><td>${s.follow?(c/s.follow*100).toFixed(1):0}%</td></tr>`).join('');
