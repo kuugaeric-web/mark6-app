@@ -2,48 +2,70 @@
 <html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mark 6 攪珠分析</title>
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--ink:#f8fafc;--mut:#94a3b8;--acc:#f59e0b;--acc2:#38bdf8;--line:#334155}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:1080px;margin:auto;padding:16px}h1{margin:8px 0 4px}.sub,.mut{color:var(--mut)}section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
-.ball{display:inline-flex;width:42px;height:42px;border-radius:50%;color:#fff;font-weight:800;align-items:center;justify-content:center;margin:3px;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+:root{--ink:#102033;--mut:#64748b;--acc:#f5b301;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:#edf2f7;color:var(--ink)}
+.hero{background:radial-gradient(ellipse at 85% 0%,rgba(56,189,248,.35),transparent 55%),linear-gradient(160deg,#06283d 0%,#0a3a52 55%,#0e5a74 100%);color:#fff;padding:28px 18px 34px;border-radius:0 0 28px 28px}
+.hero .wrap{max-width:1080px;margin:auto;padding:0}
+.badge{display:inline-block;background:var(--acc);color:#111827;font-weight:900;border-radius:99px;padding:7px 16px;font-size:15px}
+h1{font-size:clamp(34px,7vw,52px);margin:16px 0 8px;letter-spacing:.5px}
+.lede{color:#cbd5e1;font-size:clamp(16px,3.5vw,20px);line-height:1.6;max-width:820px}
+.latest-card{background:linear-gradient(150deg,rgba(30,80,110,.85),rgba(14,60,90,.85));border:1px solid rgba(148,197,255,.35);border-radius:22px;padding:20px;margin-top:20px}
+.latest-card h2{margin:0 0 6px;font-size:26px}.next{color:#facc15;font-weight:800;font-size:18px;margin:6px 0 14px}
+.latest-card .mut{color:#cbd5e1;line-height:1.7}
+.ball{display:inline-flex;width:64px;height:64px;border-radius:50%;color:#fff;font-weight:900;font-size:22px;align-items:center;justify-content:center;margin:4px;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:inset -6px -8px 14px rgba(0,0,0,.25),0 4px 10px rgba(0,0,0,.3)}
 .ball.red{background:radial-gradient(circle at 32% 28%,#fca5a5,#dc2626 55%,#991b1b)}
 .ball.blue{background:radial-gradient(circle at 32% 28%,#93c5fd,#2563eb 55%,#1e3a8a)}
 .ball.green{background:radial-gradient(circle at 32% 28%,#86efac,#16a34a 55%,#14532d)}
-.ball.extra{box-shadow:0 0 0 3px var(--acc)}
-.ball.small{width:34px;height:34px;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.pool{border:1px solid var(--line);border-radius:12px;padding:12px}button,select,input{background:#0b1220;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px}button{cursor:pointer}button.primary{background:var(--acc);color:#111827;font-weight:800;border:0}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}tr[data-n]{cursor:pointer}tr[data-n]:hover{background:#273449}
-.pick{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.pick button{aspect-ratio:1;border-radius:50%;font-weight:700;padding:0;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}.pick button.red{background:radial-gradient(circle at 32% 28%,#fca5a5,#dc2626 55%,#991b1b)}.pick button.blue{background:radial-gradient(circle at 32% 28%,#93c5fd,#2563eb 55%,#1e3a8a)}.pick button.green{background:radial-gradient(circle at 32% 28%,#86efac,#16a34a 55%,#14532d)}.pick button.on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--acc)}
-.bar{height:10px;background:#0b1220;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc2)}
-#machine{display:block;width:min(92vw,520px);aspect-ratio:1;margin:8px auto;background:radial-gradient(circle at 50% 40%,#1e3a5f,#0b1220 72%);border-radius:50%}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.warn{border-left:4px solid var(--acc);padding-left:10px;color:#fde68a}
-@media(max-width:640px){.pick{grid-template-columns:repeat(7,1fr)}table{font-size:12px}.ball{width:36px;height:36px}}
-</style></head><body><div class="wrap">
-<h1>🎱 Mark 6 攪珠分析</h1><div class="sub" id="meta">載入數據中…</div>
+.ball.extra{box-shadow:0 0 0 4px var(--acc)}
+.ball.small{width:38px;height:38px;font-size:15px}
+.wrap{max-width:1080px;margin:auto;padding:16px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+nav a{background:#fff;color:var(--ink);text-decoration:none;font-weight:800;border-radius:99px;padding:12px 20px;box-shadow:0 2px 8px rgba(15,23,42,.08);border:1px solid var(--line)}
+section{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+section h2{font-size:28px;margin:4px 0 10px}.mut{color:var(--mut);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.pool{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fbfdff}
+button,select,input{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:16px}
+button{cursor:pointer;font-weight:700}button.primary{background:var(--acc);color:#111827;font-weight:900;border:0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}tr[data-n]{cursor:pointer}tr[data-n]:hover{background:#f1f5f9}
+.pick{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.pick button{aspect-ratio:1;border-radius:50%;font-weight:800;padding:0;color:#fff;border:0;text-shadow:0 1px 2px rgba(0,0,0,.45)}.pick button.red{background:radial-gradient(circle at 32% 28%,#fca5a5,#dc2626 55%,#991b1b)}.pick button.blue{background:radial-gradient(circle at 32% 28%,#93c5fd,#2563eb 55%,#1e3a8a)}.pick button.green{background:radial-gradient(circle at 32% 28%,#86efac,#16a34a 55%,#14532d)}.pick button.on{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--acc)}
+.bar{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#0ea5e9}
+#machine{display:block;width:min(92vw,520px);aspect-ratio:1;margin:8px auto;background:radial-gradient(circle at 50% 40%,#164e63,#082f3f 72%);border-radius:50%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.warn{border-left:5px solid var(--acc)}
+@media(max-width:640px){table{font-size:12px}.ball{width:52px;height:52px;font-size:19px}.ball.small{width:34px;height:34px;font-size:14px}}
+</style></head><body>
+<header class="hero"><div class="wrap">
+<span class="badge">公開試版 · 任何人開到</span>
+<h1>Mark 6 攪珠分析</h1>
+<p class="lede">唔係齋隨機揀號碼：用「跟隨次數」加「來源集中度」一層層篩，再預先登記三款池，開獎後照規則對數。</p>
+<div class="latest-card"><h2 id="latestTitle">最新一期</h2><div class="next" id="nextInfo"></div><div id="latest"></div>
+<p class="mut" id="meta">載入數據中…</p>
+<div class="row"><label>來源期（用嚟估下一期） <select id="source"></select></label></div><div class="mut" id="windowInfo" style="margin-top:8px;line-height:2"></div>
+<p class="mut">揀舊期可以重做對數，例如來源 26/130 估 26/131。</p></div>
+</div></header>
+<div class="wrap">
+<nav><a href="#pools-sec">三款池</a><a href="#table-sec">集中度拆解</a><a href="#pools-sec">重做驗證</a><a href="#pick-sec">自選池計成本</a><a href="#sim-sec">模擬攪珠機</a><a href="#warn-sec">公開同自動更新</a></nav>
 
-<section><h2>最新一期</h2><div id="latest"></div>
-<div class="row"><label>來源期（用嚟估下一期）<select id="source"></select></label></div><div class="mut" id="windowInfo" style="margin-top:8px;line-height:2"></div>
-<p class="mut">揀舊期可以重做對數，例如來源 26/130 估 26/131。</p></section>
+<section id="pools-sec"><h2>下一期三款池</h2><p class="mut">三款都係 7 個號碼、7 注、$70，隨機期望一樣：中正碼約 0.86 個，計埋特別號約 1.00 個。分別只係篩選方法，唔係邊款「穩中啲」。撳任何號碼波睇佢嘅數據。</p><div class="grid" id="pools"></div><div id="check" class="mut"></div></section>
 
-<section><h2>三款池</h2><div class="grid" id="pools"></div><div id="check" class="mut"></div></section>
-
-<section><h2>49 個號碼表</h2><p class="mut">跟隨次數由高至低；撳任何一行睇來源分解同集中度。波色跟六合彩官方紅藍綠分色：紅波17個、藍波16個、綠波16個。</p>
+<section id="table-sec"><h2>49 個號碼表</h2><p class="mut">跟隨次數由高至低；撳任何一行睇來源分解同集中度。波色跟六合彩官方紅藍綠分色：紅波17個、藍波16個、綠波16個。</p>
 <div style="overflow:auto"><table><thead><tr><th>號碼</th><th>跟隨</th><th>高/中/低</th><th>直接頻率</th><th>遺漏</th><th>近期20</th><th>頭3佔比</th><th>集中度排名</th></tr></thead><tbody id="tbody"></tbody></table></div>
 <div id="detail"></div></section>
 
-<section><h2>自選池</h2><div class="pick" id="pick"></div>
+<section id="pick-sec"><h2>自選池</h2><div class="pick" id="pick"></div>
 <p id="pickInfo"></p><div class="row"><button id="clearPick">清除</button><button id="savePick" class="primary">儲存自選池（只存自己部機）</button></div>
 <div id="saved"></div></section>
 
-<section><h2>模擬攪珠</h2><canvas id="machine" width="520" height="520" aria-label="49個波喺圓圈入面彈跳扮攪珠嘅模擬機"></canvas><div id="sim">撳開始攪珠，49個波會喺圈入面彈彈下，之後直接顯示結果。</div><div class="row"><button id="spin" class="primary">開始攪珠</button><button id="loadSim">載入自選池</button></div></section>
+<section id="sim-sec"><h2>模擬攪珠</h2><canvas id="machine" width="520" height="520" aria-label="49個波喺圓圈入面彈跳扮攪珠嘅模擬機"></canvas><div id="sim">撳開始攪珠，49個波會喺圈入面彈彈下，之後直接顯示結果。</div><div class="row"><button id="spin" class="primary">開始攪珠</button><button id="loadSim">載入自選池</button></div></section>
 
-<section class="warn"><b>講清楚：</b>呢個係研究篩選工具，唔係買飛建議。之前回測證據弱，冇可靠預測優勢；每期攪珠都係隨機，唔好加大注碼，唔好追注。數據來自 hkmark6.net 歷史頁（註明按香港賽馬會公布編製），如有出入以香港賽馬會公布為準。</section>
+<section class="warn" id="warn-sec"><b>講清楚：</b>呢個係研究篩選工具，唔係買飛建議。之前回測證據弱，冇可靠預測優勢；每期攪珠都係隨機，唔好加大注碼，唔好追注。數據來自 hkmark6.net 歷史頁（註明按香港賽馬會公布編製），如有出入以香港賽馬會公布為準。</section>
 </div>
 <script>
 const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
 let DATA=null, STATS=null, SRC=null, picked=new Set(JSON.parse(localStorage.getItem('mark6-pick')||'[]')), sim=[];
 const RED=new Set([1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46]),BLUE=new Set([3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48]);
 const ballColor=n=>RED.has(n)?'red':BLUE.has(n)?'blue':'green'; // 其餘16個係綠波：5,6,11,16,17,21,22,27,28,32,33,38,39,43,44,49
-const balls=(nums,extra,small=false)=>nums.map(n=>`<span class="ball ${ballColor(n)}${small?' small':''}">${pad(n)}</span>`).join('')+(extra?` <span class="mut">＋特別號</span> <span class="ball ${ballColor(extra)} extra${small?' small':''}">${pad(extra)}</span>`:'');
+const balls=(nums,extra,small=false)=>nums.map(n=>`<span class="ball ${ballColor(n)}${small?' small':''}">${pad(n)}</span>`).join('')+(extra?` <span class="mut">＋特別號</span> <span class="ball ${ballColor(extra)} extra${small?' small':''}">${pad(extra)}</span>`:`下一期預登記三款池 · 截止 21:15`);
 function analyse(idx){
   const draws=DATA.draws, src=draws[idx], win=draws.slice(idx-99,idx+1), ballsSrc=[...src.numbers,src.extra];
   const st={}; for(let n=1;n<=49;n++) st[n]={n,follow:0,contrib:Object.fromEntries(ballsSrc.map(b=>[b,0])),freq:0,omission:null,recent:0};
@@ -75,7 +97,9 @@ function render(){
   const idx=+$('source').value; STATS=analyse(idx); SRC=STATS.src;
   const latest=DATA.draws[DATA.draws.length-1];
   $('meta').textContent=`數據更新至 ${DATA.updated_to}，共 ${DATA.draws.length} 期；自動更新後重新整理頁面就見到新一期。`;
-  $('latest').innerHTML=`<b>${latest.id}</b><br>${balls(latest.numbers,latest.extra)}`;
+  $('latestTitle').textContent=`最新一期 ${latest.id}`;
+  $('nextInfo').textContent=DATA.next_draw?`下一期 ${DATA.next_draw.id} · ${DATA.next_draw.date_label||''} · 截止 ${DATA.next_draw.cutoff||'21:15'}`:'下一期預登記三款池 · 截止 21:15';
+  $('latest').innerHTML=balls(latest.numbers,latest.extra);
   $('windowInfo').innerHTML=`來源 ${SRC.id}：${balls(SRC.numbers,SRC.extra,true)} 窗口 ${STATS.win[0].id}–${SRC.id}（100期），觸發 ${STATS.triggers} 次，跟隨總數 ${STATS.triggers*7}`;
   $('pools').innerHTML=STATS.pools.map(p=>`<div class="pool"><h3>${p.name}</h3>${balls(poolNums(p),null,true)}
     <p class="mut">7個號碼，7注，假設成本 $70<br>${p.items.map(s=>`${pad(s.n)}：跟隨${s.follow}，頭3佔${(s.share*100).toFixed(1)}%`).join('<br>')}</p></div>`).join('');
