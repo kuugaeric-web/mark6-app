@@ -33,6 +33,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;borde
 #machine{display:block;width:min(92vw,520px);aspect-ratio:1;margin:8px auto;background:radial-gradient(circle at 50% 40%,#164e63,#082f3f 72%);border-radius:50%}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.warn{border-left:5px solid var(--acc)}
 @media(max-width:640px){table{font-size:12px}.ball{width:52px;height:52px;font-size:19px}.ball.small{width:34px;height:34px;font-size:14px}}
+.pool-note{display:block;margin-top:8px}
 </style></head><body>
 <header class="hero"><div class="wrap">
 <span class="badge">公開試版 · 任何人開到</span>
@@ -65,7 +66,7 @@ const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
 let DATA=null, STATS=null, SRC=null, picked=new Set(JSON.parse(localStorage.getItem('mark6-pick')||'[]')), sim=[];
 const RED=new Set([1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46]),BLUE=new Set([3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48]);
 const ballColor=n=>RED.has(n)?'red':BLUE.has(n)?'blue':'green'; // 其餘16個係綠波：5,6,11,16,17,21,22,27,28,32,33,38,39,43,44,49
-const balls=(nums,extra,small=false)=>nums.map(n=>`<span class="ball ${ballColor(n)}${small?' small':''}">${pad(n)}</span>`).join('')+(extra?` <span class="mut">＋特別號</span> <span class="ball ${ballColor(extra)} extra${small?' small':''}">${pad(extra)}</span>`:`下一期預登記三款池 · 截止 21:15`);
+const balls=(nums,extra,small=false)=>nums.map(n=>`<span class="ball ${ballColor(n)}${small?' small':''}">${pad(n)}</span>`).join('')+(extra?` <span class="mut">＋特別號</span> <span class="ball ${ballColor(extra)} extra${small?' small':''}">${pad(extra)}</span>`:`<div class="pool-note">下一期預登記三款池 · 截止 21:15</div>`);
 function analyse(idx){
   const draws=DATA.draws, src=draws[idx], win=draws.slice(idx-99,idx+1), ballsSrc=[...src.numbers,src.extra];
   const st={}; for(let n=1;n<=49;n++) st[n]={n,follow:0,contrib:Object.fromEntries(ballsSrc.map(b=>[b,0])),freq:0,omission:null,recent:0};
@@ -100,7 +101,7 @@ function render(){
   $('latestTitle').textContent=`最新一期 ${latest.id}`;
   $('nextInfo').textContent=DATA.next_draw?`下一期 ${DATA.next_draw.id} · ${DATA.next_draw.date_label||''} · 截止 ${DATA.next_draw.cutoff||'21:15'}`:'下一期預登記三款池 · 截止 21:15';
   $('latest').innerHTML=balls(latest.numbers,latest.extra);
-  $('windowInfo').innerHTML=`來源 ${SRC.id}：${balls(SRC.numbers,SRC.extra,true)} 窗口 ${STATS.win[0].id}–${SRC.id}（100期），觸發 ${STATS.triggers} 次，跟隨總數 ${STATS.triggers*7}`;
+  $('windowInfo').innerHTML=`來源 ${SRC.id}：${balls(SRC.numbers,SRC.extra,true)}<div class="pool-note">窗口 ${STATS.win[0].id}–${SRC.id}（100期），觸發 ${STATS.triggers} 次，跟隨總數 ${STATS.triggers*7}</div>`;
   $('pools').innerHTML=STATS.pools.map(p=>`<div class="pool"><h3>${p.name}</h3>${balls(poolNums(p),null,true)}
     <p class="mut">7個號碼，7注，假設成本 $70<br>${p.items.map(s=>`${pad(s.n)}：跟隨${s.follow}，頭3佔${(s.share*100).toFixed(1)}%`).join('<br>')}</p></div>`).join('');
   const next=DATA.draws[idx+1];
