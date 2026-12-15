@@ -12,7 +12,7 @@
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}tr[data-n]{cursor:pointer}tr[data-n]:hover{background:#273449}
 .pick{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.pick button{aspect-ratio:1;border-radius:50%;font-weight:700;padding:0}.pick button.on{background:var(--acc);color:#111827}
 .bar{height:10px;background:#0b1220;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc2)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.warn{border-left:4px solid var(--acc);padding-left:10px;color:#fde68a}
+#machine{display:block;width:min(92vw,520px);aspect-ratio:1;margin:8px auto;background:radial-gradient(circle at 50% 40%,#1e3a5f,#0b1220 72%);border-radius:50%}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.warn{border-left:4px solid var(--acc);padding-left:10px;color:#fde68a}
 @media(max-width:640px){.pick{grid-template-columns:repeat(7,1fr)}table{font-size:12px}.ball{width:36px;height:36px}}
 </style></head><body><div class="wrap">
 <h1>🎱 Mark 6 攪珠分析</h1><div class="sub" id="meta">載入數據中…</div>
@@ -31,7 +31,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;borde
 <p id="pickInfo"></p><div class="row"><button id="clearPick">清除</button><button id="savePick" class="primary">儲存自選池（只存自己部機）</button></div>
 <div id="saved"></div></section>
 
-<section><h2>模擬攪珠</h2><div id="sim"></div><div class="row"><button id="spin" class="primary">開始攪珠</button><button id="loadSim">載入自選池</button></div></section>
+<section><h2>模擬攪珠</h2><canvas id="machine" width="520" height="520" aria-label="49個波喺圓圈入面彈跳嘅攪珠機"></canvas><div id="sim">49個波喺圈入面彈緊，撳開始逐個彈出。</div><div class="row"><button id="spin" class="primary">開始攪珠</button><button id="loadSim">載入自選池</button></div></section>
 
 <section class="warn"><b>講清楚：</b>呢個係研究篩選工具，唔係買飛建議。之前回測證據弱，冇可靠預測優勢；每期攪珠都係隨機，唔好加大注碼，唔好追注。數據來自 hkmark6.net 歷史頁（註明按香港賽馬會公布編製），如有出入以香港賽馬會公布為準。</section>
 </div>
@@ -102,11 +102,54 @@ $('savePick').onclick=()=>{if(picked.size<6){alert('最少揀6個號碼');return
   localStorage.setItem('mark6-pick',JSON.stringify([...picked]));
   const saved=JSON.parse(localStorage.getItem('mark6-saved')||'[]');saved.push([...picked].sort((a,b)=>a-b));
   localStorage.setItem('mark6-saved',JSON.stringify(saved));renderPick();};
-$('spin').onclick=()=>{const pool=Array.from({length:49},(_,i)=>i+1);sim=[];
+// 物理攪珠機：49個波喺圓圈入面受重力、氣流、波同波/圈壁碰撞彈跳
+const cv=$('machine'),ctx=cv.getContext('2d'),W=520,C=W/2,R=248,BR=21;
+let phys=[],ejecting=null,spinning=false;
+function resetPhys(){phys=[];for(let n=1;n<=49;n++){let x,y,ok,tries=0;
+  do{const a=Math.random()*Math.PI*2,d=Math.sqrt(Math.random())*(R-BR-4);x=C+Math.cos(a)*d;y=C+Math.sin(a)*d;
+  ok=phys.every(b=>Math.hypot(b.x-x,b.y-y)>BR*2+1);}while(!ok&&++tries<200);
+  const a=Math.random()*Math.PI*2,sp=1.5+Math.random()*2.5;
+  phys.push({n,x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,out:false});}}
+function stepPhys(){
+  for(const b of phys){if(b.out)continue;
+    b.vy+=0.045; // 重力
+    if(Math.random()<0.012){b.vx+=(Math.random()-0.5)*3.2;b.vy-=Math.random()*3.6;} // 底部氣流吹起
+    b.vx*=0.999;b.vy*=0.999;b.x+=b.vx;b.y+=b.vy;
+    const dx=b.x-C,dy=b.y-C,d=Math.hypot(dx,dy)||1,max=R-BR;
+    if(d>max){const nx=dx/d,ny=dy/d;b.x=C+nx*max;b.y=C+ny*max;const vn=b.vx*nx+b.vy*ny;
+      if(vn>0){b.vx-=1.82*vn*nx;b.vy-=1.82*vn*ny;b.vx+=(Math.random()-0.5)*0.7;}} // 撞圈壁反彈
+  }
+  for(let i=0;i<phys.length;i++)for(let j=i+1;j<phys.length;j++){const a=phys[i],b=phys[j];if(a.out||b.out)continue;
+    let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),min=BR*2;
+    if(d>0&&d<min){dx/=d;dy/=d;const push=(min-d)/2;a.x-=dx*push;a.y-=dy*push;b.x+=dx*push;b.y+=dy*push;
+      const rvx=b.vx-a.vx,rvy=b.vy-a.vy,vn=rvx*dx+rvy*dy;
+      if(vn<0){const imp=-vn*0.92;a.vx-=imp*dx;a.vy-=imp*dy;b.vx+=imp*dx;b.vy+=imp*dy;}}} // 波撞波
+  if(ejecting){const b=ejecting;b.x+=(C-b.x)*0.09;b.y+=(34-b.y)*0.09; // 彈出到頂部出口
+    if(Math.hypot(C-b.x,34-b.y)<5){b.out=true;ejecting=null;}}
+  ctx.clearRect(0,0,W,W);
+  ctx.beginPath();ctx.arc(C,C,R+5,0,Math.PI*2);ctx.strokeStyle='#f59e0b';ctx.lineWidth=7;ctx.stroke();
+  ctx.beginPath();ctx.arc(C,C,R,0,Math.PI*2);ctx.strokeStyle='rgba(148,163,184,.45)';ctx.lineWidth=2;ctx.stroke();
+  for(const b of phys){if(b.out)continue;
+    const hue=(b.n*47)%360,g=ctx.createRadialGradient(b.x-7,b.y-8,3,b.x,b.y,BR);
+    g.addColorStop(0,'#fff7ed');g.addColorStop(.35,`hsl(${hue} 85% 62%)`);g.addColorStop(1,`hsl(${hue} 80% 38%)`);
+    ctx.beginPath();ctx.arc(b.x,b.y,BR,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.65)';ctx.stroke();
+    ctx.fillStyle='#111827';ctx.font='800 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(pad(b.n),b.x,b.y+1);}
+  requestAnimationFrame(stepPhys);
+}
+resetPhys();stepPhys();
+$('spin').onclick=()=>{if(spinning)return;spinning=true;resetPhys();sim=[];
+  const pool=Array.from({length:49},(_,i)=>i+1);
   for(let i=0;i<7;i++)sim.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
-  let shown=0;$('sim').innerHTML='攪珠中…';
-  const t=setInterval(()=>{shown++;const nums=sim.slice(0,Math.min(shown,6)).sort((a,b)=>a-b);
-    $('sim').innerHTML=balls(nums,shown>=7?sim[6]:null); if(shown>=7)clearInterval(t);},450);};
+  // 攪勻一陣先逐個彈出，其餘波繼續喺圈入面彈
+  for(const b of phys){b.vx+=(Math.random()-0.5)*7;b.vy-=Math.random()*6;}
+  let shown=0;$('sim').innerHTML='攪珠中，49個波彈緊…';
+  const t=setInterval(()=>{if(ejecting)return;
+    const target=phys.find(b=>b.n===sim[shown]);if(target)ejecting=target;shown++;
+    const nums=sim.slice(0,Math.min(shown,6)).sort((a,b)=>a-b);
+    $('sim').innerHTML='已彈出：'+balls(nums,shown>=7?sim[6]:null)+(shown<7?' <span class="mut">其餘波繼續彈…</span>':'');
+    if(shown>=7){clearInterval(t);spinning=false;}},950);};
 $('loadSim').onclick=()=>{if(sim.length<7){alert('先攪珠');return}picked=new Set(sim.slice(0,6));renderPick();};
 fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;
   const sel=$('source'); DATA.draws.forEach((dr,i)=>{if(i>=99){const o=document.createElement('option');o.value=i;o.textContent=dr.id;sel.appendChild(o);}});
