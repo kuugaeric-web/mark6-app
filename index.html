@@ -76,13 +76,13 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;borde
 <p id="pickInfo"></p><div class="row"><button id="clearPick">清除</button><button id="savePick" class="primary">儲存自選池（只存自己部機）</button></div>
 <div id="saved"></div></section>
 
-<section id="sim-sec"><h2>模擬攪珠</h2><canvas id="machine" width="520" height="520" aria-label="49個波喺圓圈入面彈跳扮攪珠嘅模擬機"></canvas><div id="sim">撳開始攪珠，49個波會喺圈入面彈彈下，之後直接顯示結果。</div><div class="row"><button id="spin" class="primary">開始攪珠</button><button id="loadSim">將模擬6個正碼載入自選池</button></div></section>
+<section id="sim-sec"><h2>模擬攪珠</h2><canvas id="machine" width="520" height="520" aria-label="49個波喺圓圈入面彈跳扮攪珠嘅模擬機"></canvas><div id="sim">先喺上面自選池揀最少6個號碼並儲存，再撳「載入自選池號碼」，之後開始攪珠對中幾多。</div><div class="row"><button id="spin" class="primary">開始攪珠</button><button id="loadPick">載入自選池號碼</button></div></section>
 
 <section class="warn" id="warn-sec"><b>講清楚：</b>呢個係研究篩選工具，唔係買飛建議。之前回測證據弱，冇可靠預測優勢；每期攪珠都係隨機，唔好加大注碼，唔好追注。數據來自 hkmark6.net 歷史頁（註明按香港賽馬會公布編製），如有出入以香港賽馬會公布為準。</section>
 </div>
 <script>
 const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
-let DATA=null, STATS=null, SRC=null, statN=30, picked=new Set(JSON.parse(localStorage.getItem('mark6-pick')||'[]')), sim=[];
+let DATA=null, STATS=null, SRC=null, statN=30, picked=new Set(JSON.parse(localStorage.getItem('mark6-pick')||'[]')), sim=[], loadedPick=[];
 const RED=new Set([1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46]),BLUE=new Set([3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48]);
 const ballColor=n=>RED.has(n)?'red':BLUE.has(n)?'blue':'green'; // 其餘16個係綠波：5,6,11,16,17,21,22,27,28,32,33,38,39,43,44,49
 const balls=(nums,extra,small=false)=>nums.map(n=>`<span class="ball ${ballColor(n)}${small?' small':''}">${pad(n)}</span>`).join('')+(extra?` <span class="mut">＋特別號</span> <span class="ball ${ballColor(extra)} extra${small?' small':''}">${pad(extra)}</span>`:`<div class="pool-note">下一期預登記三款池 · 截止 21:15</div>`);
@@ -218,18 +218,27 @@ $('spin').onclick=()=>{if(spinning)return;spinning=true;sim=[];
   $('sim').textContent='攪珠中，49個波彈緊…';
   setTimeout(()=>{energy=1;spinning=false;
     const nums=sim.slice(0,6).sort((a,b)=>a-b);
-    $('sim').innerHTML='模擬結果：'+balls(nums,sim[6]);
+    $('sim').innerHTML='模擬結果：'+balls(nums,sim[6])+simCheck();
   },1800);};
-$('loadSim').onclick=()=>{if(spinning){alert('等攪珠出咗結果先載入');return}
-  if(sim.length<7){alert('先攪珠');return}
-  const nums=sim.slice(0,6).sort((a,b)=>a-b); // 只載入模擬結果6個正碼，唔載入特別號，唔加其他號碼
+// 載入方向：上面自選池（最少6個、已儲存）→ 下面模擬攪珠對中，唔會改動／取代自選池
+const pickBalls=ns=>ns.map(n=>`<span class="ball ${ballColor(n)} small">${pad(n)}</span>`).join('');
+function simCheck(){
+  if(!loadedPick.length)return '<br><span class="mut">未載入自選池：喺上面揀最少6個儲存後，撳「載入自選池號碼」再攪珠對中。</span>';
+  const main=sim.slice(0,6), mh=loadedPick.filter(n=>main.includes(n)), eh=loadedPick.includes(sim[6]);
+  return `<br>已載入自選池（${loadedPick.length}個）：${pickBalls(loadedPick)}<br>自選中正碼 <b>${mh.length}</b> 個${mh.length?'（'+mh.map(pad).join('、')+'）':''}，特別號${eh?'中（'+pad(sim[6])+'）':'冇中'}。`;
+}
+$('loadPick').onclick=()=>{if(spinning){alert('等攪珠出咗結果先載入');return}
   const cur=[...picked].sort((a,b)=>a-b);
-  if(cur.length && cur.join(',')!==nums.join(',') &&
-     !confirm(`會用模擬結果 ${nums.map(pad).join('、')} 取代而家自選池 ${cur.map(pad).join('、')}，確定？`))return;
-  picked=new Set(nums);
-  localStorage.setItem('mark6-pick',JSON.stringify(nums)); // 同步儲存，重新整理唔會變返舊自選
-  renderPick();
-  document.getElementById('pick-sec').scrollIntoView({behavior:'smooth'});};
+  const savedPick=JSON.parse(localStorage.getItem('mark6-pick')||'[]').slice().sort((a,b)=>a-b);
+  if(cur.length<6){alert('請先喺上面自選池揀最少6個號碼，撳儲存自選池，再載入');document.getElementById('pick-sec').scrollIntoView({behavior:'smooth'});return}
+  if(cur.join(',')!==savedPick.join(',')){alert('請先撳「儲存自選池」，儲存後再撳載入自選池號碼');document.getElementById('pick-sec').scrollIntoView({behavior:'smooth'});return}
+  loadedPick=cur; // 只載入用戶自選號碼入模擬區，唔改自選池本身
+  if(sim.length===7){
+    const nums=sim.slice(0,6).sort((a,b)=>a-b);
+    $('sim').innerHTML='模擬結果：'+balls(nums,sim[6])+simCheck();
+  }else{
+    $('sim').innerHTML=`已載入自選池（${loadedPick.length}個）：${pickBalls(loadedPick)}<br>撳「開始攪珠」睇中幾多正碼同特別號。`;
+  }};
 fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;
   const sel=$('source'); DATA.draws.forEach((dr,i)=>{if(i>=99){const o=document.createElement('option');o.value=i;o.textContent=dr.id;sel.appendChild(o);}});
   sel.value=DATA.draws.length-1; sel.onchange=render; render();
