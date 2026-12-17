@@ -1,5 +1,5 @@
 {
- "updated_to": "26/132",
+ "updated_to": "26/133",
  "source": "hkmark6.net history pages (compiled from HKJC announcements); HKJC prevails if different",
  "draws": [
   {
@@ -3725,6 +3725,20 @@
     46
    ],
    "extra": 13
+  },
+  {
+   "id": "26/133",
+   "year": 2026,
+   "draw": 133,
+   "numbers": [
+    9,
+    35,
+    37,
+    42,
+    44,
+    46
+   ],
+   "extra": 43
   }
  ]
 }
