@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Fetch Mark Six history from hkmark6.net and rebuild data.json.
+"""Rebuild data.json: history numbers + HKJC official prize data.
 
-Runs in GitHub Actions on a schedule. Fetches the current and previous
-year history pages, parses every "n n n n n n + extra" result in page
-order (newest first), assigns sequential draw ids, validates, and
-writes data.json only if the parsed data passes sanity checks.
+History (current + previous year numbers) comes from hkmark6.net
+because HKJC's public GraphQL only exposes recent draws. The latest
+50 draws are then overlaid with HKJC official data (bet.hkjc.com's
+own GraphQL endpoint info.cld.hkjc.com/graphql/base/, operation
+marksixResult): draw date, totalInvestment, and per-division
+dividend / winningUnit. Official numbers prevail on any mismatch.
+If HKJC is unreachable, history is still written without the overlay
+(prize fields keep whatever the previous data.json had for that id).
 """
+import gzip
 import json
 import re
 import sys
@@ -80,6 +85,109 @@ def fetch(year: int) -> list[dict]:
     return draws
 
 
+
+HKJC_GRAPHQL = "https://info.cld.hkjc.com/graphql/base/"
+# Query document must match bet.hkjc.com's bundle verbatim: the endpoint
+# allowlists operations and silently returns null for altered documents.
+# Re-capture from bet.hkjc.com/static/js/main.*.js (search
+# lotteryDrawsFragment) if HKJC changes the shape.
+HKJC_QUERY = """
+        fragment lotteryDrawsFragment on LotteryDraw {
+    id
+    year
+    no
+    openDate
+    closeDate
+    drawDate
+    status
+    snowballCode
+    snowballName_en
+    snowballName_ch
+    lotteryPool {
+      sell
+      status
+      totalInvestment
+      jackpot
+      unitBet
+      estimatedPrize
+      derivedFirstPrizeDiv
+      lotteryPrizes {
+        type
+        winningUnit
+        dividend
+      }
+    }
+    drawResult {
+      drawnNo
+      xDrawnNo
+    }
+  }
+        query marksixResult($lastNDraw: Int, $startDate: String, $endDate: String, $drawType: LotteryDrawType) {
+            lotteryDraws(lastNDraw: $lastNDraw, startDate: $startDate, endDate: $endDate, drawType: $drawType) {
+              ...lotteryDrawsFragment
+            }
+        }
+    """
+
+
+def fetch_hkjc_official(last_n: int = 50) -> dict[str, dict]:
+    """Latest draws from HKJC official GraphQL, keyed by draw id.
+
+    Returns {id: {date,totalInvestment,prizes,numbers,extra}}.
+    winningUnit in the API is in tenths (5 means 0.5 unit).
+    """
+    payload = json.dumps({
+        "query": HKJC_QUERY,
+        "variables": {"lastNDraw": last_n},
+        "operationName": "marksixResult",
+    }).encode()
+    last_error: Exception | None = None
+    for attempt, delay in enumerate((0, *RETRY_DELAYS), 1):
+        if delay:
+            time.sleep(delay)
+        req = urllib.request.Request(HKJC_GRAPHQL, data=payload, headers={
+            "Content-Type": "application/json",
+            "Origin": "https://bet.hkjc.com",
+            "Referer": "https://bet.hkjc.com/en/marksix",
+            "User-Agent": "Mozilla/5.0 mark6-public-updater/1.0",
+            "Accept-Encoding": "gzip",
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw = resp.read()
+                if resp.headers.get("Content-Encoding") == "gzip":
+                    raw = gzip.decompress(raw)
+            body = json.loads(raw.decode("utf-8"))
+            draws = (body.get("data") or {}).get("lotteryDraws")
+            if not draws:
+                raise ValueError(f"HKJC returned no draws: {str(body)[:200]}")
+            out = {}
+            for d in draws:
+                if d.get("status") != "Result" or not d.get("drawResult"):
+                    continue
+                pool = d.get("lotteryPool") or {}
+                prizes = [{
+                    "type": int(p["type"]),
+                    "dividend": int(p["dividend"] or 0),
+                    "winningUnit": (p.get("winningUnit") or 0) / 10,
+                } for p in pool.get("lotteryPrizes") or []]
+                draw_id = f"{str(d['year'])[2:]}/{int(d['no']):03d}"
+                out[draw_id] = {
+                    "date": str(d.get("drawDate") or "")[:10],
+                    "totalInvestment": int(pool.get("totalInvestment") or 0),
+                    "prizes": prizes,
+                    "numbers": [int(x) for x in d["drawResult"]["drawnNo"]],
+                    "extra": int(d["drawResult"]["xDrawnNo"]),
+                }
+            if not out:
+                raise ValueError("HKJC returned no completed draws")
+            return out
+        except Exception as e:  # retry transient + shape errors alike
+            last_error = e
+            print(f"HKJC attempt {attempt} failed: {e}", file=sys.stderr)
+    raise UpstreamUnavailable(f"HKJC official: {last_error}")
+
+
 def main() -> None:
     now = datetime.now(timezone.utc)
     years = [now.year - 1, now.year]
@@ -104,11 +212,39 @@ def main() -> None:
     ids = [d["id"] for d in draws]
     if len(set(ids)) != len(ids):
         raise SystemExit("Duplicate draw ids parsed; refusing to overwrite")
+    # Overlay HKJC official date / totalInvestment / prizes on recent
+    # draws. Carry forward previously fetched official fields so a
+    # transient HKJC outage does not blank prizes already published.
+    previous = {}
+    if OUT.exists():
+        try:
+            previous = {d["id"]: d for d in json.loads(OUT.read_text())["draws"]}
+        except Exception:
+            previous = {}
+    for d in draws:
+        old = previous.get(d["id"]) or {}
+        for field in ("date", "totalInvestment", "prizes"):
+            if field in old:
+                d[field] = old[field]
+    try:
+        official = fetch_hkjc_official(50)
+    except UpstreamUnavailable as e:
+        print(f"HKJC official unavailable, history only: {e}", file=sys.stderr)
+        official = {}
+    by_id = {d["id"]: d for d in draws}
+    for draw_id, info in official.items():
+        if draw_id in by_id:
+            by_id[draw_id].update(info)  # official numbers prevail
+        else:  # newer than history source: append from official alone
+            year, no = draw_id.split("/")
+            draws.append({"id": draw_id, "year": 2000 + int(year),
+                          "draw": int(no), **info})
+    draws.sort(key=lambda d: (d["year"], d["draw"]))
     # Keep at most the latest 400 draws (plenty for 100-draw windows).
     draws = draws[-400:]
     data = {
         "updated_to": draws[-1]["id"],
-        "source": "hkmark6.net history pages (compiled from HKJC announcements); HKJC prevails if different",
+        "source": "HKJC official GraphQL (info.cld.hkjc.com, marksixResult) for latest 50 draws date/totalInvestment/prizes; hkmark6.net history pages for older numbers; HKJC prevails if different",
         "draws": draws,
     }
     new = json.dumps(data, ensure_ascii=False, indent=1)
