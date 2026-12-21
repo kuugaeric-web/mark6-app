@@ -223,12 +223,30 @@ details.extra-tools .row{margin-top:8px}
 .bottom-nav a span{font-size:19px;line-height:1.25}
 .bottom-nav a:first-child{color:#0a5a74;box-shadow:inset 0 -3px 0 var(--acc)}
 @media(max-width:480px){.pool-desc{display:none}.check-circles .circ{width:40px;height:40px}.ball.mini{width:28px;height:28px;font-size:12px}}
+
+/* circled-areas mockup match: prize row + odd/even & big/small */
+.latest-stats{grid-template-columns:1fr 1fr 1.08fr;gap:0;border-top:1px solid #f3d98b}
+.latest-stats .ls{padding:1px 8px 1px 2px;min-width:0}
+.latest-stats .ls+.ls{border-left:1px solid #ead9a8;padding-left:9px}
+.latest-stats .ls-ic{flex:0 0 auto;font-size:15px;line-height:1.35}
+.latest-stats b{font-size:13px;white-space:nowrap}
+.latest-stats .amt{font-weight:800;color:var(--ink);white-space:nowrap}
+.latest-stats .sub{font-size:11px;color:#7a8699;white-space:nowrap;margin-top:1px}
+.dist-grid{gap:12px;margin-top:11px}
+.dist-grid h4{font-size:12.5px;margin-bottom:6px;white-space:nowrap}
+.dist-ic{color:#0d9488;font-weight:900;margin-right:2px}
+.dist-bar{height:24px;border-radius:5px;font-size:11px}
+.seg-odd{background:#0f7a72;color:#fff}.seg-even{background:#e2eaf0;color:#33566b}
+.seg-big{background:#f7b500;color:#4a3500}.seg-small{background:#6ea8bf;color:#12394d}
+.legend{display:flex;gap:12px;flex-wrap:nowrap;white-space:nowrap;font-size:10.5px;margin-top:6px}
+.legend span{min-width:0}
+@media(max-width:480px){.latest-stats .ls{padding-right:5px}.latest-stats .ls+.ls{padding-left:6px}.latest-stats b,.latest-stats .amt{font-size:12px}.latest-stats .sub{font-size:10px}.legend{gap:8px;font-size:10px}.dist-bar{font-size:10.5px}}
 </style></head><body>
 <header class="hero"><div class="wrap"><div class="topbar"><button class="menu-btn" id="menuBtn" aria-label="開選單">☰</button><div><h1>六合彩分析</h1><div class="subtitle">HONG KONG MARK SIX</div></div><span class="badge">MARK SIX<small>數據 · 統計 · 參考</small></span><button class="bookmark-btn" id="bookmarkBtn" aria-label="收藏或加入主畫面" title="收藏／加入主畫面">🔖</button></div>
 <p class="lede">唔係齋隨機揀號碼：用「跟隨次數」加「來源集中度」一層層篩，再預先登記三款池，開獎後照規則對數。</p>
 <div class="latest-card"><div class="latest-head"><span class="latest-tag">📅 最新一期 <span class="en">LATEST DRAW</span></span><div class="latest-right"><h2 id="latestTitle">最新一期</h2><div class="next" id="nextInfo"></div></div></div><div id="latest"></div>
 <p class="mut" id="meta" style="text-align:center">載入數據中…</p>
-<div class="latest-stats"><div class="ls"><span>🏆</span><span><b>派彩</b> 以馬會為準<span class="sub">一注中6個正碼</span></span></div><div class="ls"><span>👥</span><span><b>特別號 <span id="statExtra">—</span></b><span class="sub">中5+特別號</span></span></div><div class="ls"><span>📈</span><span><b>數據 <span id="statCount">—</span></b><span class="sub" id="statLatestSub">最新一期</span></span></div></div>
+<div class="latest-stats" title="派彩及總投注以香港賽馬會公布為準"><div class="ls"><span class="ls-ic">🏆</span><span><b>頭獎</b> <span class="amt" id="amt1">$—</span><span class="sub">一注中6個號碼</span></span></div><div class="ls"><span class="ls-ic">👥</span><span><b>二獎</b> <span class="amt" id="amt2">$—</span><span class="sub">中5個+特別號碼</span></span></div><div class="ls"><span class="ls-ic">📈</span><span><b>總投注</b> <span class="amt" id="amtTotal">$—</span><span class="sub">第 <span id="statLatestSub">—</span> 期</span></span></div></div>
 <div class="latest-actions"><button class="btn-outline" id="shareBtn">↗ 分享結果</button><a class="btn-teal" href="#results-sec">查看完整記錄 ›</a></div>
 <details class="source-box"><summary>進階：來源期（用嚟估下一期）</summary><div class="row" style="margin-top:8px"><label>來源期 <select id="source"></select></label></div><div class="mut" id="windowInfo" style="margin-top:8px;line-height:2"></div><p class="mut">揀舊期可以重做對數，例如來源 26/130 估 26/131。</p></details></div>
 </div></header>
@@ -245,7 +263,7 @@ details.extra-tools .row{margin-top:8px}
 <nav class="topnav"><a href="#results-sec">結果</a><a href="#checker-sec">對獎</a><a href="#pools-sec">三款池</a><a href="#stats-sec">統計一覽</a><a href="#table-sec">集中度拆解</a><a href="#pools-sec">重做驗證</a><a href="#pick-sec">自選池計成本</a><a href="#sim-sec">模擬攪珠機</a><a href="#warn-sec">公開同自動更新</a></nav>
 
 <section id="results-sec"><div class="sec-head"><span class="sec-icon">📊</span><h2>結果 <span class="en">RESULTS</span></h2><span class="spacer"></span><a class="more-link" href="#" id="moreResults">更多記錄 ›</a></div>
-<p class="sec-sub">近 N 期開彩結果，撳一行入對獎區嗰期；波色跟官方紅藍綠，冇日期派彩欄所以唔顯示、唔作數。</p>
+<p class="sec-sub">近 N 期開彩結果，撳一行入對獎區嗰期；波色跟官方紅藍綠；近50期日期、派彩同總投注嚟自馬會官網。</p>
 <div class="row stat-sel"><span id="resultBtns"></span><span class="mut" id="resultRange" style="font-size:11px"></span></div>
 <div id="resultList"></div></section>
 
@@ -283,11 +301,11 @@ details.extra-tools .row{margin-top:8px}
 <div style="overflow:auto"><table><thead><tr><th>號碼</th><th>跟隨</th><th>高/中/低</th><th>直接頻率</th><th>遺漏</th><th>近期20</th><th>頭3佔比</th><th>集中度排名</th></tr></thead><tbody id="tbody"></tbody></table></div>
 <div id="detail"></div></section>
 
-<section id="pick-sec"><h2><span class="sec-icon">◎</span>自選池 <span class="en">MY POOL</span></h2><p class="mut">呢頁做乜：揀最少6個號碼儲存，計注數成本，再載入模擬攪珠對中。</p><div class="pick" id="pick"></div>
+<section id="pick-sec"><h2><span class="sec-icon">◎</span>自選池 <span class="en">MY POOL</span></h2><p class="mut">揀最少6個號碼儲存，計注數成本，再載入模擬攪珠對中。</p><div class="pick" id="pick"></div>
 <p id="pickInfo"></p><div class="row"><button id="clearPick">清除</button><button id="savePick" class="primary">儲存自選池（只存自己部機）</button></div>
 <div id="saved"></div></section>
 
-<section id="sim-sec"><h2><span class="sec-icon">◉</span>模擬攪珠 <span class="en">SIMULATOR</span></h2><p class="mut">呢頁做乜：49個波隨機攪出6個正碼加特別號，純模擬，唔係預測。</p><canvas id="machine" width="520" height="520" aria-label="49個波喺圓圈入面彈跳扮攪珠嘅模擬機"></canvas><div id="sim">先喺上面自選池揀最少6個號碼並儲存，再撳「載入自選池號碼」，之後開始攪珠對中幾多。</div><div class="row"><button id="spin" class="primary">開始攪珠</button><button id="loadPick">載入自選池號碼</button></div></section>
+<section id="sim-sec"><h2><span class="sec-icon">◉</span>模擬攪珠 <span class="en">SIMULATOR</span></h2><p class="mut">49個波隨機攪出6個正碼加特別號，純模擬，唔係預測。</p><canvas id="machine" width="520" height="520" aria-label="49個波喺圓圈入面彈跳扮攪珠嘅模擬機"></canvas><div id="sim">先喺上面自選池揀最少6個號碼並儲存，再撳「載入自選池號碼」，之後開始攪珠對中幾多。</div><div class="row"><button id="spin" class="primary">開始攪珠</button><button id="loadPick">載入自選池號碼</button></div></section>
 
 <section class="warn" id="warn-sec"><b>講清楚：</b>呢個係研究篩選工具，唔係買飛建議。之前回測證據弱，冇可靠預測優勢；每期攪珠都係隨機，唔好加大注碼，唔好追注。數據來自 hkmark6.net 歷史頁（註明按香港賽馬會公布編製），如有出入以香港賽馬會公布為準。</section>
 </div>
@@ -328,10 +346,11 @@ function poolNums(p){return p.items.map(s=>s.n).sort((a,b)=>a-b)}
 function render(){
   const idx=+$('source').value; STATS=analyse(idx); SRC=STATS.src;
   const latest=DATA.draws[DATA.draws.length-1];
-  $('meta').textContent=`數據更新至 ${DATA.updated_to}，共 ${DATA.draws.length} 期 · 來源 hkmark6.net，以馬會公布為準`;
+  $('meta').textContent=`數據更新至 ${DATA.updated_to}${latest.date?'（'+latest.date+'）':''}，共 ${DATA.draws.length} 期 · 近50期派彩／總投注嚟自馬會官網，以馬會公布為準`;
   $('latestTitle').textContent=`第 ${latest.id} 期`;
   $('nextInfo').innerHTML=DATA.next_draw?`下一期 ${DATA.next_draw.id} · 截止 ${DATA.next_draw.cutoff||'21:15'}`:'數據已更新 · <b>● 已開獎</b>';
-  $('latest').innerHTML=balls(latest.numbers,latest.extra)+'<span class="special-lab">特別號碼 SPECIAL</span>';$('statExtra').textContent=pad(latest.extra);$('statCount').textContent=DATA.draws.length+' 期';$('statLatestSub').textContent='最新 '+latest.id;
+  $('latest').innerHTML=balls(latest.numbers,latest.extra)+'<span class="special-lab">特別號碼 SPECIAL</span>';$('statLatestSub').textContent=latest.id;
+  const fmt$=v=>v?'$'+Number(v).toLocaleString('en-HK'):'$—';const pz=t=>((latest.prizes||[]).find(x=>x.type===t)||{}).dividend;$('amt1').textContent=fmt$(pz(1));$('amt2').textContent=fmt$(pz(2));$('amtTotal').textContent=fmt$(latest.totalInvestment);
   $('windowInfo').innerHTML=`來源 ${SRC.id}：${balls(SRC.numbers,SRC.extra,true)}<div class="pool-note">窗口 ${STATS.win[0].id}–${SRC.id}（100期），觸發 ${STATS.triggers} 次，跟隨總數 ${STATS.triggers*7}</div>`;
   const poolDesc=['跟隨次數最高','高3・中2・低2','來源最集中'];
   $('pools').innerHTML=STATS.pools.map((p,i)=>`<div class="pool"><div class="pool-row"><h3>${p.name}</h3><span class="balls-line">${poolNums(p).map(n=>`<span class="ball ${ballColor(n)} small">${pad(n)}</span>`).join('')}</span><span class="pool-desc">${poolDesc[i]}</span></div><p class="pool-sub">7個號碼 · 7注 · 假設成本 $70</p></div>`).join('');
@@ -352,7 +371,7 @@ function renderStats(idx){
   const cnt=Array(50).fill(0); let odd=0,big=0; const col={red:0,blue:0,green:0}, tail=Array(10).fill(0);
   draws.forEach(d=>d.numbers.forEach(n=>{cnt[n]++; if(n%2)odd++; if(n>=25)big++; col[ballColor(n)]++; tail[n%10]++;}));
   const total=N*6, pct=v=>Math.round(v/total*100);
-  $('statPeriod').value=String(statN);$('statsNote').textContent=`ⓘ 統計基於近${N}期數據（${draws[0].id}–${draws[draws.length-1].id}，共${total}個正碼），僅作分析參考`;
+  $('statPeriod').value=String(statN);$('statsNote').textContent=`ⓘ 統計基於近${N}期數據，僅作分析參考`;
   const ranked=Array.from({length:49},(_,i)=>i+1).sort((a,b)=>cnt[b]-cnt[a]||a-b);
   const hotMax=Math.max(...ranked.slice(0,8).map(n=>cnt[n]));$('hotNums').innerHTML=ranked.slice(0,8).map(n=>`<button class="hot-item" data-hot="${n}" title="睇${pad(n)}號拆解"><b>${pad(n)}</b><div class="hot-bar ${ballColor(n)}" style="height:${Math.max(12,cnt[n]/hotMax*84)}px"></div><span class="cnt">${cnt[n]}次</span></button>`).join('');
   document.querySelectorAll('[data-hot]').forEach(b=>b.onclick=()=>{detail(+b.dataset.hot);document.getElementById('table-sec').scrollIntoView({behavior:'smooth'});});
@@ -365,12 +384,12 @@ function renderStats(idx){
   const tMax=Math.max(...tail),tMin=Math.min(...tail);
   $('tailNote').textContent=`尾${tail.indexOf(tMax)}最熱（${tMax}次）· 尾${tail.indexOf(tMin)}最冷（${tMin}次）`;
   $('tailChart').innerHTML=tail.map((c,t)=>`<div class="tail-col"><div class="tail-num">${c}</div><div class="tail-bar${c===tMax?' max':c===tMin?' min':''}" style="height:${Math.max(6,c/tMax*92)}px"></div><div class="tail-lab">尾${t}</div></div>`).join('');
-  const bar=(segs)=>`<div class="dist"><div class="dist-bar">${segs.map(([lab,v,cls])=>`<span class="${cls}" style="width:${v/total*100}%">${lab} ${pct(v)}%</span>`).join('')}</div></div>`;
+  const bar=(segs)=>`<div class="dist"><div class="dist-bar">${segs.map(([lab,v,cls,suf=''])=>`<span class="${cls}" style="width:${v/total*100}%">${lab} ${pct(v)}%${suf}</span>`).join('')}</div></div>`;
   $('distBars').innerHTML=
-    `<div><h4>⚖️ 單雙分佈 <span class="en">ODD / EVEN</span></h4>`+bar([[`單數`,odd,'seg-odd'],[`雙數`,total-odd,'seg-even']])+
-    `<div class="legend"><i style="background:#0d9488"></i>單數 (1,3,5…) ${odd}次<br><i style="background:#bcd6e2"></i>雙數 (2,4,6…) ${total-odd}次</div></div>`+
-    `<div><h4>📏 大小分佈 <span class="en">BIG / SMALL</span></h4>`+bar([[`大數 (25-49)`,big,'seg-big'],[`小數 (1-24)`,total-big,'seg-small']])+
-    `<div class="legend"><i style="background:#f5b301"></i>大數 25-49 ${big}次<br><i style="background:#bcd6e2"></i>小數 1-24 ${total-big}次</div></div>`;
+    `<div><h4><span class="dist-ic">◐</span> 單雙分佈 <span class="en">ODD / EVEN</span></h4>`+bar([[`單數`,odd,'seg-odd'],[`雙數`,total-odd,'seg-even']])+
+    `<div class="legend"><span><i style="background:#0f7a72"></i>單數 (1,3,5…)</span><span><i style="background:#bcd6e2"></i>雙數 (2,4,6…)</span></div></div>`+
+    `<div><h4><span class="dist-ic">▥</span> 大小分佈 <span class="en">BIG / SMALL</span></h4>`+bar([[`大數`,big,'seg-big',' (25-49)'],[`小數`,total-big,'seg-small',' (1-24)']])+
+    `<div class="legend"><span><i style="background:#f7b500"></i>大數 25-49</span><span><i style="background:#6ea8bf"></i>小數 1-24</span></div></div>`;
   $('waveBar').innerHTML='<h4 style="margin:0 0 7px;font-size:13px">波色分佈</h4>'+bar([[`紅波`,col.red,'seg-red'],[`藍波`,col.blue,'seg-blue'],[`綠波`,col.green,'seg-green']])+
     `<p class="mut" style="margin-bottom:0">紅${col.red}／藍${col.blue}／綠${col.green}（共${total}個正碼）。</p>`;
 }

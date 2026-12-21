@@ -1,7 +1,60 @@
 {
  "updated_to": "26/134",
- "source": "hkmark6.net history pages (compiled from HKJC announcements); HKJC prevails if different",
+ "source": "HKJC official GraphQL (info.cld.hkjc.com, marksixResult) for latest 50 draws date/totalInvestment/prizes; hkmark6.net history pages for older numbers; HKJC prevails if different",
  "draws": [
+  {
+   "id": "24/115",
+   "year": 2024,
+   "draw": 115,
+   "date": "2024-10-28",
+   "totalInvestment": 228601537,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 33625630,
+     "winningUnit": 3.0
+    },
+    {
+     "type": 2,
+     "dividend": 1078200,
+     "winningUnit": 8.0
+    },
+    {
+     "type": 3,
+     "dividend": 69910,
+     "winningUnit": 329.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 975.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 17951.4
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 27128.9
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 345999.1
+    }
+   ],
+   "numbers": [
+    5,
+    6,
+    13,
+    15,
+    36,
+    49
+   ],
+   "extra": 23
+  },
   {
    "id": "25/001",
    "year": 2025,
@@ -14,7 +67,46 @@
     45,
     46
    ],
-   "extra": 22
+   "extra": 22,
+   "date": "2025-01-02",
+   "totalInvestment": 241793017,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 982330,
+     "winningUnit": 9.5
+    },
+    {
+     "type": 3,
+     "dividend": 80400,
+     "winningUnit": 309.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 932.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 18834.0
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 25306.0
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 334380.7
+    }
+   ]
   },
   {
    "id": "25/002",
@@ -154,7 +246,46 @@
     40,
     42
    ],
-   "extra": 1
+   "extra": 1,
+   "date": "2025-02-02",
+   "totalInvestment": 380697962,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 193762620,
+     "winningUnit": 1.0
+    },
+    {
+     "type": 2,
+     "dividend": 1215620,
+     "winningUnit": 12.0
+    },
+    {
+     "type": 3,
+     "dividend": 72500,
+     "winningUnit": 536.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 1358.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 29767.6
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 42866.3
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 569761.9
+    }
+   ]
   },
   {
    "id": "25/012",
@@ -602,7 +733,46 @@
     45,
     49
    ],
-   "extra": 22
+   "extra": 22,
+   "date": "2025-04-19",
+   "totalInvestment": 124952608,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 34252320,
+     "winningUnit": 1.5
+    },
+    {
+     "type": 2,
+     "dividend": 891890,
+     "winningUnit": 5.0
+    },
+    {
+     "type": 3,
+     "dividend": 56760,
+     "winningUnit": 209.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 675.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 11404.7
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 18134.2
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 206982.6
+    }
+   ]
   },
   {
    "id": "25/044",
@@ -826,7 +996,46 @@
     24,
     35
    ],
-   "extra": 33
+   "extra": 33,
+   "date": "2025-05-29",
+   "totalInvestment": 159379031,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 55487500,
+     "winningUnit": 1.0
+    },
+    {
+     "type": 2,
+     "dividend": 555150,
+     "winningUnit": 10.5
+    },
+    {
+     "type": 3,
+     "dividend": 47100,
+     "winningUnit": 330.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 673.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 14939.9
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 19969.0
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 270614.2
+    }
+   ]
   },
   {
    "id": "25/060",
@@ -924,7 +1133,46 @@
     44,
     45
    ],
-   "extra": 26
+   "extra": 26,
+   "date": "2025-06-17",
+   "totalInvestment": 129687177,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 52649310,
+     "winningUnit": 1.0
+    },
+    {
+     "type": 2,
+     "dividend": 1085130,
+     "winningUnit": 4.5
+    },
+    {
+     "type": 3,
+     "dividend": 63210,
+     "winningUnit": 206.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 537.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 11091.5
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 14816.2
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 194293.4
+    }
+   ]
   },
   {
    "id": "25/067",
@@ -1134,7 +1382,46 @@
     33,
     45
    ],
-   "extra": 36
+   "extra": 36,
+   "date": "2025-07-26",
+   "totalInvestment": 135181179,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 53095300,
+     "winningUnit": 1.0
+    },
+    {
+     "type": 2,
+     "dividend": 718820,
+     "winningUnit": 7.0
+    },
+    {
+     "type": 3,
+     "dividend": 56260,
+     "winningUnit": 238.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 475.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 12722.7
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 15167.5
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 230187.2
+    }
+   ]
   },
   {
    "id": "25/082",
@@ -1358,7 +1645,46 @@
     34,
     43
    ],
-   "extra": 11
+   "extra": 11,
+   "date": "2025-09-06",
+   "totalInvestment": 165747171,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 78176980,
+     "winningUnit": 0.5
+    },
+    {
+     "type": 2,
+     "dividend": 605890,
+     "winningUnit": 10.0
+    },
+    {
+     "type": 3,
+     "dividend": 60970,
+     "winningUnit": 265.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 747.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 14783.4
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 22950.0
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 266089.8
+    }
+   ]
   },
   {
    "id": "25/098",
@@ -1498,7 +1824,46 @@
     24,
     34
    ],
-   "extra": 33
+   "extra": 33,
+   "date": "2025-10-06",
+   "totalInvestment": 207006912,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 54640510,
+     "winningUnit": 1.5
+    },
+    {
+     "type": 2,
+     "dividend": 770550,
+     "winningUnit": 9.5
+    },
+    {
+     "type": 3,
+     "dividend": 45880,
+     "winningUnit": 425.4
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 1082.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 20822.9
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 29189.9
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 355006.0
+    }
+   ]
   },
   {
    "id": "25/108",
@@ -1638,7 +2003,46 @@
     39,
     44
    ],
-   "extra": 4
+   "extra": 4,
+   "date": "2025-11-04",
+   "totalInvestment": 159489015,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 34096060,
+     "winningUnit": 2.0
+    },
+    {
+     "type": 2,
+     "dividend": 4042690,
+     "winningUnit": 1.5
+    },
+    {
+     "type": 3,
+     "dividend": 66820,
+     "winningUnit": 242.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 613.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 12609.6
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 18064.2
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 244152.6
+    }
+   ]
   },
   {
    "id": "25/118",
@@ -1750,7 +2154,46 @@
     37,
     48
    ],
-   "extra": 8
+   "extra": 8,
+   "date": "2025-11-25",
+   "totalInvestment": 156858434,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 1730720,
+     "winningUnit": 3.5
+    },
+    {
+     "type": 3,
+     "dividend": 78980,
+     "winningUnit": 204.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 586.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 11042.0
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 18920.2
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 218759.7
+    }
+   ]
   },
   {
    "id": "25/126",
@@ -1890,7 +2333,46 @@
     20,
     21
    ],
-   "extra": 14
+   "extra": 14,
+   "date": "2026-01-03",
+   "totalInvestment": 248509427,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 68074450,
+     "winningUnit": 1.5
+    },
+    {
+     "type": 2,
+     "dividend": 645510,
+     "winningUnit": 14.0
+    },
+    {
+     "type": 3,
+     "dividend": 51600,
+     "winningUnit": 467.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 1189.4
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 23558.0
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 30747.7
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 408517.9
+    }
+   ]
   },
   {
    "id": "26/002",
@@ -2156,7 +2638,46 @@
     37,
     49
    ],
-   "extra": 33
+   "extra": 33,
+   "date": "2026-02-21",
+   "totalInvestment": 402289808,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 42187500,
+     "winningUnit": 5.0
+    },
+    {
+     "type": 2,
+     "dividend": 1134250,
+     "winningUnit": 13.5
+    },
+    {
+     "type": 3,
+     "dividend": 63650,
+     "winningUnit": 641.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 1579.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 31457.0
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 47973.9
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 587764.5
+    }
+   ]
   },
   {
    "id": "26/021",
@@ -2282,7 +2803,46 @@
     45,
     49
    ],
-   "extra": 13
+   "extra": 13,
+   "date": "2026-03-17",
+   "totalInvestment": 165712913,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 78190540,
+     "winningUnit": 1.0
+    },
+    {
+     "type": 2,
+     "dividend": 505290,
+     "winningUnit": 12.0
+    },
+    {
+     "type": 3,
+     "dividend": 57030,
+     "winningUnit": 283.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 798.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 15095.5
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 20247.2
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 267830.3
+    }
+   ]
   },
   {
    "id": "26/030",
@@ -2380,7 +2940,46 @@
     40,
     45
    ],
-   "extra": 43
+   "extra": 43,
+   "date": "2026-04-04",
+   "totalInvestment": 154451878,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 81142980,
+     "winningUnit": 1.0
+    },
+    {
+     "type": 2,
+     "dividend": 1511910,
+     "winningUnit": 4.0
+    },
+    {
+     "type": 3,
+     "dividend": 71510,
+     "winningUnit": 225.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 468.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 12239.0
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 13920.0
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 223458.0
+    }
+   ]
   },
   {
    "id": "26/037",
@@ -2520,7 +3119,46 @@
     30,
     48
    ],
-   "extra": 9
+   "extra": 9,
+   "date": "2026-05-02",
+   "totalInvestment": 414488083,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 55752200,
+     "winningUnit": 4.0
+    },
+    {
+     "type": 2,
+     "dividend": 347110,
+     "winningUnit": 36.5
+    },
+    {
+     "type": 3,
+     "dividend": 29280,
+     "winningUnit": 1153.7
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 3320.4
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 56285.7
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 80010.7
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 837122.0
+    }
+   ]
   },
   {
    "id": "26/047",
@@ -2786,7 +3424,46 @@
     34,
     47
    ],
-   "extra": 24
+   "extra": 24,
+   "date": "2026-06-18",
+   "totalInvestment": 147419944,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 76315690,
+     "winningUnit": 1.0
+    },
+    {
+     "type": 2,
+     "dividend": 1359640,
+     "winningUnit": 4.0
+    },
+    {
+     "type": 3,
+     "dividend": 51980,
+     "winningUnit": 279.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 608.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 13506.9
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 17892.4
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 244352.9
+    }
+   ]
   },
   {
    "id": "26/066",
@@ -2968,7 +3645,46 @@
     45,
     47
    ],
-   "extra": 8
+   "extra": 8,
+   "date": "2026-07-21",
+   "totalInvestment": 240444149,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 51493590,
+     "winningUnit": 2.0
+    },
+    {
+     "type": 2,
+     "dividend": 811220,
+     "winningUnit": 11.5
+    },
+    {
+     "type": 3,
+     "dividend": 85190,
+     "winningUnit": 292.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 969.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 16616.7
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 26516.5
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 325316.6
+    }
+   ]
   },
   {
    "id": "26/079",
@@ -3220,7 +3936,46 @@
     33,
     45
    ],
-   "extra": 28
+   "extra": 28,
+   "date": "2026-09-05",
+   "totalInvestment": 365384656,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 63376610,
+     "winningUnit": 3.5
+    },
+    {
+     "type": 2,
+     "dividend": 613630,
+     "winningUnit": 20.0
+    },
+    {
+     "type": 3,
+     "dividend": 37400,
+     "winningUnit": 875.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 2248.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 41222.8
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 58997.3
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 678166.3
+    }
+   ]
   },
   {
    "id": "26/097",
@@ -3332,7 +4087,46 @@
     47,
     48
    ],
-   "extra": 19
+   "extra": 19,
+   "date": "2026-09-26",
+   "totalInvestment": 210283391,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 642080,
+     "winningUnit": 12.5
+    },
+    {
+     "type": 3,
+     "dividend": 63320,
+     "winningUnit": 338.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 791.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 17319.0
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 22696.0
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 311554.6
+    }
+   ]
   },
   {
    "id": "26/105",
@@ -3346,7 +4140,46 @@
     34,
     43
    ],
-   "extra": 48
+   "extra": 48,
+   "date": "2026-10-03",
+   "totalInvestment": 252440464,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 34136030,
+     "winningUnit": 3.0
+    },
+    {
+     "type": 2,
+     "dividend": 1573870,
+     "winningUnit": 6.0
+    },
+    {
+     "type": 3,
+     "dividend": 59390,
+     "winningUnit": 424.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 970.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 21718.7
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 30793.0
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 403878.5
+    }
+   ]
   },
   {
    "id": "26/106",
@@ -3360,7 +4193,46 @@
     36,
     41
    ],
-   "extra": 28
+   "extra": 28,
+   "date": "2026-10-06",
+   "totalInvestment": 45133109,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 637870,
+     "winningUnit": 2.5
+    },
+    {
+     "type": 3,
+     "dividend": 46470,
+     "winningUnit": 91.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 283.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 4085.2
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 6623.4
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 71865.9
+    }
+   ]
   },
   {
    "id": "26/107",
@@ -3374,7 +4246,46 @@
     40,
     44
    ],
-   "extra": 5
+   "extra": 5,
+   "date": "2026-10-08",
+   "totalInvestment": 50029844,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 545930,
+     "winningUnit": 3.5
+    },
+    {
+     "type": 3,
+     "dividend": 67930,
+     "winningUnit": 75.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 184.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 3961.0
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 5577.6
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 75642.0
+    }
+   ]
   },
   {
    "id": "26/108",
@@ -3388,7 +4299,46 @@
     34,
     37
    ],
-   "extra": 31
+   "extra": 31,
+   "date": "2026-10-10",
+   "totalInvestment": 61397499,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 1593700,
+     "winningUnit": 1.5
+    },
+    {
+     "type": 3,
+     "dividend": 64390,
+     "winningUnit": 99.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 185.4
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 4659.7
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 6649.7
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 88881.7
+    }
+   ]
   },
   {
    "id": "26/109",
@@ -3402,7 +4352,46 @@
     21,
     26
    ],
-   "extra": 38
+   "extra": 38,
+   "date": "2026-10-13",
+   "totalInvestment": 72221659,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 14072930,
+     "winningUnit": 2.0
+    },
+    {
+     "type": 2,
+     "dividend": 804650,
+     "winningUnit": 3.0
+    },
+    {
+     "type": 3,
+     "dividend": 29460,
+     "winningUnit": 218.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 382.7
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 9383.2
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 9365.5
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 152265.7
+    }
+   ]
   },
   {
    "id": "26/110",
@@ -3416,7 +4405,46 @@
     36,
     42
    ],
-   "extra": 20
+   "extra": 20,
+   "date": "2026-10-15",
+   "totalInvestment": 41037549,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 1289950,
+     "winningUnit": 1.0
+    },
+    {
+     "type": 3,
+     "dividend": 37590,
+     "winningUnit": 91.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 266.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 5341.7
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 7272.9
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 92231.1
+    }
+   ]
   },
   {
    "id": "26/111",
@@ -3430,7 +4458,46 @@
     30,
     40
    ],
-   "extra": 9
+   "extra": 9,
+   "date": "2026-10-17",
+   "totalInvestment": 47831902,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 1123160,
+     "winningUnit": 1.5
+    },
+    {
+     "type": 3,
+     "dividend": 58800,
+     "winningUnit": 76.4
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 289.7
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 4069.9
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 8548.5
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 72693.8
+    }
+   ]
   },
   {
    "id": "26/112",
@@ -3444,7 +4511,46 @@
     21,
     29
    ],
-   "extra": 31
+   "extra": 31,
+   "date": "2026-10-20",
+   "totalInvestment": 57976136,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 11502480,
+     "winningUnit": 1.5
+    },
+    {
+     "type": 2,
+     "dividend": 254510,
+     "winningUnit": 5.5
+    },
+    {
+     "type": 3,
+     "dividend": 19200,
+     "winningUnit": 301.9
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 582.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 12204.0
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 12615.5
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 151722.9
+    }
+   ]
   },
   {
    "id": "26/113",
@@ -3458,7 +4564,46 @@
     38,
     48
    ],
-   "extra": 5
+   "extra": 5,
+   "date": "2026-10-22",
+   "totalInvestment": 40926704,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 364530,
+     "winningUnit": 4.0
+    },
+    {
+     "type": 3,
+     "dividend": 49210,
+     "winningUnit": 79.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 199.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 3771.1
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 6181.2
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 71615.8
+    }
+   ]
   },
   {
    "id": "26/114",
@@ -3472,7 +4617,46 @@
     44,
     45
    ],
-   "extra": 20
+   "extra": 20,
+   "date": "2026-10-24",
+   "totalInvestment": 46758633,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 428960,
+     "winningUnit": 4.0
+    },
+    {
+     "type": 3,
+     "dividend": 51700,
+     "winningUnit": 88.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 204.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 4410.3
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 5374.6
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 78972.0
+    }
+   ]
   },
   {
    "id": "26/115",
@@ -3486,7 +4670,46 @@
     24,
     47
    ],
-   "extra": 31
+   "extra": 31,
+   "date": "2026-10-27",
+   "totalInvestment": 60376969,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 1110950,
+     "winningUnit": 2.0
+    },
+    {
+     "type": 3,
+     "dividend": 70950,
+     "winningUnit": 83.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 258.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 5420.0
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 7455.8
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 100855.6
+    }
+   ]
   },
   {
    "id": "26/116",
@@ -3500,7 +4723,46 @@
     37,
     43
    ],
-   "extra": 8
+   "extra": 8,
+   "date": "2026-10-31",
+   "totalInvestment": 187748219,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 716830,
+     "winningUnit": 9.5
+    },
+    {
+     "type": 3,
+     "dividend": 57280,
+     "winningUnit": 317.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 875.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 16558.4
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 27537.6
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 306748.6
+    }
+   ]
   },
   {
    "id": "26/117",
@@ -3514,7 +4776,46 @@
     42,
     47
    ],
-   "extra": 46
+   "extra": 46,
+   "date": "2026-11-05",
+   "totalInvestment": 233718499,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 42964760,
+     "winningUnit": 2.5
+    },
+    {
+     "type": 2,
+     "dividend": 1383700,
+     "winningUnit": 6.5
+    },
+    {
+     "type": 3,
+     "dividend": 58920,
+     "winningUnit": 407.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 726.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 19760.0
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 21725.5
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 372830.7
+    }
+   ]
   },
   {
    "id": "26/118",
@@ -3528,7 +4829,46 @@
     22,
     29
    ],
-   "extra": 40
+   "extra": 40,
+   "date": "2026-11-07",
+   "totalInvestment": 40892752,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 1503730,
+     "winningUnit": 0.5
+    },
+    {
+     "type": 3,
+     "dividend": 43350,
+     "winningUnit": 92.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 128.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 4347.3
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 3916.0
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 78316.9
+    }
+   ]
   },
   {
    "id": "26/119",
@@ -3542,7 +4882,46 @@
     17,
     24
    ],
-   "extra": 19
+   "extra": 19,
+   "date": "2026-11-10",
+   "totalInvestment": 55233704,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 284660,
+     "winningUnit": 6.0
+    },
+    {
+     "type": 3,
+     "dividend": 38430,
+     "winningUnit": 118.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 587.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 6285.4
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 8697.7
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 103908.4
+    }
+   ]
   },
   {
    "id": "26/120",
@@ -3556,7 +4935,46 @@
     42,
     46
    ],
-   "extra": 13
+   "extra": 13,
+   "date": "2026-11-12",
+   "totalInvestment": 61935678,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 21273760,
+     "winningUnit": 1.0
+    },
+    {
+     "type": 2,
+     "dividend": 548000,
+     "winningUnit": 4.5
+    },
+    {
+     "type": 3,
+     "dividend": 83240,
+     "winningUnit": 79.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 207.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 4122.4
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 5947.0
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 78027.8
+    }
+   ]
   },
   {
    "id": "26/121",
@@ -3570,7 +4988,46 @@
     43,
     47
    ],
-   "extra": 48
+   "extra": 48,
+   "date": "2026-11-15",
+   "totalInvestment": 45930719,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 1740060,
+     "winningUnit": 1.0
+    },
+    {
+     "type": 3,
+     "dividend": 61050,
+     "winningUnit": 76.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 160.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 3752.0
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 4908.0
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 77184.4
+    }
+   ]
   },
   {
    "id": "26/122",
@@ -3584,7 +5041,46 @@
     42,
     45
    ],
-   "extra": 36
+   "extra": 36,
+   "date": "2026-11-17",
+   "totalInvestment": 48108996,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 440270,
+     "winningUnit": 4.0
+    },
+    {
+     "type": 3,
+     "dividend": 62610,
+     "winningUnit": 75.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 202.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 4615.7
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 5459.7
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 84213.2
+    }
+   ]
   },
   {
    "id": "26/123",
@@ -3598,7 +5094,46 @@
     47,
     49
    ],
-   "extra": 41
+   "extra": 41,
+   "date": "2026-11-19",
+   "totalInvestment": 55351431,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 2181540,
+     "winningUnit": 1.0
+    },
+    {
+     "type": 3,
+     "dividend": 77560,
+     "winningUnit": 75.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 176.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 3789.0
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 5402.0
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 78593.9
+    }
+   ]
   },
   {
    "id": "26/124",
@@ -3612,7 +5147,46 @@
     35,
     41
    ],
-   "extra": 36
+   "extra": 36,
+   "date": "2026-11-24",
+   "totalInvestment": 174585844,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 1140540,
+     "winningUnit": 6.0
+    },
+    {
+     "type": 3,
+     "dividend": 96040,
+     "winningUnit": 190.0
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 520.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 12820.7
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 17277.2
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 255812.8
+    }
+   ]
   },
   {
    "id": "26/125",
@@ -3626,7 +5200,46 @@
     35,
     40
    ],
-   "extra": 13
+   "extra": 13,
+   "date": "2026-11-28",
+   "totalInvestment": 212335010,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 99453020,
+     "winningUnit": 1.0
+    },
+    {
+     "type": 2,
+     "dividend": 1063250,
+     "winningUnit": 7.5
+    },
+    {
+     "type": 3,
+     "dividend": 61900,
+     "winningUnit": 343.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 903.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 17339.0
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 25279.4
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 325849.0
+    }
+   ]
   },
   {
    "id": "26/126",
@@ -3640,7 +5253,46 @@
     42,
     49
    ],
-   "extra": 11
+   "extra": 11,
+   "date": "2026-12-01",
+   "totalInvestment": 44057470,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 1610450,
+     "winningUnit": 0.5
+    },
+    {
+     "type": 3,
+     "dividend": 59230,
+     "winningUnit": 72.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 223.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 3931.0
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 5833.8
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 66894.4
+    }
+   ]
   },
   {
    "id": "26/127",
@@ -3654,7 +5306,46 @@
     10,
     17
    ],
-   "extra": 46
+   "extra": 46,
+   "date": "2026-12-03",
+   "totalInvestment": 49184370,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 3098390,
+     "winningUnit": 3.0
+    },
+    {
+     "type": 2,
+     "dividend": 46660,
+     "winningUnit": 3.5
+    },
+    {
+     "type": 3,
+     "dividend": 19200,
+     "winningUnit": 469.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 187.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 14814.1
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 5274.5
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 139546.5
+    }
+   ]
   },
   {
    "id": "26/128",
@@ -3668,7 +5359,46 @@
     39,
     40
    ],
-   "extra": 29
+   "extra": 29,
+   "date": "2026-12-05",
+   "totalInvestment": 41096615,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 462930,
+     "winningUnit": 3.5
+    },
+    {
+     "type": 3,
+     "dividend": 81670,
+     "winningUnit": 52.9
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 126.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 2928.6
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 4205.4
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 55723.6
+    }
+   ]
   },
   {
    "id": "26/129",
@@ -3682,7 +5412,46 @@
     35,
     43
    ],
-   "extra": 21
+   "extra": 21,
+   "date": "2026-12-08",
+   "totalInvestment": 52324243,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 356120,
+     "winningUnit": 5.0
+    },
+    {
+     "type": 3,
+     "dividend": 49200,
+     "winningUnit": 96.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 339.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 5411.0
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 7602.9
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 98127.1
+    }
+   ]
   },
   {
    "id": "26/130",
@@ -3696,7 +5465,46 @@
     31,
     32
    ],
-   "extra": 44
+   "extra": 44,
+   "date": "2026-12-10",
+   "totalInvestment": 55453479,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 13076980,
+     "winningUnit": 1.5
+    },
+    {
+     "type": 2,
+     "dividend": 2091200,
+     "winningUnit": 0.5
+    },
+    {
+     "type": 3,
+     "dividend": 61610,
+     "winningUnit": 90.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 184.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 5014.7
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 5480.5
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 95132.5
+    }
+   ]
   },
   {
    "id": "26/131",
@@ -3710,7 +5518,46 @@
     39,
     47
    ],
-   "extra": 11
+   "extra": 11,
+   "date": "2026-12-12",
+   "totalInvestment": 40684241,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 1572860,
+     "winningUnit": 1.0
+    },
+    {
+     "type": 3,
+     "dividend": 84730,
+     "winningUnit": 49.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 130.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 2895.7
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 5357.5
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 57083.5
+    }
+   ]
   },
   {
    "id": "26/132",
@@ -3724,7 +5571,46 @@
     45,
     46
    ],
-   "extra": 13
+   "extra": 13,
+   "date": "2026-12-15",
+   "totalInvestment": 52086055,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 0,
+     "winningUnit": 0.0
+    },
+    {
+     "type": 2,
+     "dividend": 472810,
+     "winningUnit": 4.0
+    },
+    {
+     "type": 3,
+     "dividend": 53360,
+     "winningUnit": 94.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 239.0
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 4873.0
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 6543.0
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 89520.3
+    }
+   ]
   },
   {
    "id": "26/133",
@@ -3738,7 +5624,46 @@
     44,
     46
    ],
-   "extra": 43
+   "extra": 43,
+   "date": "2026-12-17",
+   "totalInvestment": 54872970,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 20322060,
+     "winningUnit": 1.0
+    },
+    {
+     "type": 2,
+     "dividend": 2216110,
+     "winningUnit": 0.5
+    },
+    {
+     "type": 3,
+     "dividend": 73410,
+     "winningUnit": 80.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 146.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 3566.5
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 4997.0
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 68788.9
+    }
+   ]
   },
   {
    "id": "26/134",
@@ -3752,7 +5677,46 @@
     39,
     42
    ],
-   "extra": 17
+   "extra": 17,
+   "date": "2026-12-19",
+   "totalInvestment": 39626510,
+   "prizes": [
+    {
+     "type": 1,
+     "dividend": 8000000,
+     "winningUnit": 0.5
+    },
+    {
+     "type": 2,
+     "dividend": 980400,
+     "winningUnit": 1.5
+    },
+    {
+     "type": 3,
+     "dividend": 58970,
+     "winningUnit": 66.5
+    },
+    {
+     "type": 4,
+     "dividend": 9600,
+     "winningUnit": 201.5
+    },
+    {
+     "type": 5,
+     "dividend": 640,
+     "winningUnit": 3399.7
+    },
+    {
+     "type": 6,
+     "dividend": 320,
+     "winningUnit": 4380.5
+    },
+    {
+     "type": 7,
+     "dividend": 40,
+     "winningUnit": 60157.3
+    }
+   ]
   }
  ]
 }
