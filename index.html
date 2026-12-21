@@ -45,8 +45,26 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;borde
 .seg-odd{background:#f97316}.seg-even{background:#2563eb}.seg-big{background:#dc2626}.seg-small{background:#0d9488}
 .seg-red{background:#dc2626}.seg-blue{background:#2563eb}.seg-green{background:#16a34a}
 .stat-sel{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.stat-sel button.on{background:var(--acc);border-color:var(--acc);font-weight:900}
+
+.menu-btn{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:10px 14px;font-size:20px;line-height:1}
+.hero{position:relative}
+.drawer{position:fixed;inset:0;background:rgba(6,40,61,.55);z-index:50;display:none}
+.drawer.open{display:block}
+.drawer-panel{background:#fff;max-width:340px;height:100%;padding:20px;overflow:auto}
+.drawer-panel h3{color:#0a3a52;margin:18px 0 8px}
+.drawer-panel a{display:block;padding:11px 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:700}
+.drawer-panel a:hover{background:#edf2f7}
+.result-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:12px}
+.result-row:hover{background:#f1f5f9}.result-id{font-weight:900;min-width:64px;color:#0a3a52}
+.ball.mini{width:34px;height:34px;font-size:14px;margin:2px}
+.check-input{width:min(100%,420px)}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:40}
+.bottom-nav a{color:var(--mut);text-decoration:none;font-weight:800;font-size:14px;text-align:center;padding:6px 10px;border-radius:12px}
+.bottom-nav a:first-child{color:#0a3a52}
+body{padding-bottom:76px}
+@media(max-width:640px){.ball.mini{width:30px;height:30px;font-size:13px}.result-id{min-width:52px}}
 </style></head><body>
-<header class="hero"><div class="wrap">
+<header class="hero"><button class="menu-btn" id="menuBtn" aria-label="開選單">☰</button><div class="wrap">
 <span class="badge">公開試版 · 任何人開到</span>
 <h1>Mark 6 攪珠分析</h1>
 <p class="lede">唔係齋隨機揀號碼：用「跟隨次數」加「來源集中度」一層層篩，再預先登記三款池，開獎後照規則對數。</p>
@@ -55,8 +73,29 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;borde
 <div class="row"><label>來源期（用嚟估下一期） <select id="source"></select></label></div><div class="mut" id="windowInfo" style="margin-top:8px;line-height:2"></div>
 <p class="mut">揀舊期可以重做對數，例如來源 26/130 估 26/131。</p></div>
 </div></header>
+<div class="drawer" id="drawer"><div class="drawer-panel">
+<div class="row" style="justify-content:space-between"><b style="font-size:20px">Mark 6 選單</b><button id="menuClose">✕</button></div>
+<h3>結果</h3><a href="#results-sec">近 N 期結果</a><a href="#checker-sec">對獎</a>
+<h3>分析</h3><a href="#pools-sec">三款池</a><a href="#table-sec">49 號碼表 · 集中度</a>
+<h3>統計</h3><a href="#stats-sec">熱冷 · 尾數 · 單雙大小波色</a>
+<h3>工具</h3><a href="#pick-sec">自選池</a><a href="#sim-sec">模擬攪珠</a><a href="#warn-sec">講清楚</a>
+<p class="mut">色調同原有功能不變；只加分區導航、結果列表同對獎。</p>
+</div></div>
 <div class="wrap">
-<nav><a href="#pools-sec">三款池</a><a href="#stats-sec">統計一覽</a><a href="#table-sec">集中度拆解</a><a href="#pools-sec">重做驗證</a><a href="#pick-sec">自選池計成本</a><a href="#sim-sec">模擬攪珠機</a><a href="#warn-sec">公開同自動更新</a></nav>
+<nav><a href="#results-sec">結果</a><a href="#checker-sec">對獎</a><a href="#pools-sec">三款池</a><a href="#stats-sec">統計一覽</a><a href="#table-sec">集中度拆解</a><a href="#pools-sec">重做驗證</a><a href="#pick-sec">自選池計成本</a><a href="#sim-sec">模擬攪珠機</a><a href="#warn-sec">公開同自動更新</a></nav>
+
+<section id="results-sec"><h2>結果</h2>
+<p class="mut">近 N 期開彩結果，撳一行會入對獎區嗰期。波色跟官方紅藍綠；數據冇日期同派彩欄，所以唔顯示嗰啲，唔作數。</p>
+<div class="row stat-sel"><b>近幾期：</b><span id="resultBtns"></span><span class="mut" id="resultRange"></span></div>
+<div id="resultList"></div></section>
+
+<section id="checker-sec"><h2>對獎</h2>
+<p class="mut">入 6–12 個號碼（用空格或逗號分開），或者載入自選池／三款池，再揀期數對獎。獎項級別按中正碼同特別號計；派彩金額以香港賽馬會公布為準，呢度唔顯示未核實派彩。</p>
+<div class="row"><input class="check-input" id="checkNums" inputmode="numeric" placeholder="例如：04 18 19 38 39 42">
+<label>期數 <select id="checkDraw"></select></label>
+<button id="doCheck" class="primary">立即對獎</button></div>
+<div class="row" style="margin-top:10px"><button id="loadCheckPick">載入自選池</button><span id="loadPoolBtns"></span></div>
+<div id="checkOut" style="margin-top:12px"></div></section>
 
 <section id="pools-sec"><h2>下一期三款池</h2><p class="mut">三款都係 7 個號碼、7 注、$70，隨機期望一樣：中正碼約 0.86 個，計埋特別號約 1.00 個。分別只係篩選方法，唔係邊款「穩中啲」。撳任何號碼波睇佢嘅數據。</p><div class="grid" id="pools"></div><div id="check" class="mut"></div></section>
 
@@ -80,6 +119,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;borde
 
 <section class="warn" id="warn-sec"><b>講清楚：</b>呢個係研究篩選工具，唔係買飛建議。之前回測證據弱，冇可靠預測優勢；每期攪珠都係隨機，唔好加大注碼，唔好追注。數據來自 hkmark6.net 歷史頁（註明按香港賽馬會公布編製），如有出入以香港賽馬會公布為準。</section>
 </div>
+<nav class="bottom-nav"><a href="#results-sec">結果</a><a href="#checker-sec">對獎</a><a href="#stats-sec">統計</a><a href="#pools-sec">三款池</a><a href="#" id="moreNav">更多</a></nav>
 <script>
 const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
 let DATA=null, STATS=null, SRC=null, statN=30, picked=new Set(JSON.parse(localStorage.getItem('mark6-pick')||'[]')), sim=[], loadedPick=[];
@@ -239,8 +279,73 @@ $('loadPick').onclick=()=>{if(spinning){alert('等攪珠出咗結果先載入');
   }else{
     $('sim').innerHTML=`已載入自選池（${loadedPick.length}個）：${pickBalls(loadedPick)}<br>撳「開始攪珠」睇中幾多正碼同特別號。`;
   }};
+
+// --- v2 preview: menu / results / checker (existing pools, stats, pick, sim unchanged) ---
+let resultN=10;
+const miniBalls=(nums,extra)=>nums.map(n=>`<span class="ball ${ballColor(n)} mini">${pad(n)}</span>`).join('')+`<span class="mut">＋</span><span class="ball ${ballColor(extra)} extra mini">${pad(extra)}</span>`;
+function renderResults(){
+  const draws=DATA.draws.slice(-resultN).reverse();
+  $('resultBtns').innerHTML=[10,20,30,50,100].map(v=>`<button data-resultn="${v}" class="${v===resultN?'on':''}">近${v}期</button>`).join(' ');
+  document.querySelectorAll('[data-resultn]').forEach(b=>b.onclick=()=>{resultN=+b.dataset.resultn;renderResults();});
+  $('resultRange').textContent=`（${draws[draws.length-1].id}–${draws[0].id}，最新喺最上）`;
+  $('resultList').innerHTML=draws.map(d=>`<div class="result-row" data-draw="${d.id}" title="用 ${d.id} 對獎"><span class="result-id">${d.id}</span>${miniBalls(d.numbers,d.extra)}</div>`).join('');
+  document.querySelectorAll('[data-draw]').forEach(r=>r.onclick=()=>{$('checkDraw').value=r.dataset.draw;document.getElementById('checker-sec').scrollIntoView({behavior:'smooth'});doCheck();});
+}
+function prizeTier(mh,eh){
+  if(mh>=6)return'頭獎（中6個正碼）';
+  if(mh===5&&eh)return'二獎（中5個正碼＋特別號）';
+  if(mh===5)return'三獎（中5個正碼）';
+  if(mh===4&&eh)return'四獎（中4個正碼＋特別號）';
+  if(mh===4)return'五獎（中4個正碼）';
+  if(mh===3&&eh)return'六獎（中3個正碼＋特別號）';
+  if(mh===3)return'七獎（中3個正碼）';
+  return'未中獎項';
+}
+function parseCheckNums(){
+  const raw=$('checkNums').value.split(/[\s,，、]+/).filter(Boolean).map(Number);
+  const nums=[...new Set(raw)];
+  if(nums.length!==raw.length)return{err:'有重複號碼，請改返。'};
+  if(nums.length<6||nums.length>12)return{err:'請入 6–12 個號碼。'};
+  if(nums.some(n=>!Number.isInteger(n)||n<1||n>49))return{err:'號碼要係 1–49。'};
+  return{nums:nums.sort((a,b)=>a-b)};
+}
+function doCheck(){
+  const {nums,err}=parseCheckNums();
+  if(err){$('checkOut').innerHTML=`<p class="mut">${err}</p>`;return;}
+  const d=DATA.draws.find(x=>x.id===$('checkDraw').value)||DATA.draws[DATA.draws.length-1];
+  const mh=nums.filter(n=>d.numbers.includes(n)), eh=nums.includes(d.extra);
+  $('checkOut').innerHTML=`<p><b>${d.id}</b> 開彩：${miniBalls(d.numbers,d.extra)}</p>
+  <p>你嘅號碼：${nums.map(n=>`<span class="ball ${ballColor(n)} mini">${pad(n)}</span>`).join('')}</p>
+  <p>中正碼 <b>${mh.length}</b> 個${mh.length?'（'+mh.map(pad).join('、')+'）':''}，特別號${eh?'中（'+pad(d.extra)+'）':'冇中'} → <b>${prizeTier(mh.length,eh)}</b>。${nums.length}個號碼＝${comb(nums.length,6)}注，成本 $${comb(nums.length,6)*10}。</p>`;
+}
+function initPoolButtons(){
+  $('loadPoolBtns').innerHTML=STATS.pools.map((p,i)=>`<button data-loadpool="${i}">載入${p.name.split(' ')[0]}</button>`).join(' ');
+  document.querySelectorAll('[data-loadpool]').forEach(b=>b.onclick=()=>{
+    $('checkNums').value=poolNums(STATS.pools[+b.dataset.loadpool]).map(pad).join(' ');doCheck();
+  });
+}
+function initV2(){
+  const sel=$('checkDraw');
+  [...DATA.draws].reverse().forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.id;sel.appendChild(o);});
+  sel.value=DATA.draws[DATA.draws.length-1].id;
+  $('doCheck').onclick=doCheck;
+  $('loadCheckPick').onclick=()=>{
+    const saved=JSON.parse(localStorage.getItem('mark6-pick')||'[]');
+    const cur=[...picked].sort((a,b)=>a-b);
+    const use=cur.length>=6?cur:saved;
+    if(use.length<6){$('checkOut').innerHTML='<p class="mut">未有自選池：先喺下面自選池揀最少6個。</p>';return;}
+    $('checkNums').value=use.map(pad).join(' ');doCheck();
+  };
+  initPoolButtons();
+  renderResults();
+}
+$('menuBtn').onclick=()=>$('drawer').classList.add('open');
+$('menuClose').onclick=()=>$('drawer').classList.remove('open');
+$('drawer').addEventListener('click',e=>{if(e.target.id==='drawer'||e.target.tagName==='A')$('drawer').classList.remove('open');});
+$('moreNav').onclick=e=>{e.preventDefault();$('drawer').classList.add('open');};
+
 fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;
   const sel=$('source'); DATA.draws.forEach((dr,i)=>{if(i>=99){const o=document.createElement('option');o.value=i;o.textContent=dr.id;sel.appendChild(o);}});
-  sel.value=DATA.draws.length-1; sel.onchange=render; render();
+  sel.value=DATA.draws.length-1; sel.onchange=()=>{render();initPoolButtons();}; render(); initV2();
 }).catch(e=>{$('meta').textContent='數據載入失敗：'+e;});
 </script></body></html>
