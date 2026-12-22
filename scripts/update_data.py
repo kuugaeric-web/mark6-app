@@ -188,6 +188,78 @@ def fetch_hkjc_official(last_n: int = 50) -> dict[str, dict]:
     raise UpstreamUnavailable(f"HKJC official: {last_error}")
 
 
+# Upcoming draw: bet.hkjc.com's marksixDraw operation (no arguments)
+# returns the latest completed draw plus the next Defined/StartSell
+# draw. Verified 2026-12-21: 26/135, closeDate 2026-12-22T21:15+08:00,
+# derivedFirstPrizeDiv 9000000 (estimatedPrize itself was empty).
+HKJC_NEXT_QUERY = HKJC_QUERY.split("query marksixResult")[0] + """
+        query marksixDraw {
+            timeOffset {
+                m6
+                ts
+            }
+            lotteryDraws {
+                ...lotteryDrawsFragment
+            }
+        }
+    """
+
+
+def fetch_hkjc_next() -> dict | None:
+    """Next upcoming draw from HKJC official GraphQL, or None.
+
+    Returns {id,date,closeDate,estimatedFirstPrize,jackpot,
+    totalInvestment,status}. estimatedFirstPrize uses
+    derivedFirstPrizeDiv (the figure HKJC shows as estimated first
+    prize), falling back to estimatedPrize.
+    """
+    payload = json.dumps({
+        "query": HKJC_NEXT_QUERY,
+        "variables": {},
+        "operationName": "marksixDraw",
+    }).encode()
+    last_error: Exception | None = None
+    for attempt, delay in enumerate((0, *RETRY_DELAYS), 1):
+        if delay:
+            time.sleep(delay)
+        req = urllib.request.Request(HKJC_GRAPHQL, data=payload, headers={
+            "Content-Type": "application/json",
+            "Origin": "https://bet.hkjc.com",
+            "Referer": "https://bet.hkjc.com/en/marksix",
+            "User-Agent": "Mozilla/5.0 mark6-public-updater/1.0",
+            "Accept-Encoding": "gzip",
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw = resp.read()
+                if resp.headers.get("Content-Encoding") == "gzip":
+                    raw = gzip.decompress(raw)
+            body = json.loads(raw.decode("utf-8"))
+            draws = (body.get("data") or {}).get("lotteryDraws")
+            if not draws:
+                raise ValueError(f"HKJC returned no draws: {str(body)[:200]}")
+            upcoming = [d for d in draws if d.get("status") != "Result"
+                        and (d.get("lotteryPool") or {}).get("sell")]
+            if not upcoming:
+                return None
+            d = sorted(upcoming, key=lambda x: x.get("closeDate") or "")[0]
+            pool = d.get("lotteryPool") or {}
+            est = pool.get("derivedFirstPrizeDiv") or pool.get("estimatedPrize") or 0
+            return {
+                "id": f"{str(d['year'])[2:]}/{int(d['no']):03d}",
+                "date": str(d.get("drawDate") or "")[:10],
+                "closeDate": str(d.get("closeDate") or ""),
+                "estimatedFirstPrize": int(est or 0),
+                "jackpot": int(pool.get("jackpot") or 0),
+                "totalInvestment": int(pool.get("totalInvestment") or 0),
+                "status": d.get("status"),
+            }
+        except Exception as e:
+            last_error = e
+            print(f"HKJC next attempt {attempt} failed: {e}", file=sys.stderr)
+    raise UpstreamUnavailable(f"HKJC next draw: {last_error}")
+
+
 def main() -> None:
     now = datetime.now(timezone.utc)
     years = [now.year - 1, now.year]
@@ -216,9 +288,12 @@ def main() -> None:
     # draws. Carry forward previously fetched official fields so a
     # transient HKJC outage does not blank prizes already published.
     previous = {}
+    previous_next = None
     if OUT.exists():
         try:
-            previous = {d["id"]: d for d in json.loads(OUT.read_text())["draws"]}
+            old_data = json.loads(OUT.read_text())
+            previous = {d["id"]: d for d in old_data["draws"]}
+            previous_next = old_data.get("next_draw")
         except Exception:
             previous = {}
     for d in draws:
@@ -239,12 +314,25 @@ def main() -> None:
             year, no = draw_id.split("/")
             draws.append({"id": draw_id, "year": 2000 + int(year),
                           "draw": int(no), **info})
+    # Next draw countdown data (official). On transient failure keep
+    # the previous next_draw only while its close time is still ahead;
+    # never publish a stale countdown or invented figures.
+    try:
+        next_draw = fetch_hkjc_next()
+    except UpstreamUnavailable as e:
+        print(f"HKJC next draw unavailable: {e}", file=sys.stderr)
+        next_draw = previous_next
+        if next_draw and (next_draw.get("closeDate") or "") <= datetime.now().astimezone().isoformat():
+            next_draw = None
+    if next_draw and next_draw["id"] <= draws[-1]["id"]:
+        next_draw = None
     draws.sort(key=lambda d: (d["year"], d["draw"]))
     # Keep at most the latest 400 draws (plenty for 100-draw windows).
     draws = draws[-400:]
     data = {
         "updated_to": draws[-1]["id"],
-        "source": "HKJC official GraphQL (info.cld.hkjc.com, marksixResult) for latest 50 draws date/totalInvestment/prizes; hkmark6.net history pages for older numbers; HKJC prevails if different",
+        "source": "HKJC official GraphQL (info.cld.hkjc.com, marksixResult) for latest 50 draws date/totalInvestment/prizes and marksixDraw for next_draw; hkmark6.net history pages for older numbers; HKJC prevails if different",
+        "next_draw": next_draw,
         "draws": draws,
     }
     new = json.dumps(data, ensure_ascii=False, indent=1)
