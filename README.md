@@ -6,8 +6,8 @@
 
 ## 點運作
 
-- `index.html` 係純靜態頁，開頁讀 `data.json` 即時重計所有分析。
-- `data.json` 由 GitHub Actions 每日 22:00 / 23:00 HKT 自動更新：
+- `index.html` 係純靜態頁，開頁讀 `data.json` 即時重計所有分析；開住頁會每5分鐘（攪珠後每分鐘）繞過快取再檢查，有新一期自動重畫，唔使手動重新整理。
+- `data.json` 由 GitHub Actions 自動更新（攪珠晚 21:07–00:52 HKT 每15分鐘檢查，另有凌晨／清晨備份；GitHub 定時工作可能延遲）：
   `scripts/update_data.py` 攞 hkmark6.net 歷史頁（註明按香港賽馬會公布
   編製）重建數據，有新一期先 commit，GitHub Pages 隨即更新。
 - 自選池只存喺訪客自己部機（localStorage），唔會上傳。

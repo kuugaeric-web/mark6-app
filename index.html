@@ -337,9 +337,52 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .bottom-nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:160px;background:#ffffff;pointer-events:none}
 section{scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 @media(min-width:900px){html{scroll-padding-bottom:16px}body{padding-bottom:28px}.bottom-nav{display:none}}
-</style></head><body>
+
+/* payout calculator + one-page-per-function routing (same teal/yellow/cream colours) */
+body:not([data-page="home"]) .lede,body:not([data-page="home"]) .latest-card,body:not([data-page="home"]) .next-card{display:none!important}
+body:not([data-page="home"])>.wrap{display:block;max-width:780px}
+@media(min-width:900px){body:not([data-page="home"])>.wrap{max-width:860px;padding:18px 28px 8px}}
+@media(min-width:900px){#home-sec{grid-column:1/-1}}
+.page-bar{display:flex;align-items:center;gap:10px;margin:4px 2px 10px;font-size:14px}
+.page-bar[hidden]{display:none}
+.page-bar a{color:#0a5a74;font-weight:900;text-decoration:none}
+.page-bar .crumb{color:var(--mut)}
+.page-bar .back{margin-left:auto;background:#fff;border:1px solid #bcd6e2;color:#0a5a74;border-radius:99px;padding:7px 14px;font-weight:900;text-decoration:none;font-size:13px}
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.home-card{display:flex;align-items:center;gap:11px;background:#fbfdff;border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink)}
+.home-card:hover{border-color:#0a5a74}
+.home-card .ic{width:40px;height:40px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;background:#e0f2fe;font-size:20px}
+.home-card .ic.yellow{background:#fef3c7}
+.home-card b{display:block;font-size:16px}
+.home-card small{color:var(--mut);line-height:1.45;display:block;margin-top:2px}
+.home-card .chev{margin-left:auto;color:#94a3b8;font-weight:900}
+@media(max-width:480px){.home-grid{grid-template-columns:1fr}}
+.headnav a.active{background:#facc15;color:#12394d;border-color:#facc15}
+body:not([data-page="home"]) .bottom-nav a:first-child{color:#64748b;box-shadow:none}
+.bottom-nav a.active{color:#0a5a74!important;box-shadow:inset 0 -3px 0 var(--acc)}
+.calc-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.calc-tabs button{padding:13px 6px;border-radius:12px;border:1px solid #bcd6e2;background:#fff;color:#0a5a74;font-size:17px;font-weight:900;cursor:pointer}
+.calc-tabs button.on{background:#0a5a74;border-color:#0a5a74;color:#fff}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calc-grid label{display:block;font-weight:800;font-size:14px}
+.calc-grid select{display:block;width:100%;margin-top:7px;padding:12px;border-radius:11px;font-size:16px;background:#fff}
+.calc-check{display:flex;align-items:center;gap:9px;margin:14px 0 2px;font-size:15px;font-weight:700;cursor:pointer}
+.calc-check input{width:20px;height:20px;accent-color:#0a5a74}
+.calc-result{background:linear-gradient(180deg,#fffdf4,#fff7dd);border:1px solid #f3d98b;border-radius:16px;padding:16px;margin-top:16px}
+.calc-result .tot{font-size:15px}
+.calc-result .tot b{color:#0a5a74}
+.calc-result .pay{font-size:17px;margin-top:8px}
+.calc-result .pay b{font-size:34px;color:#0a5a74;letter-spacing:.3px}
+.calc-result table{margin-top:12px;background:#fff;border-radius:10px;overflow:hidden}
+.calc-result th{background:#e6f4f6;color:#0a5a74;text-align:right}
+.calc-result th:first-child,.calc-result td:first-child{text-align:left}
+.calc-result td{font-size:15px}
+.calc-note{font-size:12px;color:var(--mut);line-height:1.7;margin:12px 0 0}
+.calc-err{background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:12px;padding:12px 14px;margin-top:14px;font-weight:700;line-height:1.6}
+@media(max-width:480px){.calc-grid{grid-template-columns:1fr 1fr;gap:10px}.calc-result .pay b{font-size:29px}}
+</style></head><body data-page="home">
 <header class="hero"><div class="wrap"><div class="topbar"><button class="menu-btn" id="menuBtn" aria-label="開選單">☰</button><div><h1>六合彩分析</h1><div class="subtitle">HONG KONG MARK SIX</div></div><span class="badge">MARK SIX<small>數據 · 統計 · 參考</small></span><button class="bookmark-btn" id="bookmarkBtn" aria-label="收藏或加入主畫面" title="收藏／加入主畫面">🔖</button></div>
-<nav class="headnav" aria-label="主要導航"><a href="#">首頁</a><a href="#results-sec">結果</a><a href="#checker-sec">對獎</a><a href="#stats-sec">統計</a><a href="#pools-sec">三款池</a><a href="#table-sec">49號碼表</a><a href="#pick-sec">自選池</a><a href="#sim-sec">模擬攪珠</a></nav>
+<nav class="headnav" aria-label="主要導航"><a href="#home">首頁</a><a href="#results-sec">結果</a><a href="#checker-sec">對獎</a><a href="#calculator-sec">派彩計算機</a><a href="#stats-sec">統計</a><a href="#pools-sec">三款池</a><a href="#table-sec">49號碼表</a><a href="#pick-sec">自選池</a><a href="#sim-sec">模擬攪珠</a></nav>
 <p class="lede">唔係齋隨機揀號碼：用「跟隨次數」加「來源集中度」一層層篩，再預先登記三款池，開獎後照規則對數。</p>
 <div class="latest-card"><div class="latest-head"><span class="latest-tag">📅 最新一期 <span class="en">LATEST DRAW</span></span><div class="latest-right"><h2 id="latestTitle">最新一期</h2><div class="next" id="nextInfo"></div></div></div><div id="latest"></div>
 <p class="mut" id="meta" style="text-align:center">載入數據中…</p>
@@ -357,10 +400,24 @@ section{scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 <h3>結果</h3><a href="#results-sec">近 N 期結果</a><a href="#checker-sec">對獎</a>
 <h3>分析</h3><a href="#pools-sec">三款池</a><a href="#table-sec">49 號碼表 · 集中度</a>
 <h3>統計</h3><a href="#stats-sec">熱冷 · 尾數 · 單雙大小波色</a>
-<h3>工具</h3><a href="#pick-sec">自選池</a><a href="#sim-sec">模擬攪珠</a><a href="#warn-sec">講清楚</a>
+<h3>工具</h3><a href="#calculator-sec">派彩計算機</a><a href="#pick-sec">自選池</a><a href="#sim-sec">模擬攪珠</a><a href="#warn-sec">講清楚</a>
 <p class="mut">色調同原有功能不變；只加分區導航、結果列表同對獎。</p>
 </div></div>
 <div class="wrap">
+<div class="page-bar" id="pageBar" hidden><a href="#home">首頁</a><span class="crumb">› <span id="pageCrumb"></span></span><a class="back" href="#home">← 返回首頁</a></div>
+
+<section id="home-sec"><div class="sec-head"><span class="sec-icon yellow">⌂</span><h2>功能 <span class="en">TOOLS</span></h2></div>
+<p class="sec-sub">每個功能一頁，撳入去用，撳「首頁」就出返嚟。</p>
+<div class="home-grid">
+<a class="home-card" href="#results-sec"><span class="ic">📊</span><span><b>結果</b><small>近 N 期開彩結果同派彩</small></span><span class="chev">›</span></a>
+<a class="home-card" href="#checker-sec"><span class="ic yellow">🎟️</span><span><b>對獎</b><small>入號碼核對中邊個獎項</small></span><span class="chev">›</span></a>
+<a class="home-card" href="#calculator-sec"><span class="ic yellow">🧮</span><span><b>派彩計算機</b><small>單式／複式／膽拖計注數同派彩</small></span><span class="chev">›</span></a>
+<a class="home-card" href="#stats-sec"><span class="ic">📈</span><span><b>統計</b><small>熱冷、尾數、單雙大小波色</small></span><span class="chev">›</span></a>
+<a class="home-card" href="#pools-sec"><span class="ic yellow">🗂️</span><span><b>三款池</b><small>跟隨、3高2中2低、集中度</small></span><span class="chev">›</span></a>
+<a class="home-card" href="#table-sec"><span class="ic">№</span><span><b>49 號碼表</b><small>跟隨次數同來源集中度拆解</small></span><span class="chev">›</span></a>
+<a class="home-card" href="#pick-sec"><span class="ic">◎</span><span><b>自選池</b><small>揀號碼儲存，計注數成本</small></span><span class="chev">›</span></a>
+<a class="home-card" href="#sim-sec"><span class="ic">◉</span><span><b>模擬攪珠</b><small>49 個波隨機攪珠對自選池</small></span><span class="chev">›</span></a>
+</div></section>
 
 <section id="results-sec"><div class="sec-head"><span class="sec-icon">📊</span><h2>結果 <span class="en">RESULTS</span></h2><span class="spacer"></span><a class="more-link" href="#" id="moreResults">更多記錄 ›</a></div>
 <p class="sec-sub">近 N 期開彩結果，撳一行入對獎區嗰期；波色跟官方紅藍綠；近50期日期、派彩同總投注嚟自馬會官網。</p>
@@ -407,9 +464,57 @@ section{scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 
 <section id="sim-sec"><h2><span class="sec-icon">◉</span>模擬攪珠 <span class="en">SIMULATOR</span></h2><p class="mut">49個波隨機攪出6個正碼加特別號，純模擬，唔係預測。</p><canvas id="machine" width="520" height="520" aria-label="49個波喺圓圈入面彈跳扮攪珠嘅模擬機"></canvas><div id="sim">先喺上面自選池揀最少6個號碼並儲存，再撳「載入自選池號碼」，之後開始攪珠對中幾多。</div><div class="row"><button id="spin" class="primary">開始攪珠</button><button id="loadPick">載入自選池號碼</button></div></section>
 
+<section id="calculator-sec"><div class="sec-head"><span class="sec-icon yellow">🧮</span><h2>六合彩派彩計算機 <span class="en">PAYOUT CALCULATOR</span></h2></div>
+<p class="sec-sub" style="margin-left:0">揀注項（單式、複式或膽拖），再填中咗幾多個攪出號碼、有冇中埋特別號碼，即時計出總注數、每個獎項有幾多注中、可以派幾多錢。四至七獎為固定獎金；頭獎、二獎、三獎屬浮動獎金，以最新一期（<span id="calcPrizeDraw">—</span>）馬會公布派彩作估算。</p>
+<div class="calc-tabs" role="tablist" aria-label="注項">
+<button type="button" data-calc-mode="single" role="tab" aria-selected="false">單式</button>
+<button type="button" data-calc-mode="multiple" class="on" role="tab" aria-selected="true">複式</button>
+<button type="button" data-calc-mode="banker" role="tab" aria-selected="false">膽拖</button>
+</div>
+
+<div id="calcSingle" hidden>
+<div class="calc-grid">
+<label>揀咗幾多個號碼<select id="calcSingleN" disabled><option value="6" selected>6個字（1注）</option></select></label>
+<label>中咗幾多個攪出號碼<select id="calcSingleHits"></select></label>
+</div>
+<label class="calc-check"><input type="checkbox" id="calcSingleSpecial">所揀號碼包括特別號碼</label>
+</div>
+
+<div id="calcMultiple">
+<div class="calc-grid">
+<label>揀咗幾多個號碼<select id="calcMultiN"></select></label>
+<label>中咗幾多個攪出號碼<select id="calcMultiHits"></select></label>
+</div>
+<label class="calc-check"><input type="checkbox" id="calcMultiSpecial">所揀號碼包括特別號碼（半個字）</label>
+</div>
+
+<div id="calcBanker" hidden>
+<div class="calc-grid">
+<label>膽數（每注必包）<select id="calcBankerB"></select></label>
+<label>腳數（拖）<select id="calcBankerM"></select></label>
+<label>中咗幾多個膽（正碼）<select id="calcBankerHitsB"></select></label>
+<label>中咗幾多隻腳（正碼）<select id="calcBankerHitsM"></select></label>
+</div>
+<label style="display:block;font-weight:800;font-size:14px;margin-top:12px">特別號碼喺邊度
+<select id="calcBankerSpecial" style="display:block;width:100%;margin-top:7px;padding:12px;border-radius:11px;font-size:16px;background:#fff">
+<option value="none" selected>冇中特別號碼</option>
+<option value="banker">特別號碼係其中一個膽</option>
+<option value="leg">特別號碼係其中一隻腳</option>
+</select></label>
+<p class="calc-note">膽拖：每注包晒所有膽，再由腳入面揀夠 6 個號碼。例如 2 膽拖 5 腳，每注包 2 膽加 4 腳，共 C(5,4)＝5 注。</p>
+</div>
+
+<div class="calc-grid" style="margin-top:14px">
+<label>每注金額<select id="calcUnit"><option value="10" selected>HK$10（全注）</option><option value="5">HK$5（半注）</option></select></label>
+</div>
+
+<div id="calcOut" aria-live="polite"></div>
+<p class="calc-note">*頭獎、二獎、三獎為浮動獎金，按最新一期派彩估算，實際派彩以香港賽馬會公布為準；半注派彩為全注一半。計算機只計派彩，唔係買飛建議。</p>
+</section>
+
 <section class="warn" id="warn-sec"><b>講清楚：</b>呢個係研究篩選工具，唔係買飛建議。之前回測證據弱，冇可靠預測優勢；每期攪珠都係隨機，唔好加大注碼，唔好追注。近50期派彩、總投注同下一期資料嚟自香港賽馬會官網，較舊歷史號碼嚟自 hkmark6.net 歷史頁（註明按香港賽馬會公布編製），如有出入以香港賽馬會公布為準。</section>
 </div>
-<nav class="bottom-nav"><a href="#"><span>⌂</span>首頁</a><a href="#results-sec"><span>☰</span>結果</a><a href="#stats-sec"><span>▥</span>統計</a><a href="#pools-sec"><span>▦</span>三款池</a><a href="#" id="moreNav"><span>•••</span>更多</a></nav>
+<nav class="bottom-nav"><a href="#home"><span>⌂</span>首頁</a><a href="#results-sec"><span>☰</span>結果</a><a href="#stats-sec"><span>▥</span>統計</a><a href="#pools-sec"><span>▦</span>三款池</a><a href="#" id="moreNav"><span>•••</span>更多</a></nav>
 <script>
 const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
 let DATA=null, STATS=null, SRC=null, statN=50, picked=new Set(JSON.parse(localStorage.getItem('mark6-pick')||'[]')), sim=[], loadedPick=[];
@@ -468,7 +573,7 @@ function renderNext(){
 function render(){
   const idx=+$('source').value; STATS=analyse(idx); SRC=STATS.src;
   const latest=DATA.draws[DATA.draws.length-1];
-  $('meta').textContent=`數據更新至 ${DATA.updated_to}${latest.date?'（'+latest.date+'）':''}，共 ${DATA.draws.length} 期 · 近50期派彩／總投注嚟自馬會官網，以馬會公布為準`;
+  $('meta').textContent=`數據更新至 ${DATA.updated_to}${latest.date?'（'+latest.date+'）':''}，共 ${DATA.draws.length} 期 · 近50期派彩／總投注嚟自馬會官網，以馬會公布為準${typeof _checkedNote==='function'?_checkedNote():''}`;
   $('latestTitle').textContent=`第 ${latest.id} 期`;
   $('nextInfo').innerHTML=DATA.next_draw?`下一期 ${DATA.next_draw.id} · 截止 ${(DATA.next_draw.closeDate||'').slice(11,16)||'21:15'}`:'數據已更新 · <b>● 已開獎</b>'; renderNext();
   $('latest').innerHTML=balls(latest.numbers,latest.extra)+'<span class="special-lab">特別號碼 SPECIAL</span>';$('statLatestSub').textContent=latest.id;
@@ -496,7 +601,7 @@ function renderStats(idx){
   $('statPeriod').value=String(statN);$('statsNote').textContent=`ⓘ 統計基於近${N}期數據，僅作分析參考`;
   const ranked=Array.from({length:49},(_,i)=>i+1).sort((a,b)=>cnt[b]-cnt[a]||a-b);
   const hotMax=Math.max(...ranked.slice(0,8).map(n=>cnt[n]));$('hotNums').innerHTML=ranked.slice(0,8).map(n=>`<button class="hot-item" data-hot="${n}" title="睇${pad(n)}號拆解"><b>${pad(n)}</b><div class="hot-bar ${ballColor(n)}" style="height:${Math.max(12,cnt[n]/hotMax*84)}px"></div><span class="cnt">${cnt[n]}次</span></button>`).join('');
-  document.querySelectorAll('[data-hot]').forEach(b=>b.onclick=()=>{detail(+b.dataset.hot);document.getElementById('table-sec').scrollIntoView({behavior:'smooth'});});
+  document.querySelectorAll('[data-hot]').forEach(b=>b.onclick=()=>{detail(+b.dataset.hot);location.hash='table-sec';});
   const minC=Math.min(...cnt.slice(1)), cold=ranked.filter(n=>cnt[n]===minC);
   // 最耐未出：連特別號計，由來源期向前數
   let longest={n:0,miss:-1};
@@ -518,7 +623,7 @@ function renderStats(idx){
 function detail(n){const s=STATS.arr.find(x=>x.n===n); if(!s)return;
   const rows=Object.entries(s.contrib).sort((a,b)=>b[1]-a[1]).map(([b,c])=>`<tr><td>來源 <span class="ball ${ballColor(+b)} small">${pad(+b)}</span></td><td>${c} 次</td><td style="width:45%"><div class="bar"><i style="width:${s.follow?c/s.follow*100:0}%"></i></div></td><td>${s.follow?(c/s.follow*100).toFixed(1):0}%</td></tr>`).join('');
   $('detail').innerHTML=`<h3><span class="ball ${ballColor(n)} small">${pad(n)}</span> 號集中度拆解</h3><p>跟隨總數 <b>${s.follow}</b> 次，頭3來源合計 ${s.top3} 次，佔 <b>${(s.share*100).toFixed(1)}%</b>，集中度排名 ${s.concRank||'未入圍（跟隨少過12）'}；直接頻率 ${s.freq}，遺漏 ${s.omission}，近期20 ${s.recent}。</p><table>${rows}</table>`;}
-function comb(n,k){if(n<k)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)}
+function comb(n,k){if(k<0||n<k)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)}
 function renderPick(){
   $('pick').innerHTML=Array.from({length:49},(_,i)=>i+1).map(n=>`<button data-p="${n}" class="${ballColor(n)}${picked.has(n)?' on':''}">${pad(n)}</button>`).join('');
   document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const n=+b.dataset.p;picked.has(n)?picked.delete(n):picked.add(n);renderPick();});
@@ -583,8 +688,8 @@ function simCheck(){
 $('loadPick').onclick=()=>{if(spinning){alert('等攪珠出咗結果先載入');return}
   const cur=[...picked].sort((a,b)=>a-b);
   const savedPick=JSON.parse(localStorage.getItem('mark6-pick')||'[]').slice().sort((a,b)=>a-b);
-  if(cur.length<6){alert('請先喺上面自選池揀最少6個號碼，撳儲存自選池，再載入');document.getElementById('pick-sec').scrollIntoView({behavior:'smooth'});return}
-  if(cur.join(',')!==savedPick.join(',')){alert('請先撳「儲存自選池」，儲存後再撳載入自選池號碼');document.getElementById('pick-sec').scrollIntoView({behavior:'smooth'});return}
+  if(cur.length<6){alert('請先喺上面自選池揀最少6個號碼，撳儲存自選池，再載入');location.hash='pick-sec';return}
+  if(cur.join(',')!==savedPick.join(',')){alert('請先撳「儲存自選池」，儲存後再撳載入自選池號碼');location.hash='pick-sec';return}
   loadedPick=cur; // 只載入用戶自選號碼入模擬區，唔改自選池本身
   if(sim.length===7){
     const nums=sim.slice(0,6).sort((a,b)=>a-b);
@@ -602,7 +707,7 @@ function renderResults(){
   document.querySelectorAll('[data-resultn]').forEach(b=>b.onclick=()=>{resultN=+b.dataset.resultn;renderResults();});
   $('resultRange').textContent='';
   $('resultList').innerHTML=draws.map((d,i)=>{const[a,b]=d.id.split('/');return `<div class="result-row" data-draw="${d.id}" title="用 ${d.id} 對獎"><span class="result-id">${b}<small>${a}年</small></span>${d.numbers.map((n,j)=>`<span class="ball-wrap">${i===0&&j===0?'<span class="new-tag">最新</span>':''}<span class="ball ${ballColor(n)} mini">${pad(n)}</span></span>`).join('')}<span class="plus">+</span><span class="ball-wrap">${i===0?'<span class="new-tag">最新</span>':''}<span class="ball ${ballColor(d.extra)} extra mini">${pad(d.extra)}</span></span><span class="chev">›</span></div>`;}).join('');
-  document.querySelectorAll('[data-draw]').forEach(r=>r.onclick=()=>{$('checkDraw').value=r.dataset.draw;document.getElementById('checker-sec').scrollIntoView({behavior:'smooth'});doCheck();});
+  document.querySelectorAll('[data-draw]').forEach(r=>r.onclick=()=>{$('checkDraw').value=r.dataset.draw;location.hash='checker-sec';doCheck();});
 }
 function prizeTier(mh,eh){
   if(mh>=6)return'頭獎（中6個正碼）';
@@ -670,8 +775,163 @@ $('bookmarkBtn').onclick=()=>$('bookmarkModal').classList.add('open');
 $('bookmarkClose').onclick=()=>$('bookmarkModal').classList.remove('open');
 $('bookmarkModal').addEventListener('click',e=>{if(e.target.id==='bookmarkModal')$('bookmarkModal').classList.remove('open');});
 $('bookmarkAction').onclick=async()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('bookmarkModal').classList.remove('open');return;}try{await navigator.clipboard.writeText(location.href);$('bookmarkHint').textContent='連結已複製；跟上面步驟加入主畫面或書籤。';$('bookmarkAction').textContent='已複製連結 ✓';}catch(e){$('bookmarkHint').textContent='請跟上面步驟加入主畫面或書籤。';}};
-fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;
-  const sel=$('source'); DATA.draws.forEach((dr,i)=>{if(i>=99){const o=document.createElement('option');o.value=i;o.textContent=dr.id;sel.appendChild(o);}});
-  sel.value=DATA.draws.length-1; sel.onchange=()=>{render();initPoolButtons();}; render(); initV2();
-}).catch(e=>{$('meta').textContent='數據載入失敗：'+e;});
+
+// --- one page per function: hash routing, 首頁 returns home ---
+const PAGE_NAMES={'results-sec':'結果','checker-sec':'對獎','calculator-sec':'六合彩派彩計算機','stats-sec':'統計','pools-sec':'三款池','table-sec':'49 號碼表','pick-sec':'自選池','sim-sec':'模擬攪珠','warn-sec':'講清楚'};
+function routePage(){
+  let h=decodeURIComponent((location.hash||'').replace(/^#/,''));
+  if(h==='calculator')h='calculator-sec';
+  const isHome=!h||h==='home'||!PAGE_NAMES[h];
+  document.body.dataset.page=isHome?'home':h;
+  document.querySelectorAll('body>.wrap>section').forEach(sec=>{
+    sec.hidden=isHome?!(sec.id==='home-sec'||sec.id==='warn-sec'):sec.id!==h;
+  });
+  $('pageBar').hidden=isHome;
+  if(!isHome)$('pageCrumb').textContent=PAGE_NAMES[h];
+  document.title=isHome?'Mark 6 攪珠分析':PAGE_NAMES[h]+'｜Mark 6 攪珠分析';
+  document.querySelectorAll('.headnav a,.bottom-nav a').forEach(a=>{
+    const t=(a.getAttribute('href')||'').replace(/^#/,'');
+    a.classList.toggle('active',isHome?t==='home':t===h);
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',routePage);
+
+// --- payout calculator: 單式 / 複式 / 膽拖 ---
+const TIER_NAMES={1:'頭獎',2:'二獎',3:'三獎',4:'四獎',5:'五獎',6:'六獎',7:'七獎'};
+function tierOf(k,t){ // k=中正碼, t=1 中特別號
+  if(k===6)return 1; if(k===5&&t)return 2; if(k===5)return 3;
+  if(k===4&&t)return 4; if(k===4)return 5; if(k===3&&t)return 6; if(k===3)return 7;
+  return 0;
+}
+// 回傳 {totalBets, counts:{獎項:中獎注數}} 或 {err}
+function calcCounts(mode,p){
+  const counts={}; const add=(k,t,c)=>{const tier=tierOf(k,t); if(tier&&c>0)counts[tier]=(counts[tier]||0)+c;};
+  if(mode==='single'||mode==='multiple'){
+    const n=mode==='single'?6:p.n, h=p.hits, sp=p.special?1:0;
+    if(h>6||h>n)return{err:'中正碼唔可以多過揀咗嘅號碼數（最多 6 個）。'};
+    if(h+sp>n)return{err:'中正碼加特別號碼，唔可以多過揀咗嘅號碼數。'};
+    if(mode==='single'&&h===6&&sp)return{err:'單式中晒 6 個正碼嗰陣，特別號碼唔會喺你張飛入面，請取消「包括特別號碼」。'};
+    const other=n-h-sp; // 揀咗但正碼同特別號都唔係嘅號碼
+    for(let k=0;k<=6;k++)for(let t=0;t<=sp;t++)
+      add(k,t,comb(h,k)*comb(sp,t)*comb(other,6-k-t));
+    return{totalBets:comb(n,6),counts};
+  }
+  // 膽拖：b 膽 + m 腳，每注包晒膽再揀 r=6-b 腳
+  const b=p.bankers,m=p.legs,r=6-b,hb=p.hitsB,hl=p.hitsM,sp=p.special; // sp: none|banker|leg
+  if(b<1||b>5)return{err:'膽數要係 1–5 個。'};
+  if(m<r)return{err:`${b} 膽每注要再揀 ${r} 腳，腳數最少要 ${r} 隻。`};
+  if(hb>b)return{err:'中膽數唔可以多過膽數。'};
+  if(hl>m)return{err:'中腳數唔可以多過腳數。'};
+  if(hb+hl>6)return{err:'中膽加中腳最多係 6 個正碼。'};
+  if(sp==='banker'&&hb>b-1)return{err:'特別號碼係其中一個膽嗰陣，嗰個膽唔係正碼，中膽數最多係膽數減 1。'};
+  if(sp==='leg'&&hl>m-1)return{err:'特別號碼係其中一隻腳嗰陣，嗰隻腳唔係正碼，中腳數最多係腳數減 1。'};
+  const otherLegs=m-hl-(sp==='leg'?1:0); // 腳入面正碼同特別號都唔係嘅
+  for(let x=0;x<=r;x++){ // x=揀中嘅中獎腳數
+    if(sp==='banker')add(hb+x,1,comb(hl,x)*comb(otherLegs,r-x));
+    else if(sp==='leg'){
+      add(hb+x,1,comb(hl,x)*comb(otherLegs,r-x-1)); // 揀埋特別號嗰隻腳
+      add(hb+x,0,comb(hl,x)*comb(otherLegs,r-x));   // 冇揀特別號嗰隻腳
+    }else add(hb+x,0,comb(hl,x)*comb(otherLegs,r-x));
+  }
+  return{totalBets:comb(m,r),counts};
+}
+function latestPrizes(){
+  // 最新一期官方派彩；某獎項嗰期冇人中（派彩 0）就用最近一期有派彩嗰個數估算
+  const fixed={4:9600,5:640,6:320,7:40}, out={};
+  const draws=DATA?DATA.draws:[];
+  for(let t=1;t<=7;t++){
+    let found=null;
+    for(let i=draws.length-1;i>=0;i--){
+      const pr=(draws[i].prizes||[]).find(x=>x.type===t);
+      if(pr&&pr.dividend>0){found={dividend:pr.dividend,draw:draws[i].id};break;}
+    }
+    out[t]=found||(fixed[t]?{dividend:fixed[t],draw:null}:null);
+  }
+  return out;
+}
+let calcMode='multiple';
+function fillSelect(id,vals,sel,labelFn){
+  $(id).innerHTML=vals.map(v=>`<option value="${v}"${v===sel?' selected':''}>${labelFn?labelFn(v):v}</option>`).join('');
+}
+function renderCalc(){
+  const unit=+$('calcUnit').value;
+  let p;
+  if(calcMode==='single')p={hits:+$('calcSingleHits').value,special:$('calcSingleSpecial').checked};
+  else if(calcMode==='multiple')p={n:+$('calcMultiN').value,hits:+$('calcMultiHits').value,special:$('calcMultiSpecial').checked};
+  else p={bankers:+$('calcBankerB').value,legs:+$('calcBankerM').value,hitsB:+$('calcBankerHitsB').value,hitsM:+$('calcBankerHitsM').value,special:$('calcBankerSpecial').value};
+  const r=calcCounts(calcMode,p);
+  if(r.err){$('calcOut').innerHTML=`<div class="calc-err">${r.err}</div>`;return;}
+  const prizes=latestPrizes(), latest=DATA?DATA.draws[DATA.draws.length-1]:null;
+  if(latest)$('calcPrizeDraw').textContent=latest.id;
+  const money=v=>'HK$'+Math.round(v).toLocaleString('en-HK');
+  let totalPay=0,unknown=false;
+  const rows=Object.keys(r.counts).map(Number).sort((a,b)=>a-b).map(t=>{
+    const cnt=r.counts[t], pr=prizes[t];
+    if(!pr){unknown=true;return `<tr><td>${TIER_NAMES[t]}</td><td>${cnt.toLocaleString('en-HK')}</td><td>估算唔到</td><td>—</td></tr>`;}
+    const per=pr.dividend*unit/10, sub=per*cnt; totalPay+=sub;
+    return `<tr><td>${TIER_NAMES[t]}</td><td>${cnt.toLocaleString('en-HK')}</td><td>${money(per)}</td><td>${money(sub)}</td></tr>`;
+  }).join('');
+  $('calcOut').innerHTML=`<div class="calc-result">
+    <div class="tot">總注數 <b>${r.totalBets.toLocaleString('en-HK')} 注</b> · 投注額 <b>${money(r.totalBets*unit)}</b></div>
+    <div class="pay">中獎派彩 <b>${rows?money(totalPay):'HK$0'}</b>${unknown?'（未計估算唔到嘅獎項）':''}</div>
+    ${rows?`<table><thead><tr><th>獎項</th><th>中獎注數</th><th>每注派彩</th><th>小計</th></tr></thead><tbody>${rows}</tbody></table>`
+           :'<p class="calc-note">呢個組合冇中任何獎項（最少要中 3 個正碼先有七獎）。</p>'}
+  </div>`;
+}
+function initCalc(){
+  const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+  fillSelect('calcSingleHits',range(0,6),3,v=>v+'個');
+  fillSelect('calcMultiN',range(7,20),7,v=>`${v}個字（${comb(v,6).toLocaleString('en-HK')}注）`);
+  fillSelect('calcMultiHits',range(0,6),4,v=>v+'個');
+  fillSelect('calcBankerB',range(1,5),2,v=>v+'個膽');
+  fillSelect('calcBankerM',range(2,20),5,v=>v+'隻腳');
+  fillSelect('calcBankerHitsB',range(0,5),1,v=>v+'個');
+  fillSelect('calcBankerHitsM',range(0,6),3,v=>v+'隻');
+  document.querySelectorAll('[data-calc-mode]').forEach(btn=>btn.onclick=()=>{
+    calcMode=btn.dataset.calcMode;
+    document.querySelectorAll('[data-calc-mode]').forEach(x=>{
+      x.classList.toggle('on',x===btn);x.setAttribute('aria-selected',x===btn?'true':'false');});
+    $('calcSingle').hidden=calcMode!=='single';
+    $('calcMultiple').hidden=calcMode!=='multiple';
+    $('calcBanker').hidden=calcMode!=='banker';
+    renderCalc();
+  });
+  ['calcSingleHits','calcSingleSpecial','calcMultiN','calcMultiHits','calcMultiSpecial',
+   'calcBankerB','calcBankerM','calcBankerHitsB','calcBankerHitsM','calcBankerSpecial','calcUnit']
+   .forEach(id=>$(id).addEventListener('change',renderCalc));
+  renderCalc();
+}
+window.Mark6Calc={calcCounts,tierOf,renderCalc};
+routePage(); initCalc();
+
+// --- auto update: cache-busted fetch, periodic + on-focus re-check ---
+let _lastFetch=0,_dataKey='',_v2Init=false;
+const _keyOf=d=>d.updated_to+'|'+(d.next_draw?[d.next_draw.id,d.next_draw.closeDate,d.next_draw.estimatedFirstPrize,d.next_draw.totalInvestment].join(':'):'none');
+function _checkedNote(){const t=new Date();return ` · 自動更新開：每5分鐘檢查（攪珠後每分鐘），上次檢查 ${pad(t.getHours())}:${pad(t.getMinutes())}`;}
+async function loadData(first){
+  _lastFetch=Date.now();
+  const d=(first&&window.__MARK6_DATA__)?window.__MARK6_DATA__
+    :await fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});
+  if(!first&&_keyOf(d)===_dataKey){const t=new Date();$('meta').textContent=$('meta').textContent.replace(/上次檢查 \d\d:\d\d/,`上次檢查 ${pad(t.getHours())}:${pad(t.getMinutes())}`);return;}
+  const sel=$('source'), wasLatest=!DATA||+sel.value===DATA.draws.length-1, prevSrc=DATA&&DATA.draws[+sel.value]?DATA.draws[+sel.value].id:null;
+  const chk=$('checkDraw'), prevChk=chk.value;
+  DATA=d; _dataKey=_keyOf(d);
+  sel.innerHTML=''; DATA.draws.forEach((dr,i)=>{if(i>=99){const o=document.createElement('option');o.value=i;o.textContent=dr.id;sel.appendChild(o);}});
+  const prevIdx=prevSrc?DATA.draws.findIndex(x=>x.id===prevSrc):-1;
+  sel.value=wasLatest||prevIdx<99?DATA.draws.length-1:prevIdx;
+  sel.onchange=()=>{render();initPoolButtons();};
+  if(_v2Init){chk.innerHTML='';[...DATA.draws].reverse().forEach(dr=>{const o=document.createElement('option');o.value=dr.id;o.textContent=dr.id;chk.appendChild(o);});
+    chk.value=DATA.draws.some(x=>x.id===prevChk)&&prevChk!==DATA.draws[DATA.draws.length-2]?.id?prevChk:DATA.draws[DATA.draws.length-1].id;}
+  render();
+  if(!_v2Init){initV2();_v2Init=true;}else{initPoolButtons();renderResults();}
+  renderCalc();
+}
+loadData(true).catch(e=>{$('meta').textContent='數據載入失敗：'+e;});
+setInterval(()=>{if(document.hidden)return;
+  const pending=DATA&&DATA.next_draw&&new Date(DATA.next_draw.closeDate)<=new Date();
+  if(pending||Date.now()-_lastFetch>=5*60*1000)loadData(false).catch(()=>{});
+},60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-_lastFetch>=60*1000)loadData(false).catch(()=>{});});
+window.addEventListener('focus',()=>{if(Date.now()-_lastFetch>=60*1000)loadData(false).catch(()=>{});});
 </script></body></html>
