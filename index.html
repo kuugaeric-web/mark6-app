@@ -241,14 +241,107 @@ details.extra-tools .row{margin-top:8px}
 .legend{display:flex;gap:12px;flex-wrap:nowrap;white-space:nowrap;font-size:10.5px;margin-top:6px}
 .legend span{min-width:0}
 @media(max-width:480px){.latest-stats .ls{padding-right:5px}.latest-stats .ls+.ls{padding-left:6px}.latest-stats b,.latest-stats .amt{font-size:12px}.latest-stats .sub{font-size:10px}.legend{gap:8px;font-size:10px}.dist-bar{font-size:10.5px}}
+
+/* desktop wide layout (16:9): two columns, same colours; mobile (<900px) unchanged */
+@media(min-width:900px){
+body{padding-bottom:28px;font-size:16px}
+.bottom-nav{display:none}
+.hero{padding:26px 28px 30px;border-radius:0 0 30px 30px}
+.hero .wrap{max-width:1280px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);column-gap:34px;align-items:center}
+.topbar{grid-column:1/-1;margin-bottom:20px}
+h1{font-size:34px}.subtitle{font-size:11px}
+.badge{font-size:16px;padding:9px 16px}.badge small{font-size:11px}
+.menu-btn{width:46px;height:46px}
+.bookmark-btn{width:44px;height:44px}
+.lede{display:block;grid-column:1;font-size:20px;line-height:1.75;color:#d7e6ef;margin:0;max-width:460px}
+.latest-card{grid-column:2;margin-top:0;padding:20px 22px;border-radius:20px}
+.latest-tag{font-size:14px}
+#latest{margin:22px 0 4px;gap:5px}
+#latest .ball{width:clamp(48px,4.6vw,64px);height:clamp(48px,4.6vw,64px);font-size:20px}
+#latest .plus{font-size:16px}
+.special-lab{font-size:11px;top:-18px}
+#meta{font-size:13px}
+.latest-stats{font-size:13px;padding-top:14px;margin-top:14px}
+.latest-stats b,.latest-stats .amt{font-size:16px}
+.latest-stats .sub{font-size:12px}
+.latest-actions a,.latest-actions button{padding:13px;font-size:15px}
+body>.wrap{max-width:1280px;padding:18px 28px 8px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:18px;align-items:start}
+section{margin:0;padding:20px;border-radius:18px;min-width:0;scroll-margin-top:16px}
+section h2{font-size:22px}
+.sec-sub{font-size:13px;margin-left:40px}
+#results-sec{grid-column:1;grid-row:1}
+#checker-sec{grid-column:2;grid-row:1}
+#stats-sec{grid-column:1;grid-row:2}
+#pools-sec{grid-column:2;grid-row:2}
+#table-sec{grid-column:1/-1;grid-row:3}
+#pick-sec{grid-column:1;grid-row:4}
+#sim-sec{grid-column:2;grid-row:4}
+#warn-sec{grid-column:1/-1;grid-row:5}
+.ball.mini{width:36px;height:36px;font-size:14px}
+.result-row{padding:9px 8px;gap:7px}
+.result-id{min-width:48px;font-size:14px}
+.check-circles{justify-content:center;gap:10px;margin:18px 0 6px}
+.check-circles .circ{width:50px;height:50px;font-size:16px}
+.check-circles .circ.special{font-size:14px}
+#doCheck{padding:14px;font-size:16px}
+.hot-bar{max-width:52px}
+.dist-grid{gap:18px}
+.pool{padding:14px}
+.pool .ball.small{width:34px;height:34px;font-size:13px}
+.pool h3{font-size:12px;padding:6px 9px}
+table{font-size:14px}th,td{padding:9px}
+#machine{width:min(100%,460px)}
+.drawer-panel{max-width:380px}
+}
+@media(min-width:900px) and (max-width:1120px){
+.pool-desc{display:none}
+.check-circles .circ{width:44px;height:44px}
+.lede{font-size:18px}
+}
+@media(min-width:1400px){
+.hero .wrap,body>.wrap{max-width:1340px}
+}
+
+/* top nav in header (desktop + mobile) and next-draw countdown card */
+.headnav{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.headnav::-webkit-scrollbar{display:none}
+.headnav a{flex:0 0 auto;color:#e2f0f7;text-decoration:none;font-weight:800;font-size:13px;padding:7px 14px;border:1px solid rgba(255,255,255,.30);border-radius:99px;background:rgba(255,255,255,.08)}
+.headnav a:hover,.headnav a:focus{background:#facc15;color:#12394d;border-color:#facc15}
+.next-card{background:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.05));border:1px solid rgba(250,204,21,.50);border-radius:18px;padding:16px;margin-top:14px;color:#fff}
+.next-card[hidden]{display:none}
+.next-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.next-tag{background:#facc15;color:#4a3500;border-radius:8px;padding:5px 9px;font-weight:900;font-size:13px;white-space:nowrap}
+.next-when{text-align:right;font-size:13px;color:#d7e6ef;line-height:1.5}
+.next-when b{color:#fff;font-size:15px}
+.next-prize-lab{margin-top:12px;font-size:13px;color:#d7e6ef}
+.next-prize{font-size:34px;font-weight:900;color:#facc15;line-height:1.15;letter-spacing:.5px}
+.count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;text-align:center}
+.count-grid .cd{background:rgba(4,32,48,.55);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:9px 2px 7px}
+.count-grid .cd b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.count-grid .cd span{font-size:11px;color:#bcd6e4}
+.next-note{margin:10px 0 0;font-size:11.5px;color:#bcd6e4;line-height:1.6}
+@media(min-width:900px){
+.headnav{grid-column:1/-1;margin:-6px 0 18px;padding:0;overflow:visible;flex-wrap:wrap}
+.headnav a{font-size:14px;padding:9px 17px}
+.lede{grid-row:3;align-self:end}
+.next-card{grid-column:1;grid-row:4;align-self:start;margin-top:18px;padding:20px 22px;border-radius:20px}
+.latest-card{grid-row:3/5}
+.next-prize{font-size:42px}
+.count-grid .cd b{font-size:30px}
+}
 </style></head><body>
 <header class="hero"><div class="wrap"><div class="topbar"><button class="menu-btn" id="menuBtn" aria-label="開選單">☰</button><div><h1>六合彩分析</h1><div class="subtitle">HONG KONG MARK SIX</div></div><span class="badge">MARK SIX<small>數據 · 統計 · 參考</small></span><button class="bookmark-btn" id="bookmarkBtn" aria-label="收藏或加入主畫面" title="收藏／加入主畫面">🔖</button></div>
+<nav class="headnav" aria-label="主要導航"><a href="#">首頁</a><a href="#results-sec">結果</a><a href="#checker-sec">對獎</a><a href="#stats-sec">統計</a><a href="#pools-sec">三款池</a><a href="#table-sec">49號碼表</a><a href="#pick-sec">自選池</a><a href="#sim-sec">模擬攪珠</a></nav>
 <p class="lede">唔係齋隨機揀號碼：用「跟隨次數」加「來源集中度」一層層篩，再預先登記三款池，開獎後照規則對數。</p>
 <div class="latest-card"><div class="latest-head"><span class="latest-tag">📅 最新一期 <span class="en">LATEST DRAW</span></span><div class="latest-right"><h2 id="latestTitle">最新一期</h2><div class="next" id="nextInfo"></div></div></div><div id="latest"></div>
 <p class="mut" id="meta" style="text-align:center">載入數據中…</p>
 <div class="latest-stats" title="派彩及總投注以香港賽馬會公布為準"><div class="ls"><span class="ls-ic">🏆</span><span><b>頭獎</b> <span class="amt" id="amt1">$—</span><span class="sub">一注中6個號碼</span></span></div><div class="ls"><span class="ls-ic">👥</span><span><b>二獎</b> <span class="amt" id="amt2">$—</span><span class="sub">中5個+特別號碼</span></span></div><div class="ls"><span class="ls-ic">📈</span><span><b>總投注</b> <span class="amt" id="amtTotal">$—</span><span class="sub">第 <span id="statLatestSub">—</span> 期</span></span></div></div>
 <div class="latest-actions"><button class="btn-outline" id="shareBtn">↗ 分享結果</button><a class="btn-teal" href="#results-sec">查看完整記錄 ›</a></div>
 <details class="source-box"><summary>進階：來源期（用嚟估下一期）</summary><div class="row" style="margin-top:8px"><label>來源期 <select id="source"></select></label></div><div class="mut" id="windowInfo" style="margin-top:8px;line-height:2"></div><p class="mut">揀舊期可以重做對數，例如來源 26/130 估 26/131。</p></details></div>
+<div class="next-card" id="nextCard" hidden><div class="next-head"><span class="next-tag">⏳ 下一期 NEXT DRAW</span><div class="next-when"><b id="nextTitle">—</b><br><span id="nextWhen">—</span></div></div>
+<div class="next-prize-lab">預計頭獎基金（馬會官網）</div><div class="next-prize" id="nextPrize">—</div>
+<div class="count-grid" aria-label="距離截止倒數"><div class="cd"><b id="cdD">–</b><span>天</span></div><div class="cd"><b id="cdH">–</b><span>時</span></div><div class="cd"><b id="cdM">–</b><span>分</span></div><div class="cd"><b id="cdS">–</b><span>秒</span></div></div>
+<p class="next-note" id="nextNote">倒數至截止投注時間；期數、日期同預計頭獎嚟自香港賽馬會官網，以馬會公布為準。</p></div>
 </div></header>
 <div class="bookmark-modal" id="bookmarkModal" role="dialog" aria-modal="true" aria-labelledby="bookmarkTitle"><div class="bookmark-card"><h2 id="bookmarkTitle">🔖 收藏呢頁</h2><p>之後撳主畫面圖示就開到，唔使再搵連結。</p><ol><li><b>iPhone Safari：</b>撳下方「分享」⬆️ →「加入主畫面」→「加入」；想收藏就揀「加入書籤」。</li><li><b>Android Chrome：</b>撳右上角「⋮」→「加入主畫面」／「安裝應用程式」。</li><li><b>電腦：</b>按 Ctrl＋D（Mac：⌘＋D）加入書籤。</li></ol><p id="bookmarkHint">如果瀏覽器支援一鍵加入，撳下面掣會直接彈出。</p><div class="bookmark-actions"><button class="bookmark-primary" id="bookmarkAction">加入主畫面／複製連結</button><button class="bookmark-close" id="bookmarkClose">關閉</button></div></div></div>
 <div class="drawer" id="drawer"><div class="drawer-panel">
@@ -260,7 +353,6 @@ details.extra-tools .row{margin-top:8px}
 <p class="mut">色調同原有功能不變；只加分區導航、結果列表同對獎。</p>
 </div></div>
 <div class="wrap">
-<nav class="topnav"><a href="#results-sec">結果</a><a href="#checker-sec">對獎</a><a href="#pools-sec">三款池</a><a href="#stats-sec">統計一覽</a><a href="#table-sec">集中度拆解</a><a href="#pools-sec">重做驗證</a><a href="#pick-sec">自選池計成本</a><a href="#sim-sec">模擬攪珠機</a><a href="#warn-sec">公開同自動更新</a></nav>
 
 <section id="results-sec"><div class="sec-head"><span class="sec-icon">📊</span><h2>結果 <span class="en">RESULTS</span></h2><span class="spacer"></span><a class="more-link" href="#" id="moreResults">更多記錄 ›</a></div>
 <p class="sec-sub">近 N 期開彩結果，撳一行入對獎區嗰期；波色跟官方紅藍綠；近50期日期、派彩同總投注嚟自馬會官網。</p>
@@ -307,7 +399,7 @@ details.extra-tools .row{margin-top:8px}
 
 <section id="sim-sec"><h2><span class="sec-icon">◉</span>模擬攪珠 <span class="en">SIMULATOR</span></h2><p class="mut">49個波隨機攪出6個正碼加特別號，純模擬，唔係預測。</p><canvas id="machine" width="520" height="520" aria-label="49個波喺圓圈入面彈跳扮攪珠嘅模擬機"></canvas><div id="sim">先喺上面自選池揀最少6個號碼並儲存，再撳「載入自選池號碼」，之後開始攪珠對中幾多。</div><div class="row"><button id="spin" class="primary">開始攪珠</button><button id="loadPick">載入自選池號碼</button></div></section>
 
-<section class="warn" id="warn-sec"><b>講清楚：</b>呢個係研究篩選工具，唔係買飛建議。之前回測證據弱，冇可靠預測優勢；每期攪珠都係隨機，唔好加大注碼，唔好追注。數據來自 hkmark6.net 歷史頁（註明按香港賽馬會公布編製），如有出入以香港賽馬會公布為準。</section>
+<section class="warn" id="warn-sec"><b>講清楚：</b>呢個係研究篩選工具，唔係買飛建議。之前回測證據弱，冇可靠預測優勢；每期攪珠都係隨機，唔好加大注碼，唔好追注。近50期派彩、總投注同下一期資料嚟自香港賽馬會官網，較舊歷史號碼嚟自 hkmark6.net 歷史頁（註明按香港賽馬會公布編製），如有出入以香港賽馬會公布為準。</section>
 </div>
 <nav class="bottom-nav"><a href="#"><span>⌂</span>首頁</a><a href="#results-sec"><span>☰</span>結果</a><a href="#stats-sec"><span>▥</span>統計</a><a href="#pools-sec"><span>▦</span>三款池</a><a href="#" id="moreNav"><span>•••</span>更多</a></nav>
 <script>
@@ -343,12 +435,34 @@ function analyse(idx){
     {name:'款1 跟隨最高7個',items:pool1},{name:'款2 3高2中2低',items:pool2},{name:'款3 集中度池',items:pool3}]};
 }
 function poolNums(p){return p.items.map(s=>s.n).sort((a,b)=>a-b)}
+
+let cdTimer=null;
+function renderNext(){
+  const nd=DATA.next_draw, card=$('nextCard');
+  if(!nd||!nd.closeDate){card.hidden=true;return;}
+  const close=new Date(nd.closeDate);
+  if(isNaN(close)||close<=new Date()){card.hidden=true;return;}
+  card.hidden=false;
+  const hk=new Date(close.getTime()+8*3600*1000); // 顯示鎖香港時間，唔跟裝置時區
+  const wk='日一二三四五六'[hk.getUTCDay()];
+  $('nextTitle').textContent=`第 ${nd.id} 期`;
+  $('nextWhen').textContent=`${hk.getUTCFullYear()}年${hk.getUTCMonth()+1}月${hk.getUTCDate()}日（星期${wk}）截止 ${pad(hk.getUTCHours())}:${pad(hk.getUTCMinutes())}`;
+  $('nextPrize').textContent=nd.estimatedFirstPrize?'HK$'+Number(nd.estimatedFirstPrize).toLocaleString('en-HK'):'以馬會公布為準';
+  const tick=()=>{let ms=close-new Date();
+    if(ms<=0){$('nextNote').textContent='已截止投注，攪珠後數據會自動更新。';ms=0;clearInterval(cdTimer);}
+    const sec=Math.floor(ms/1000);
+    $('cdD').textContent=Math.floor(sec/86400);
+    $('cdH').textContent=pad(Math.floor(sec%86400/3600));
+    $('cdM').textContent=pad(Math.floor(sec%3600/60));
+    $('cdS').textContent=pad(sec%60);};
+  tick(); clearInterval(cdTimer); cdTimer=setInterval(tick,1000);
+}
 function render(){
   const idx=+$('source').value; STATS=analyse(idx); SRC=STATS.src;
   const latest=DATA.draws[DATA.draws.length-1];
   $('meta').textContent=`數據更新至 ${DATA.updated_to}${latest.date?'（'+latest.date+'）':''}，共 ${DATA.draws.length} 期 · 近50期派彩／總投注嚟自馬會官網，以馬會公布為準`;
   $('latestTitle').textContent=`第 ${latest.id} 期`;
-  $('nextInfo').innerHTML=DATA.next_draw?`下一期 ${DATA.next_draw.id} · 截止 ${DATA.next_draw.cutoff||'21:15'}`:'數據已更新 · <b>● 已開獎</b>';
+  $('nextInfo').innerHTML=DATA.next_draw?`下一期 ${DATA.next_draw.id} · 截止 ${(DATA.next_draw.closeDate||'').slice(11,16)||'21:15'}`:'數據已更新 · <b>● 已開獎</b>'; renderNext();
   $('latest').innerHTML=balls(latest.numbers,latest.extra)+'<span class="special-lab">特別號碼 SPECIAL</span>';$('statLatestSub').textContent=latest.id;
   const fmt$=v=>v?'$'+Number(v).toLocaleString('en-HK'):'$—';const pz=t=>((latest.prizes||[]).find(x=>x.type===t)||{}).dividend;$('amt1').textContent=fmt$(pz(1));$('amt2').textContent=fmt$(pz(2));$('amtTotal').textContent=fmt$(latest.totalInvestment);
   $('windowInfo').innerHTML=`來源 ${SRC.id}：${balls(SRC.numbers,SRC.extra,true)}<div class="pool-note">窗口 ${STATS.win[0].id}–${SRC.id}（100期），觸發 ${STATS.triggers} 次，跟隨總數 ${STATS.triggers*7}</div>`;
