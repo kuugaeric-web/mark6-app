@@ -550,7 +550,7 @@ const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
 let DATA=null, STATS=null, SRC=null, statN=50, picked=new Set(JSON.parse(localStorage.getItem('mark6-pick')||'[]')), sim=[], loadedPick=[];
 const RED=new Set([1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46]),BLUE=new Set([3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48]);
 const ballColor=n=>RED.has(n)?'red':BLUE.has(n)?'blue':'green'; // 其餘16個係綠波：5,6,11,16,17,21,22,27,28,32,33,38,39,43,44,49
-const balls=(nums,extra,small=false)=>nums.map(n=>`<span class="ball ${ballColor(n)}${small?' small':''}">${pad(n)}</span>`).join('<span class="plus">+</span>')+(extra?` <span class="plus">+</span> <span class="ball ${ballColor(extra)} extra${small?' small':''}" title="特別號">${pad(extra)}</span>`:`<div class="pool-note">下一期預登記三款池 · 截止 21:15</div>`);
+const balls=(nums,extra,small=false)=>nums.map(n=>`<span class="ball ${ballColor(n)}${small?' small':''}">${pad(n)}</span>`).join('')+(extra?` <span class="plus">+</span> <span class="ball ${ballColor(extra)} extra${small?' small':''}" title="特別號">${pad(extra)}</span>`:`<div class="pool-note">下一期預登記三款池 · 截止 21:15</div>`);
 function analyse(idx){
   const draws=DATA.draws, src=draws[idx], win=draws.slice(idx-99,idx+1), ballsSrc=[...src.numbers,src.extra];
   const st={}; for(let n=1;n<=49;n++) st[n]={n,follow:0,contrib:Object.fromEntries(ballsSrc.map(b=>[b,0])),freq:0,omission:null,recent:0};
@@ -955,7 +955,7 @@ async function loadData(first){
     chk.value=DATA.draws.some(x=>x.id===prevChk)&&prevChk!==DATA.draws[DATA.draws.length-2]?.id?prevChk:DATA.draws[DATA.draws.length-1].id;}
   render();
   if(!_v2Init){initV2();_v2Init=true;}else{initPoolButtons();renderResults();}
-  renderCalc();
+  renderCalc(); renderLatest();
 }
 // --- latest draw analysis page ---
 const LA_Z=['鼠','牛','虎','兔','龍','蛇','馬','羊','猴','雞','狗','豬'];
