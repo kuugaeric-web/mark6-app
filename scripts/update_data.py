@@ -317,16 +317,22 @@ def main() -> None:
     # Next draw countdown data (official). On transient failure keep
     # the previous next_draw only while its close time is still ahead;
     # never publish a stale countdown or invented figures.
+    draws.sort(key=lambda d: (d["year"], d["draw"]))
     try:
         next_draw = fetch_hkjc_next()
     except UpstreamUnavailable as e:
         print(f"HKJC next draw unavailable: {e}", file=sys.stderr)
+        next_draw = None
+    if not next_draw:
+        # HKJC may return no sellable upcoming draw between draws
+        # (status Defined, sell=false) or be transiently down.
+        # Keep the previously published next draw while it is still
+        # ahead, instead of blanking the homepage countdown.
         next_draw = previous_next
         if next_draw and (next_draw.get("closeDate") or "") <= datetime.now().astimezone().isoformat():
             next_draw = None
     if next_draw and next_draw["id"] <= draws[-1]["id"]:
         next_draw = None
-    draws.sort(key=lambda d: (d["year"], d["draw"]))
     # Keep at most the latest 400 draws (plenty for 100-draw windows).
     draws = draws[-400:]
     data = {
