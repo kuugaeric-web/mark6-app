@@ -380,9 +380,25 @@ body:not([data-page="home"]) .bottom-nav a:first-child{color:#64748b;box-shadow:
 .calc-note{font-size:12px;color:var(--mut);line-height:1.7;margin:12px 0 0}
 .calc-err{background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;border-radius:12px;padding:12px 14px;margin-top:14px;font-weight:700;line-height:1.6}
 @media(max-width:480px){.calc-grid{grid-template-columns:1fr 1fr;gap:10px}.calc-result .pay b{font-size:29px}}
+
+/* latest draw analysis page (unified colours: existing tokens only) */
+.la-block{border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;background:#fff}
+.la-block h3{margin:2px 0 8px;font-size:19px}
+.la-scroll{overflow:auto}
+.la-table th{background:#fff7dd;text-align:center}
+.la-table td{text-align:center}
+.la-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.la-stat{background:#fbfdff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.la-stat b{font-size:20px;display:block}
+.la-bar{height:14px;border-radius:99px;overflow:hidden;display:flex;background:var(--line);margin:6px 0}
+.la-bar span{color:#fff;font-size:11px;text-align:center;line-height:14px}
+.la-mode button{border-radius:99px;padding:8px 16px}
+.la-mode button.on{background:var(--acc);border-color:var(--acc);color:#111827;font-weight:900}
+.la-warn{background:#fff7dd;border-left:5px solid var(--acc);border-radius:12px;padding:12px;font-size:14px;line-height:1.7}
+@media(max-width:640px){.la-block{padding:14px}.la-table th,.la-table td{padding:7px 4px}}
 </style></head><body data-page="home">
 <header class="hero"><div class="wrap"><div class="topbar"><button class="menu-btn" id="menuBtn" aria-label="開選單">☰</button><div><h1>六合彩分析</h1><div class="subtitle">HONG KONG MARK SIX</div></div><span class="badge">MARK SIX<small>數據 · 統計 · 參考</small></span><button class="bookmark-btn" id="bookmarkBtn" aria-label="收藏或加入主畫面" title="收藏／加入主畫面">🔖</button></div>
-<nav class="headnav" aria-label="主要導航"><a href="#home">首頁</a><a href="#results-sec">結果</a><a href="#checker-sec">對獎</a><a href="#calculator-sec">派彩計算機</a><a href="#stats-sec">統計</a><a href="#pools-sec">三款池</a><a href="#table-sec">49號碼表</a><a href="#pick-sec">自選池</a><a href="#sim-sec">模擬攪珠</a></nav>
+<nav class="headnav" aria-label="主要導航"><a href="#home">首頁</a><a href="#results-sec">結果</a><a href="#latest-sec">最新分析</a><a href="#checker-sec">對獎</a><a href="#calculator-sec">派彩計算機</a><a href="#stats-sec">統計</a><a href="#pools-sec">三款池</a><a href="#table-sec">49號碼表</a><a href="#pick-sec">自選池</a><a href="#sim-sec">模擬攪珠</a></nav>
 <p class="lede">唔係齋隨機揀號碼：用「跟隨次數」加「來源集中度」一層層篩，再預先登記三款池，開獎後照規則對數。</p>
 <div class="latest-card"><div class="latest-head"><span class="latest-tag">📅 最新一期 <span class="en">LATEST DRAW</span></span><div class="latest-right"><h2 id="latestTitle">最新一期</h2><div class="next" id="nextInfo"></div></div></div><div id="latest"></div>
 <p class="mut" id="meta" style="text-align:center">載入數據中…</p>
@@ -397,7 +413,7 @@ body:not([data-page="home"]) .bottom-nav a:first-child{color:#64748b;box-shadow:
 <div class="bookmark-modal" id="bookmarkModal" role="dialog" aria-modal="true" aria-labelledby="bookmarkTitle"><div class="bookmark-card"><h2 id="bookmarkTitle">🔖 收藏呢頁</h2><p>之後撳主畫面圖示就開到，唔使再搵連結。</p><ol><li><b>iPhone Safari：</b>撳下方「分享」⬆️ →「加入主畫面」→「加入」；想收藏就揀「加入書籤」。</li><li><b>Android Chrome：</b>撳右上角「⋮」→「加入主畫面」／「安裝應用程式」。</li><li><b>電腦：</b>按 Ctrl＋D（Mac：⌘＋D）加入書籤。</li></ol><p id="bookmarkHint">如果瀏覽器支援一鍵加入，撳下面掣會直接彈出。</p><div class="bookmark-actions"><button class="bookmark-primary" id="bookmarkAction">加入主畫面／複製連結</button><button class="bookmark-close" id="bookmarkClose">關閉</button></div></div></div>
 <div class="drawer" id="drawer"><div class="drawer-panel">
 <div class="row" style="justify-content:space-between"><b style="font-size:20px">Mark 6 選單</b><button id="menuClose">✕</button></div>
-<h3>結果</h3><a href="#results-sec">近 N 期結果</a><a href="#checker-sec">對獎</a>
+<h3>結果</h3><a href="#results-sec">近 N 期結果</a><a href="#latest-sec">最新一期結果分析</a><a href="#checker-sec">對獎</a>
 <h3>分析</h3><a href="#pools-sec">三款池</a><a href="#table-sec">49 號碼表 · 集中度</a>
 <h3>統計</h3><a href="#stats-sec">熱冷 · 尾數 · 單雙大小波色</a>
 <h3>工具</h3><a href="#calculator-sec">派彩計算機</a><a href="#pick-sec">自選池</a><a href="#sim-sec">模擬攪珠</a><a href="#warn-sec">講清楚</a>
@@ -410,6 +426,7 @@ body:not([data-page="home"]) .bottom-nav a:first-child{color:#64748b;box-shadow:
 <p class="sec-sub">每個功能一頁，撳入去用，撳「首頁」就出返嚟。</p>
 <div class="home-grid">
 <a class="home-card" href="#results-sec"><span class="ic">📊</span><span><b>結果</b><small>近 N 期開彩結果同派彩</small></span><span class="chev">›</span></a>
+<a class="home-card" href="#latest-sec"><span class="ic yellow">🔎</span><span><b>最新一期分析</b><small>逐號細分、結構、冷熱、派彩</small></span><span class="chev">›</span></a>
 <a class="home-card" href="#checker-sec"><span class="ic yellow">🎟️</span><span><b>對獎</b><small>入號碼核對中邊個獎項</small></span><span class="chev">›</span></a>
 <a class="home-card" href="#calculator-sec"><span class="ic yellow">🧮</span><span><b>派彩計算機</b><small>單式／複式／膽拖計注數同派彩</small></span><span class="chev">›</span></a>
 <a class="home-card" href="#stats-sec"><span class="ic">📈</span><span><b>統計</b><small>熱冷、尾數、單雙大小波色</small></span><span class="chev">›</span></a>
@@ -423,6 +440,19 @@ body:not([data-page="home"]) .bottom-nav a:first-child{color:#64748b;box-shadow:
 <p class="sec-sub">近 N 期開彩結果，撳一行入對獎區嗰期；波色跟官方紅藍綠；近50期日期、派彩同總投注嚟自馬會官網。</p>
 <div class="row stat-sel"><span id="resultBtns"></span><span class="mut" id="resultRange" style="font-size:11px"></span></div>
 <div id="resultList"></div></section>
+
+<section id="latest-sec"><div class="sec-head"><span class="sec-icon yellow">🔎</span><h2>最新一期結果分析 <span class="en">LATEST DRAW ANALYSIS</span></h2></div>
+<p class="sec-sub" style="margin-left:0">最新一期逐個號碼細分、今期結構、冷熱號、完整派彩同近10期結構；數據跟自動更新走，派彩以馬會官網為準。</p>
+<div class="la-block"><h3 id="laTitle">最新一期</h3><div id="laBalls"></div><p class="mut" id="laMeta"></p><div class="la-grid" id="laKpis"></div></div>
+<div class="la-block"><h3>1｜逐個號碼細分</h3><p class="mut">遺漏同時列「只計正碼」同「連特別號計」，避免同其他網站數字唔同又唔知點解。生肖按農曆年（2026馬年：01馬、02蛇，逆推）。</p>
+<div class="la-scroll"><table class="la-table"><thead><tr><th>號碼</th><th>生肖</th><th>波色</th><th>單雙</th><th>大小</th><th>尾數</th><th>三區</th><th>除3餘數</th><th>開出前遺漏<br>正碼／連特別</th><th>連開</th><th>近10／30次<br>正碼</th></tr></thead><tbody id="laPerNum"></tbody></table></div></div>
+<div class="la-block"><h3>2｜今期結構</h3><div id="laStructure"></div></div>
+<div class="la-block"><h3>3｜冷熱號（定義可切換）</h3><p class="mut">我哋現有統計只計正碼；hkmark6 嗰頁熱號／遺漏係連特別號計。切換睇到排名點變，唔好混埋。</p>
+<p class="la-mode"><button id="laModeMain" class="on">只計正碼（我哋現行）</button> <button id="laModeAll">連特別號計（對方口徑）</button></p><div class="grid"><div><h3>近30期熱號 Top10</h3><div id="laHot"></div></div><div><h3>最耐未出 Top10</h3><div id="laCold"></div></div></div></div>
+<div class="la-block"><h3>4｜完整派彩同下期</h3><div class="la-scroll"><table class="la-table"><thead><tr><th>獎項</th><th>中獎注數</th><th>每注派彩</th></tr></thead><tbody id="laPrizes"></tbody></table></div><p class="mut" id="laNext"></p></div>
+<div class="la-block"><h3>5｜近10期結構一覽</h3><div class="la-scroll"><table class="la-table"><thead><tr><th>期數</th><th>正碼＋特別</th><th>單:雙</th><th>大:小</th><th>波色 紅/藍/綠</th><th>總和</th><th>連號組</th><th>重複上期</th></tr></thead><tbody id="laRecent"></tbody></table></div></div>
+<p class="la-warn">講清楚：以上係結果整理同過去分佈，唔係預測；每期獨立隨機，唔好因冷熱／遺漏加大注碼。派彩以馬會官網數據為準。</p>
+</section>
 
 <section id="checker-sec"><div class="sec-head"><span class="sec-icon yellow">🎟️</span><h2>對獎 <span class="en">CHECK TICKET</span></h2></div>
 <p class="sec-sub">輸入你購買的6個號碼 ＋ 特別號碼，立即核對獎項；派彩以馬會公布為準。</p>
@@ -777,7 +807,7 @@ $('bookmarkModal').addEventListener('click',e=>{if(e.target.id==='bookmarkModal'
 $('bookmarkAction').onclick=async()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('bookmarkModal').classList.remove('open');return;}try{await navigator.clipboard.writeText(location.href);$('bookmarkHint').textContent='連結已複製；跟上面步驟加入主畫面或書籤。';$('bookmarkAction').textContent='已複製連結 ✓';}catch(e){$('bookmarkHint').textContent='請跟上面步驟加入主畫面或書籤。';}};
 
 // --- one page per function: hash routing, 首頁 returns home ---
-const PAGE_NAMES={'results-sec':'結果','checker-sec':'對獎','calculator-sec':'六合彩派彩計算機','stats-sec':'統計','pools-sec':'三款池','table-sec':'49 號碼表','pick-sec':'自選池','sim-sec':'模擬攪珠','warn-sec':'講清楚'};
+const PAGE_NAMES={'results-sec':'結果','latest-sec':'最新一期結果分析','checker-sec':'對獎','calculator-sec':'六合彩派彩計算機','stats-sec':'統計','pools-sec':'三款池','table-sec':'49 號碼表','pick-sec':'自選池','sim-sec':'模擬攪珠','warn-sec':'講清楚'};
 function routePage(){
   let h=decodeURIComponent((location.hash||'').replace(/^#/,''));
   if(h==='calculator')h='calculator-sec';
@@ -900,7 +930,7 @@ function initCalc(){
   ['calcSingleHits','calcSingleSpecial','calcMultiN','calcMultiHits','calcMultiSpecial',
    'calcBankerB','calcBankerM','calcBankerHitsB','calcBankerHitsM','calcBankerSpecial','calcUnit']
    .forEach(id=>$(id).addEventListener('change',renderCalc));
-  renderCalc();
+  renderCalc(); renderLatest();
 }
 window.Mark6Calc={calcCounts,tierOf,renderCalc};
 routePage(); initCalc();
@@ -927,6 +957,72 @@ async function loadData(first){
   if(!_v2Init){initV2();_v2Init=true;}else{initPoolButtons();renderResults();}
   renderCalc();
 }
+// --- latest draw analysis page ---
+const LA_Z=['鼠','牛','虎','兔','龍','蛇','馬','羊','猴','雞','狗','豬'];
+function laZodiac(n,date){let base='馬';if(date&&date<'2026-02-17')base='蛇';if(date&&date>='2027-02-06')base='羊';
+  const i=LA_Z.indexOf(base);return LA_Z[((i-((n-1)%12))%12+12)%12];}
+let _laIncExtra=false;
+function renderLatest(){
+  if(!DATA||!DATA.draws.length)return;
+  const D=DATA.draws, idx=D.length-1, d=D[idx], nums=d.numbers;
+  const colZh=n=>({red:'紅波',blue:'藍波',green:'綠波'})[ballColor(n)];
+  const ball=(n,ex)=>`<span class="ball ${ballColor(n)} small${ex?' extra':''}">${pad(n)}</span>`;
+  $('laTitle').textContent=`第 ${d.id} 期${d.date?'（'+d.date+'）':''}`;
+  $('laBalls').innerHTML=balls(nums,d.extra);
+  $('laMeta').textContent=(d.totalInvestment?`總投注 HK$${Number(d.totalInvestment).toLocaleString('en-HK')}；`:'')+`數據更新至 ${DATA.updated_to}，共 ${D.length} 期。`;
+  const sum=nums.reduce((a,b)=>a+b,0), avg=N=>{const w=D.slice(-N);return w.reduce((a,x)=>a+x.numbers.reduce((p,q)=>p+q,0),0)/w.length;};
+  const odd=nums.filter(n=>n%2).length, big=nums.filter(n=>n>=25).length;
+  const cols=['red','blue','green'].map(c=>nums.filter(n=>ballColor(n)===c).length);
+  const colsAll=['red','blue','green'].map(c=>[...nums,d.extra].filter(n=>ballColor(n)===c).length);
+  const gaps=nums.slice(1).map((n,i)=>n-nums[i]);
+  const diffs=new Set(); nums.forEach((a,i)=>nums.slice(i+1).forEach(b=>diffs.add(b-a)));
+  const ac=diffs.size-5, consec=gaps.filter(g=>g===1).length;
+  const repeat=idx>0?nums.filter(n=>D[idx-1].numbers.includes(n)):[];
+  $('laKpis').innerHTML=[[`${odd}單${6-odd}雙`,'單雙'],[`${big}大${6-big}小`,'大小（大=25–49）'],[cols.join(' / '),'波色 紅/藍/綠（正碼）'],[sum,`總和（近100期平均 ${avg(100).toFixed(1)}）`]].map(x=>`<div class="la-stat"><b>${x[0]}</b>${x[1]}</div>`).join('');
+  const gapBefore=(n,inc)=>{let o=0;while(idx-1-o>=0&&!D[idx-1-o].numbers.includes(n)&&!(inc&&D[idx-1-o].extra===n))o++;return o;};
+  const streak=n=>{let s=0;for(let i=idx;i>=0;i--){if(D[i].numbers.includes(n))s++;else break;}return s;};
+  const cnt=(n,N)=>D.slice(-N).filter(x=>x.numbers.includes(n)).length;
+  const zone=n=>n<=16?'1–16':n<=33?'17–33':'34–49';
+  $('laPerNum').innerHTML=[...nums.map(n=>[n,'']),[d.extra,'特別']].map(([n,lab])=>`<tr><td>${ball(n,lab)}${lab}</td><td>${laZodiac(n,d.date)}</td><td>${colZh(n)}</td><td>${n%2?'單':'雙'}</td><td>${n>=25?'大':'小'}</td><td>尾${n%10}</td><td>${zone(n)}</td><td>餘${n%3}</td><td>${gapBefore(n,false)}／${gapBefore(n,true)}期</td><td>${lab?'—':streak(n)+'期'}</td><td>${cnt(n,10)}／${cnt(n,30)}</td></tr>`).join('');
+  const tails={}; nums.forEach(n=>tails[n%10]=(tails[n%10]||0)+1);
+  const zones=[nums.filter(n=>n<=16).length,nums.filter(n=>n>16&&n<=33).length,nums.filter(n=>n>33).length];
+  const mod3=[0,1,2].map(r=>nums.filter(n=>n%3===r).length);
+  const zod=[...nums,d.extra].map(n=>laZodiac(n,d.date));
+  $('laStructure').innerHTML=`<div class="la-grid">
+<div class="la-stat"><b>${sum}</b>總和；平均 ${(sum/6).toFixed(1)}；近30期平均總和 ${avg(30).toFixed(1)}</div>
+<div class="la-stat"><b>${Math.max(...nums)-Math.min(...nums)}</b>跨度（最大－最小）</div>
+<div class="la-stat"><b>${gaps.join(' · ')}</b>相鄰間距</div>
+<div class="la-stat"><b>${consec} 組</b>連號</div>
+<div class="la-stat"><b>${repeat.map(pad).join('、')||'無'}</b>重複上期正碼</div>
+<div class="la-stat"><b>${zones.join(' / ')}</b>三區 1–16／17–33／34–49</div>
+<div class="la-stat"><b>${mod3.join(' / ')}</b>除3餘數 0／1／2（路）</div>
+<div class="la-stat"><b>AC ${ac}</b>差值種類 ${diffs.size} 種（進階）</div></div>
+<h3>波色（連特別號）紅 ${colsAll[0]} · 藍 ${colsAll[1]} · 綠 ${colsAll[2]}</h3>
+<div class="la-bar"><span style="background:#dc2626;width:${colsAll[0]/7*100}%">紅${colsAll[0]}</span><span style="background:#2563eb;width:${colsAll[1]/7*100}%">藍${colsAll[1]}</span><span style="background:#16a34a;width:${colsAll[2]/7*100}%">綠${colsAll[2]}</span></div>
+<p class="mut">生肖：${zod.join('、')}（${new Set(zod).size}個不同生肖）｜尾數：${Object.entries(tails).map(([t,c])=>`尾${t}×${c}`).join('、')}</p>`;
+  const renderColdHot=inc=>{
+    _laIncExtra=inc;
+    const c=Array(50).fill(0); D.slice(-30).forEach(x=>{x.numbers.forEach(n=>c[n]++);if(inc)c[x.extra]++;});
+    const hot=Array.from({length:49},(_,i)=>i+1).sort((a,b)=>c[b]-c[a]||a-b).slice(0,10);
+    $('laHot').innerHTML='<table class="la-table">'+hot.map((n,i)=>`<tr><td>${i+1}</td><td>${ball(n)}</td><td>${c[n]}次</td></tr>`).join('')+'</table>';
+    const miss=Array.from({length:49},(_,i)=>i+1).map(n=>{let m=0;while(idx-m>=0&&!D[idx-m].numbers.includes(n)&&!(inc&&D[idx-m].extra===n))m++;return[n,m];}).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,10);
+    $('laCold').innerHTML='<table class="la-table">'+miss.map(([n,m],i)=>`<tr><td>${i+1}</td><td>${ball(n)}</td><td>${m}期未出</td></tr>`).join('')+'</table>';
+    $('laModeMain').classList.toggle('on',!inc); $('laModeAll').classList.toggle('on',inc);};
+  $('laModeMain').onclick=()=>renderColdHot(false);
+  $('laModeAll').onclick=()=>renderColdHot(true);
+  renderColdHot(_laIncExtra);
+  const tier=['頭獎','二獎','三獎','四獎','五獎','六獎','七獎'];
+  $('laPrizes').innerHTML=(d.prizes&&d.prizes.length)?d.prizes.map(pr=>`<tr><td>${tier[pr.type-1]||('第'+pr.type+'獎')}</td><td>${pr.winningUnit}注</td><td>HK$${Number(pr.dividend).toLocaleString('en-HK')}</td></tr>`).join(''):'<tr><td colspan="3">派彩資料未有，以馬會公布為準</td></tr>';
+  const nd=DATA.next_draw;
+  $('laNext').textContent=nd?`下期 ${nd.id}，${nd.date||''}，截止 ${(nd.closeDate||'').slice(11,16)}${nd.estimatedFirstPrize?`，預計頭獎 HK$${Number(nd.estimatedFirstPrize).toLocaleString('en-HK')}`:''}（馬會官網）。`:'';
+  $('laRecent').innerHTML=D.slice(-10).map((x,j)=>{const a=D.length-Math.min(10,D.length)+j;
+    const o=x.numbers.filter(n=>n%2).length,b=x.numbers.filter(n=>n>=25).length;
+    const cc=['red','blue','green'].map(c=>x.numbers.filter(n=>ballColor(n)===c).length);
+    const cg=x.numbers.slice(1).filter((n,i)=>n-x.numbers[i]===1).length;
+    const rp=a>0?x.numbers.filter(n=>D[a-1].numbers.includes(n)):[];
+    return `<tr><td>${x.id}</td><td>${x.numbers.map(pad).join(' ')} + ${pad(x.extra)}</td><td>${o}:${6-o}</td><td>${b}:${6-b}</td><td>${cc.join('/')}</td><td>${x.numbers.reduce((p,q)=>p+q,0)}</td><td>${cg}</td><td>${rp.map(pad).join('、')||'—'}</td></tr>`;}).reverse().join('');
+}
+
 loadData(true).catch(e=>{$('meta').textContent='數據載入失敗：'+e;});
 setInterval(()=>{if(document.hidden)return;
   const pending=DATA&&DATA.next_draw&&new Date(DATA.next_draw.closeDate)<=new Date();
