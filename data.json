@@ -1,15 +1,7 @@
 {
- "updated_to": "26/136",
+ "updated_to": "26/137",
  "source": "HKJC official GraphQL (info.cld.hkjc.com, marksixResult) for latest 50 draws date/totalInvestment/prizes and marksixDraw for next_draw; hkmark6.net history pages for older numbers; HKJC prevails if different",
- "next_draw": {
-  "id": "26/137",
-  "date": "2026-12-27",
-  "closeDate": "2026-12-27T21:15:00+08:00",
-  "estimatedFirstPrize": 8000000,
-  "jackpot": 1545665,
-  "totalInvestment": 15622000,
-  "status": "Defined"
- },
+ "next_draw": null,
  "draws": [
   {
    "id": "24/115",
@@ -5832,6 +5824,20 @@
      "winningUnit": 70207.5
     }
    ]
+  },
+  {
+   "id": "26/137",
+   "year": 2026,
+   "draw": 137,
+   "numbers": [
+    8,
+    24,
+    26,
+    27,
+    40,
+    46
+   ],
+   "extra": 39
   }
  ]
 }
