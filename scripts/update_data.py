@@ -314,10 +314,42 @@ def main() -> None:
             year, no = draw_id.split("/")
             draws.append({"id": draw_id, "year": 2000 + int(year),
                           "draw": int(no), **info})
+    draws.sort(key=lambda d: (d["year"], d["draw"]))
+    # Guard against the history source listing the upcoming draw
+    # before it is drawn (2026-12-26: hkmark6.net carried 26/137
+    # repeating 26/136's numbers, and sequential numbering turned
+    # that placeholder into a fake result, also wiping next_draw).
+    # A draw is only a result once HKJC official confirms it with
+    # status Result: never publish draws beyond the latest official
+    # result. If HKJC is unreachable, drop trailing placeholder
+    # draws that have no date/prizes and repeat the previous draw.
+    if official:
+        latest_official = max(
+            (2000 + int(i.split("/")[0]), int(i.split("/")[1]))
+            for i in official)
+        kept = [d for d in draws
+                if (d["year"], d["draw"]) <= latest_official]
+        if len(kept) != len(draws):
+            print(f"dropped unconfirmed future draw(s) beyond "
+                  f"official latest: "
+                  f"{[d['id'] for d in draws[len(kept):]]}",
+                  file=sys.stderr)
+        draws = kept
+    else:
+        while len(draws) >= 2:
+            last, prev = draws[-1], draws[-2]
+            if (not last.get("date") and not last.get("prizes")
+                    and last["numbers"] == prev["numbers"]
+                    and last["extra"] == prev["extra"]):
+                print(f"dropped placeholder draw {last['id']} "
+                      f"(repeats {prev['id']}, no date/prizes)",
+                      file=sys.stderr)
+                draws.pop()
+            else:
+                break
     # Next draw countdown data (official). On transient failure keep
     # the previous next_draw only while its close time is still ahead;
     # never publish a stale countdown or invented figures.
-    draws.sort(key=lambda d: (d["year"], d["draw"]))
     try:
         next_draw = fetch_hkjc_next()
     except UpstreamUnavailable as e:
