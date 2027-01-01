@@ -263,9 +263,9 @@ def fetch_hkjc_next() -> dict | None:
 def main() -> None:
     now = datetime.now(timezone.utc)
     # Three years so the turn of the year does not drop a whole year
-    # of history before the new year's page/results exist (2027-01-01
-    # test with [2026, 2027] shrank 272 draws to 148).
-    years = [now.year - 2, now.year - 1, now.year]
+    # of history before the new year's page/results exist (2027-01-01
+    # test with [2026, 2027] shrank 272 draws to 148).
+    years = [now.year - 2, now.year - 1, now.year]
     draws: list[dict] = []
     for y in years:
         try:
