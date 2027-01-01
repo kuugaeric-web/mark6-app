@@ -262,7 +262,10 @@ def fetch_hkjc_next() -> dict | None:
 
 def main() -> None:
     now = datetime.now(timezone.utc)
-    years = [now.year - 1, now.year]
+    # Three years so the turn of the year does not drop a whole year
+    # of history before the new year's page/results exist (2027-01-01
+    # test with [2026, 2027] shrank 272 draws to 148).
+    years = [now.year - 2, now.year - 1, now.year]
     draws: list[dict] = []
     for y in years:
         try:
@@ -275,7 +278,14 @@ def main() -> None:
                   file=sys.stderr)
             return
         except Exception as e:  # previous year may not exist early on
-            if y == now.year:
+            # Current-year history page may not exist yet early in the
+            # year (hkmark6.net 2027 page 404 on 2027-01-01, before
+            # 27/001). Treat 404 as "no draws yet this year" and rely
+            # on previous-year history + HKJC official overlay, which
+            # appends new-year results once drawn. Other errors in
+            # the current year still fail loudly.
+            if y == now.year and not (
+                    isinstance(e, urllib.error.HTTPError) and e.code == 404):
                 raise
             print(f"skip {y}: {e}", file=sys.stderr)
     if len(draws) < 100:
